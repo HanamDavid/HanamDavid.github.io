@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0A0E2E"/>
+  <path d="M32 9 52 20.5v23L32 55 12 43.5v-23Z" fill="none" stroke="#F3EFE6" stroke-width="1.5"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-style="italic" fill="#F3EFE6">J</text>
+  <circle cx="44" cy="22" r="2.4" fill="#C8C3F4"/>
+</svg>

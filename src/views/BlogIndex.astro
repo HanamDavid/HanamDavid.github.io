@@ -1,0 +1,70 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PostList from '../components/PostList.astro';
+import QuoteInterlude from '../components/QuoteInterlude.astro';
+import ChapterNav from '../components/nav/ChapterNav.astro';
+import Button from '../components/ui/Button.astro';
+import type { Lang } from '../i18n/ui';
+import { formatDate, homePath, readingMinutes, routeAlternates, routePath, slugOf, useTranslations } from '../i18n/utils';
+import { getPosts } from '../lib/blog';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const [featured, ...rest] = await getPosts(lang);
+const rss = lang === 'es' ? '/es/rss.xml' : '/rss.xml';
+---
+
+<MainLayout lang={lang} current="blog" title={t('nav.blog')} description={t('blog.intro')} alternates={routeAlternates('blog')}>
+  <PageHeader
+    numeral="V"
+    eyebrow={t('blog.eyebrow')}
+    title={t('blog.title')}
+    intro={t('blog.intro')}
+    breadcrumbLabel={t('breadcrumb.label')}
+    crumbs={[{ label: t('nav.home'), href: homePath(lang) }, { label: t('nav.blog') }]}
+  >
+    <a href={rss} class="link-quiet mt-8 inline-block font-mono text-[0.6875rem] tracking-[0.16em] text-muted uppercase">{t('blog.rss')} ↗</a>
+  </PageHeader>
+
+  <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+    {
+      featured && (
+        <article class="reveal grid gap-8 border border-rule bg-elevated bg-velvet p-8 sm:p-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-4">
+            <p class="eyebrow text-accent!">{t('blog.featured')}</p>
+            <p class="mt-4 font-mono text-[0.6875rem] tracking-[0.12em] text-faint">
+              <time datetime={featured.data.date.toISOString()}>{formatDate(featured.data.date, lang)}</time> ·{' '}
+              {readingMinutes(featured.body)} {t('blog.minutes')}
+            </p>
+          </div>
+          <div class="lg:col-span-8">
+            <h2 class="text-4xl text-ink sm:text-5xl">
+              <a href={routePath('blog', lang, slugOf(featured.id))} class="transition-colors duration-500 hover:text-accent">
+                {featured.data.title}
+              </a>
+            </h2>
+            <p class="mt-6 text-[1.0625rem] text-muted">{featured.data.description}</p>
+            <div class="mt-10">
+              <Button href={routePath('blog', lang, slugOf(featured.id))}>{t('blog.read')}</Button>
+            </div>
+          </div>
+        </article>
+      )
+    }
+    {
+      rest.length > 0 && (
+        <div class="mt-20">
+          <h2 class="eyebrow mb-6">{t('blog.all')}</h2>
+          <PostList lang={lang} posts={rest} />
+        </div>
+      )
+    }
+  </div>
+
+  <QuoteInterlude id="desire-to-know" lang={lang} tone="deep" />
+  <ChapterNav lang={lang} current="blog" />
+</MainLayout>

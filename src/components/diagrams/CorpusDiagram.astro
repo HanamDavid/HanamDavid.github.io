@@ -1,0 +1,38 @@
+---
+/** Soter Katholikos: content flows one way, from Markdown corpus to static output. */
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const layers = {
+  en: [
+    ['Corpus', 'Markdown + front matter', 'author · era · tradition · sources'],
+    ['Contribution', 'Fork → edit → pull request', 'reviewed, attributed, versioned'],
+    ['Build', 'Hugo + katholikOS theme', 'replaceable presentation layer'],
+    ['Delivery', 'Static HTML', 'no server · no database · free hosting'],
+  ],
+  es: [
+    ['Corpus', 'Markdown + front matter', 'autor · época · tradición · fuentes'],
+    ['Contribución', 'Fork → edición → pull request', 'revisado, atribuido, versionado'],
+    ['Build', 'Hugo + tema katholikOS', 'capa de presentación reemplazable'],
+    ['Entrega', 'HTML estático', 'sin servidor · sin base de datos · hosting gratuito'],
+  ],
+}[lang];
+---
+
+<ol class="relative space-y-px border border-rule bg-rule" aria-label={lang === 'es' ? 'Flujo del contenido' : 'Content flow'}>
+  {
+    layers.map(([name, what, why], i) => (
+      <li class="grid grid-cols-[3rem_1fr] items-baseline gap-4 bg-surface px-5 py-4 sm:grid-cols-[3rem_10rem_1fr]">
+        <span class="font-mono text-[0.6875rem] tracking-[0.2em] text-accent">{['I', 'II', 'III', 'IV'][i]}</span>
+        <span class="font-display text-lg text-ink">{name}</span>
+        <span class="col-start-2 text-[0.875rem] text-muted sm:col-start-3">
+          <span class="text-ink">{what}</span> <span class="text-faint">— {why}</span>
+        </span>
+      </li>
+    ))
+  }
+</ol>

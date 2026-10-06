@@ -1,0 +1,86 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import MainLayout from './MainLayout.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import Breadcrumbs from '../components/nav/Breadcrumbs.astro';
+import { homePath, routePath, slugOf, useTranslations, workPath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  work: CollectionEntry<'works'>;
+  index: number;
+  /** Languages in which this case study exists. */
+  available: Lang[];
+  prev?: CollectionEntry<'works'>;
+  next?: CollectionEntry<'works'>;
+}
+
+const { work, index, available, prev, next } = Astro.props;
+const lang = work.data.lang;
+const t = useTranslations(lang);
+const slug = slugOf(work.id);
+const { Content } = await render(work);
+
+const alternates = Object.fromEntries(
+  (['en', 'es'] as Lang[]).map((l) => [l, available.includes(l) ? workPath(slug, l) : homePath(l)]),
+) as Record<Lang, string>;
+---
+
+<MainLayout
+  lang={lang}
+  current="work"
+  title={work.data.title}
+  description={work.data.summary}
+  alternates={alternates}
+  type="article"
+  rail={[
+    { id: `work-${slug}`, label: t('case.overview') },
+    { id: 'schema', label: t('case.schema') },
+    { id: 'notes', label: t('case.notes') },
+  ]}
+>
+  <div class="mx-auto max-w-6xl px-5 pt-16 pb-24 sm:px-8 lg:pt-24">
+    <Breadcrumbs
+      label={t('breadcrumb.label')}
+      items={[
+        { label: t('nav.home'), href: homePath(lang) },
+        { label: t('nav.works'), href: routePath('work', lang) },
+        { label: work.data.title },
+      ]}
+    />
+
+    <div class="mt-12">
+      <CaseStudy work={work} index={index} mode="detail" />
+    </div>
+
+    <section id="notes" class="mt-24 grid scroll-mt-24 gap-10 border-t border-rule pt-16 lg:grid-cols-12 lg:gap-16" aria-labelledby="notes-title">
+      <div class="lg:col-span-4">
+        <h2 id="notes-title" class="eyebrow">{t('case.notes')}</h2>
+      </div>
+      <div class="prose-atelier max-w-2xl lg:col-span-8">
+        <Content />
+      </div>
+    </section>
+  </div>
+
+  <nav aria-label={t('nav.works')} class="border-t border-rule">
+    <div class="mx-auto grid max-w-6xl sm:grid-cols-2">
+      <a
+        href={prev ? workPath(slugOf(prev.id), lang) : routePath('work', lang)}
+        class="flex flex-col gap-2 border-b border-rule px-5 py-10 transition-colors duration-700 hover:bg-accent-soft sm:border-r sm:border-b-0 sm:px-8"
+      >
+        <span class="eyebrow">← {prev ? t('chapter.prev') : ''}</span>
+        <span class="font-display text-2xl text-ink">{prev ? prev.data.title : t('case.back')}</span>
+      </a>
+      {
+        next && (
+          <a href={workPath(slugOf(next.id), lang)} class="flex flex-col items-end gap-2 px-5 py-10 text-right transition-colors duration-700 hover:bg-accent-soft sm:px-8">
+            <span class="eyebrow">{t('pager.next')} →</span>
+            <span class="font-display text-2xl text-ink">{next.data.title}</span>
+          </a>
+        )
+      }
+    </div>
+  </nav>
+</MainLayout>

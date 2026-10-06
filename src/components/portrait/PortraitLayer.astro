@@ -1,0 +1,39 @@
+---
+/**
+ * One exposure of the portrait. The three layers share dimensions and
+ * alignment (cut from the same canvas), so stacking them with `absolute
+ * inset-0` reproduces the original composition; parallax then pulls them apart.
+ */
+import { Picture } from 'astro:assets';
+import navy from '../../assets/portrait/portrait-navy.png';
+import teal from '../../assets/portrait/echo-teal.png';
+import mono from '../../assets/portrait/echo-mono.png';
+
+interface Props {
+  layer: 'navy' | 'teal' | 'mono';
+  alt?: string;
+  class?: string;
+  style?: string;
+  sizes?: string;
+  eager?: boolean;
+}
+
+const { layer, alt = '', class: className, style, sizes = '(min-width: 1024px) 34rem, 80vw', eager = false } = Astro.props;
+const src = { navy, teal, mono }[layer];
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif']}
+  fallbackFormat="webp"
+  widths={[420, 720, 1040]}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  class:list={['block h-auto w-full select-none', className]}
+  pictureAttributes={{ class: 'contents' }}
+  style={style}
+  aria-hidden={alt ? undefined : 'true'}
+  draggable="false"
+/>

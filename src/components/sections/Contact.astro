@@ -1,0 +1,42 @@
+---
+import Plate from '../folio/Plate.astro';
+import Button from '../ui/Button.astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import { site } from '../../data/site';
+import golden from '../../assets/deco/golden-hour.jpg';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Plate
+  id="contact"
+  labelledby="contact-title"
+  src={golden}
+  alt={t('fig.golden.alt')}
+  plate="VI"
+  caption={t('fig.golden')}
+  position="50% 30%"
+>
+  <div class="reveal mx-auto max-w-6xl px-5 pt-32 pb-36 sm:px-8 lg:pt-44 lg:pb-48">
+    <p class="eyebrow flex items-center gap-4 text-alabaster/80!">
+      <span class="h-px w-8 bg-warm" aria-hidden="true"></span>
+      VI. {t('contact.eyebrow')}
+    </p>
+    <h2 id="contact-title" class="mt-6 max-w-3xl text-[clamp(2.25rem,6vw,4.75rem)] leading-[1.02] text-alabaster">
+      {t('contact.title')}
+    </h2>
+    <p class="mt-8 max-w-xl text-[1.0625rem] text-alabaster/80">{t('contact.body')}</p>
+    <div class="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center">
+      <Button href={site.linkedin} rel="me noopener" arrow="↗">{t('contact.cta.primary')}</Button>
+      <Button href={site.github} rel="me noopener" variant="ghost" arrow="↗" class="text-alabaster! border-alabaster/40!">
+        {t('contact.cta.secondary')}
+      </Button>
+    </div>
+    <p class="fig-caption mt-10 text-alabaster/60!">{t('contact.note')}</p>
+  </div>
+</Plate>

@@ -1,0 +1,16 @@
+---
+/** Call to action. `velvet` for the primary action on a view, `ghost` for the rest. */
+interface Props {
+  href: string;
+  variant?: 'velvet' | 'ghost';
+  arrow?: '→' | '↓' | '↗';
+  class?: string;
+  rel?: string;
+}
+const { href, variant = 'velvet', arrow = '→', class: className, rel } = Astro.props;
+---
+
+<a href={href} rel={rel} data-magnetic class:list={[variant === 'velvet' ? 'btn-velvet' : 'btn-ghost', className]}>
+  <slot />
+  <span class="btn-arrow" aria-hidden="true">{arrow}</span>
+</a>

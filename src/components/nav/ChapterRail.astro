@@ -1,0 +1,50 @@
+---
+/** Fixed side index for long pages, with scroll-spy. Wide screens only. */
+export interface RailItem {
+  id: string;
+  label: string;
+}
+interface Props {
+  items: RailItem[];
+  label: string;
+}
+const { items, label } = Astro.props;
+---
+
+<nav aria-label={label} class="chapter-rail fixed top-1/2 left-6 z-30 hidden -translate-y-1/2 3xl:block">
+  <ol class="space-y-1">
+    {
+      items.map((item, i) => (
+        <li>
+          <a href={`#${item.id}`} data-rail-link={item.id} class="group flex items-center gap-3 py-1.5">
+            <span class="h-px w-4 bg-rule-strong transition-all duration-700 ease-(--ease-heavy) group-hover:w-7 group-hover:bg-accent group-aria-[current=true]:w-9 group-aria-[current=true]:bg-accent" />
+            <span class="bg-surface/90 px-2 py-0.5 font-mono text-[0.625rem] tracking-[0.18em] text-faint uppercase opacity-0 backdrop-blur-sm transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-[current=true]:text-ink [.chapter-rail:hover_&]:opacity-100">
+              <span class="text-accent">{String(i + 1).padStart(2, '0')}</span> {item.label}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  const links = new Map(
+    Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-rail-link]')).map((a) => [a.dataset.railLink!, a]),
+  );
+  const sections = Array.from(links.keys())
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => !!el);
+
+  const setCurrent = (id: string) =>
+    links.forEach((a, key) => (key === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setCurrent(visible[0].target.id);
+    },
+    { rootMargin: '-35% 0px -55% 0px' },
+  );
+  sections.forEach((s) => io.observe(s));
+</script>

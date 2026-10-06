@@ -1,0 +1,26 @@
+---
+/** A hairline arch (or rectangle) that draws itself when it enters the viewport. */
+interface Props {
+  /** width / height of the frame it traces */
+  aspect?: number;
+  shape?: 'arch' | 'rect';
+  class?: string;
+  style?: string;
+  delay?: number;
+}
+const { aspect = 0.8, shape = 'arch', class: className, style, delay = 300 } = Astro.props;
+const W = 100;
+const H = W / aspect;
+const r = W / 2;
+const d = shape === 'arch' ? `M0 ${H} V${r} A${r} ${r} 0 0 1 ${W} ${r} V${H} Z` : `M0 0 H${W} V${H} H0 Z`;
+---
+
+<svg
+  viewBox={`-1 -1 ${W + 2} ${H + 2}`}
+  preserveAspectRatio="none"
+  class:list={['draw pointer-events-none', className]}
+  style={`--draw-delay:${delay}ms;${style ?? ''}`}
+  aria-hidden="true"
+>
+  <path d={d} pathLength="1" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
+</svg>

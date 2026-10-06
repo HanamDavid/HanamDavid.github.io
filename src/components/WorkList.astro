@@ -1,0 +1,37 @@
+---
+/** Compact editorial index of case studies (home page). */
+import { getCollection } from 'astro:content';
+import type { Lang } from '../i18n/ui';
+import { slugOf, workPath } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const works = (await getCollection('works', ({ data }) => data.lang === lang)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<ol class="border-t border-rule">
+  {
+    works.map((w, i) => (
+      <li class="reveal border-b border-rule" style={`--reveal-delay:${i * 70}ms`}>
+        <a
+          href={workPath(slugOf(w.id), lang)}
+          data-cursor="view"
+          data-cursor-label={lang === 'es' ? 'Leer' : 'Read'}
+          class="group grid items-baseline gap-x-8 gap-y-3 py-8 transition-colors duration-700 ease-(--ease-heavy) hover:bg-accent-soft sm:px-4 md:grid-cols-[4rem_1fr_auto] lg:grid-cols-[4rem_1.2fr_1fr_auto]"
+        >
+          <span class="font-display text-3xl text-accent italic">{String(i + 1).padStart(2, '0')}</span>
+          <span>
+            <span class="block font-display text-2xl text-ink transition-transform duration-700 ease-(--ease-heavy) group-hover:translate-x-1 sm:text-3xl">
+              {w.data.title}
+            </span>
+            <span class="eyebrow mt-2 block">{w.data.kicker}</span>
+          </span>
+          <span class="hidden text-[0.9375rem] text-muted lg:block">{w.data.summary}</span>
+          <span class="hidden font-mono text-faint transition-all duration-700 group-hover:translate-x-1 group-hover:text-accent md:block" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))
+  }
+</ol>

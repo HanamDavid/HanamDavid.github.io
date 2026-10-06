@@ -1,0 +1,169 @@
+---
+/**
+ * Editorial case study. `summary` mode is used on the home page; `detail`
+ * mode adds the architecture diagram and code/schema tabs.
+ */
+import type { CollectionEntry } from 'astro:content';
+import CodeTabs, { type Tab } from './CodeTabs.astro';
+import HexagonalDiagram from './diagrams/HexagonalDiagram.astro';
+import PipelineDiagram from './diagrams/PipelineDiagram.astro';
+import CorpusDiagram from './diagrams/CorpusDiagram.astro';
+import { slugOf, useTranslations, workPath } from '../i18n/utils';
+
+interface Props {
+  work: CollectionEntry<'works'>;
+  index: number;
+  mode?: 'summary' | 'detail';
+}
+
+const { work, index, mode = 'summary' } = Astro.props;
+const { data } = work;
+const lang = data.lang;
+const t = useTranslations(lang);
+const slug = slugOf(work.id);
+const num = String(index + 1).padStart(2, '0');
+const isDetail = mode === 'detail';
+const Heading = isDetail ? 'h1' : 'h3';
+const SubHeading = isDetail ? 'h2' : 'h4';
+
+const diagrams = { hexagonal: HexagonalDiagram, pipeline: PipelineDiagram, corpus: CorpusDiagram };
+const Diagram = data.diagram ? diagrams[data.diagram] : null;
+const diagramLabel = { en: 'Architecture', es: 'Arquitectura' }[lang];
+const tabs: Tab[] = [
+  ...(Diagram ? [{ label: diagramLabel, slot: 'diagram' }] : []),
+  ...(data.snippets ?? []),
+];
+---
+
+<article class="reveal grid gap-10 lg:grid-cols-12 lg:gap-16" aria-labelledby={`work-${slug}`}>
+  <!-- Masthead -->
+  <header class:list={['lg:col-span-5', !isDetail && 'lg:sticky lg:top-28 lg:self-start']}>
+    <div class="flex items-baseline gap-4">
+      <span class="font-display text-5xl text-accent italic sm:text-6xl" aria-hidden="true">{num}</span>
+      <span class="h-px flex-1 bg-rule"></span>
+    </div>
+    <p class="eyebrow mt-6">{data.kicker}</p>
+    <Heading id={`work-${slug}`} class:list={['mt-4 text-ink', isDetail ? 'text-4xl sm:text-6xl' : 'text-3xl sm:text-4xl']}>
+      {data.title}
+    </Heading>
+    <p class="mt-5 text-[1.0625rem] leading-relaxed text-muted">{data.summary}</p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.875rem]">
+      {
+        !isDetail && (
+          <a href={workPath(slug, lang)} class="group inline-flex items-center gap-2 text-ink">
+            <span class="link-quiet">{t('case.read')}</span>
+            <span class="transition-transform duration-500 ease-(--ease-heavy) group-hover:translate-x-1" aria-hidden="true">→</span>
+          </a>
+        )
+      }
+      {
+        data.repo ? (
+          <a href={data.repo} class="link-quiet text-muted hover:text-ink" rel="noopener">
+            {t('case.repo')} <span aria-hidden="true">↗</span>
+          </a>
+        ) : (
+          data.private && <span class="font-mono text-[0.6875rem] tracking-[0.12em] text-faint">{t('case.private')}</span>
+        )
+      }
+    </div>
+  </header>
+
+  <!-- Body -->
+  <div class="space-y-12 lg:col-span-7">
+    <dl class="grid gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-2">
+      <div class="bg-surface p-6 sm:col-span-2">
+        <dt class="eyebrow">{t('case.problem')}</dt>
+        <dd class="mt-3 font-display text-xl leading-snug text-ink">{data.problem}</dd>
+      </div>
+      <div class="bg-surface p-6 sm:col-span-2">
+        <dt class="eyebrow">{t('case.context')}</dt>
+        <dd class="mt-3 text-[0.9375rem] text-muted">{data.context}</dd>
+      </div>
+      <div class="bg-surface p-6">
+        <dt class="eyebrow">{t('case.role')}</dt>
+        <dd class="mt-2 text-[0.9375rem] text-ink">{data.role}</dd>
+      </div>
+      <div class="bg-surface p-6">
+        <dt class="eyebrow">{t('case.period')}</dt>
+        <dd class="mt-2 text-[0.9375rem] text-ink">{data.period}</dd>
+      </div>
+    </dl>
+
+    <section aria-label={t('case.stack')}>
+      <SubHeading class="eyebrow">{t('case.stack')}</SubHeading>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {
+          data.stack.map((s) => (
+            <li class="border border-rule px-3 py-1.5 font-mono text-[0.75rem] text-muted transition-colors duration-500 hover:border-rule-strong hover:text-ink">
+              {s}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <SubHeading class="eyebrow">{t('case.decisions')}</SubHeading>
+      <div class="mt-4 divide-y divide-rule border-y border-rule">
+        {
+          data.decisions.map((adr, i) => (
+            <details class="group" open={isDetail && i === 0 ? true : undefined}>
+              <summary class="flex cursor-pointer list-none items-baseline gap-4 py-5 transition-colors duration-500 hover:text-accent [&::-webkit-details-marker]:hidden">
+                <span class="shrink-0 font-mono text-[0.6875rem] tracking-[0.14em] text-accent">
+                  ADR-{String(i + 1).padStart(3, '0')}
+                </span>
+                <span class="flex-1 font-display text-lg text-ink">{adr.title}</span>
+                <span
+                  class="shrink-0 font-mono text-faint transition-transform duration-500 ease-(--ease-heavy) group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <dl class="grid gap-5 pb-6 text-[0.9375rem] sm:grid-cols-3 sm:gap-8">
+                <div>
+                  <dt class="eyebrow">{t('case.adr.context')}</dt>
+                  <dd class="mt-2 text-muted">{adr.context}</dd>
+                </div>
+                <div>
+                  <dt class="eyebrow">{t('case.adr.decision')}</dt>
+                  <dd class="mt-2 text-ink">{adr.decision}</dd>
+                </div>
+                <div>
+                  <dt class="eyebrow">{t('case.adr.consequence')}</dt>
+                  <dd class="mt-2 text-muted">{adr.consequence}</dd>
+                </div>
+              </dl>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <SubHeading class="eyebrow">{t('case.outcomes')}</SubHeading>
+      <ul class="mt-4 space-y-3">
+        {
+          data.outcomes.map((o) => (
+            <li class="flex gap-4 text-[0.9375rem] text-muted">
+              <span class="mt-[0.7em] h-px w-5 shrink-0 bg-accent" aria-hidden="true"></span>
+              <span>{o}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+
+  {
+    isDetail && tabs.length > 0 && (
+      <section id="schema" class="scroll-mt-24 lg:col-span-12" aria-label={t('case.schema')}>
+        <h2 class="eyebrow mb-4">{t('case.schema')}</h2>
+        <CodeTabs id={`case-${slug}`} tabs={tabs} lang={lang} label={t('case.schema')}>
+          {Diagram && <Diagram slot="diagram" lang={lang} />}
+        </CodeTabs>
+      </section>
+    )
+  }
+</article>

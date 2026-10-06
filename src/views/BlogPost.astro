@@ -1,0 +1,79 @@
+---
+import { render } from 'astro:content';
+import MainLayout from '../layouts/MainLayout.astro';
+import Breadcrumbs from '../components/nav/Breadcrumbs.astro';
+import type { Lang } from '../i18n/ui';
+import { formatDate, homePath, readingMinutes, routePath, slugOf, useTranslations } from '../i18n/utils';
+import type { Post } from '../lib/blog';
+
+interface Props {
+  post: Post;
+  prev?: Post;
+  next?: Post;
+  available: Lang[];
+}
+const { post, prev, next, available } = Astro.props;
+const lang = post.data.lang;
+const t = useTranslations(lang);
+const slug = slugOf(post.id);
+const { Content } = await render(post);
+const alternates = Object.fromEntries(
+  (['en', 'es'] as Lang[]).map((l) => [l, available.includes(l) ? routePath('blog', l, slug) : routePath('blog', l)]),
+) as Record<Lang, string>;
+---
+
+<MainLayout lang={lang} current="blog" title={post.data.title} description={post.data.description} alternates={alternates} type="article">
+  <article aria-labelledby="post-title">
+    <header class="border-b border-rule">
+      <div class="mx-auto max-w-3xl px-5 pt-14 pb-16 sm:px-8 lg:pt-20">
+        <Breadcrumbs
+          label={t('breadcrumb.label')}
+          items={[
+            { label: t('nav.home'), href: homePath(lang) },
+            { label: t('nav.blog'), href: routePath('blog', lang) },
+            { label: post.data.title },
+          ]}
+        />
+        <p class="mt-14 font-mono text-[0.6875rem] tracking-[0.12em] text-faint">
+          {t('blog.published')} <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time> ·{' '}
+          {readingMinutes(post.body)} {t('blog.minutes')}
+        </p>
+        <h1 id="post-title" class="mt-5 text-[clamp(2.25rem,6vw,4rem)] leading-[1.05] text-ink">{post.data.title}</h1>
+        <p class="mt-6 font-display text-xl leading-snug text-muted italic">{post.data.description}</p>
+        <ul class="mt-8 flex flex-wrap gap-2">
+          {post.data.tags.map((tag) => <li class="border border-rule px-2 py-0.5 font-mono text-[0.625rem] tracking-[0.1em] text-faint">#{tag}</li>)}
+        </ul>
+      </div>
+    </header>
+
+    <div class="prose-atelier mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:py-20">
+      <Content />
+    </div>
+  </article>
+
+  <nav aria-label={t('nav.blog')} class="border-t border-rule">
+    <div class="mx-auto grid max-w-6xl sm:grid-cols-2">
+      {
+        prev ? (
+          <a href={routePath('blog', lang, slugOf(prev.id))} class="flex flex-col gap-2 border-b border-rule px-5 py-10 transition-colors duration-700 hover:bg-accent-soft sm:border-r sm:border-b-0 sm:px-8">
+            <span class="eyebrow">← {t('chapter.prev')}</span>
+            <span class="font-display text-2xl text-ink">{prev.data.title}</span>
+          </a>
+        ) : (
+          <a href={routePath('blog', lang)} class="flex flex-col gap-2 border-b border-rule px-5 py-10 transition-colors duration-700 hover:bg-accent-soft sm:border-r sm:border-b-0 sm:px-8">
+            <span class="eyebrow">←</span>
+            <span class="font-display text-2xl text-ink">{t('blog.back')}</span>
+          </a>
+        )
+      }
+      {
+        next && (
+          <a href={routePath('blog', lang, slugOf(next.id))} class="flex flex-col items-end gap-2 px-5 py-10 text-right transition-colors duration-700 hover:bg-accent-soft sm:px-8">
+            <span class="eyebrow">{t('pager.next')} →</span>
+            <span class="font-display text-2xl text-ink">{next.data.title}</span>
+          </a>
+        )
+      }
+    </div>
+  </nav>
+</MainLayout>

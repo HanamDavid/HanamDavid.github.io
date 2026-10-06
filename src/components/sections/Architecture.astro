@@ -1,0 +1,34 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import CodeTabs from '../CodeTabs.astro';
+import HexagonalDiagram from '../diagrams/HexagonalDiagram.astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import { goWorker, nodeAdapter } from '../../data/snippets';
+
+interface Props {
+  lang: Lang;
+  header?: boolean;
+}
+const { lang, header = true } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="architecture" aria-labelledby={header ? 'arch-title' : undefined} aria-label={header ? undefined : t('arch.tab.map')} class="border-t border-rule bg-sunken/40">
+  <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+    {header && <SectionHeader id="arch-title" eyebrow={t('arch.eyebrow')} title={t('arch.title')} intro={t('arch.intro')} />}
+    <div class:list={['reveal', header && 'mt-16']}>
+      <CodeTabs
+        id="arch"
+        lang={lang}
+        tabs={[
+          { label: t('arch.tab.map'), slot: 'map' },
+          { label: t('arch.tab.node'), file: 'adapters/postgres/invoice-repository.ts', lang: 'ts', code: nodeAdapter },
+          { label: t('arch.tab.go'), file: 'internal/worker/pool.go', lang: 'go', code: goWorker },
+        ]}
+      >
+        <HexagonalDiagram slot="map" lang={lang} id="arch-hex" />
+      </CodeTabs>
+    </div>
+  </div>
+</section>

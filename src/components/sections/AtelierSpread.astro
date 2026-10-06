@@ -1,0 +1,40 @@
+---
+/** Home spread: the guitar collage beside the Atelier's invitation. */
+import GuitarCollage from '../folio/GuitarCollage.astro';
+import Button from '../ui/Button.astro';
+import type { Lang } from '../../i18n/ui';
+import { routePath, useTranslations } from '../../i18n/utils';
+import { quote } from '../../data/aristotle';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const q = quote('whole-and-parts');
+---
+
+<section id="atelier" data-spotlight aria-labelledby="atelier-spread-title" class="relative overflow-hidden border-y border-rule bg-sunken bg-velvet">
+  <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-36">
+    <div class="reveal lg:col-span-5">
+      <p class="eyebrow flex items-center gap-4"><span class="h-px w-8 bg-accent" aria-hidden="true"></span>{t('spread.atelier.eyebrow')}</p>
+      <h2 id="atelier-spread-title" class="mt-5 text-4xl text-ink sm:text-5xl">{t('spread.atelier.title')}</h2>
+      <p class="mt-8 text-[1.0625rem] leading-relaxed text-muted">{t('spread.atelier.body')}</p>
+      <blockquote class="mt-10 border-l border-accent pl-6">
+        <p class="font-display text-2xl leading-snug text-ink italic">“{q.text[lang]}”</p>
+        <footer class="eyebrow mt-3 text-accent!">{lang === 'es' ? 'Aristóteles' : 'Aristotle'} · {q.source[lang]}</footer>
+      </blockquote>
+      <div class="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <Button href={routePath('atelier', lang)}>{t('spread.atelier.cta')}</Button>
+        <Button href={routePath('blog', lang)} variant="ghost">{t('spread.atelier.cta2')}</Button>
+      </div>
+    </div>
+    <GuitarCollage
+      class="lg:col-span-6 lg:col-start-7"
+      alt={t('fig.guitar.alt')}
+      fig="II"
+      caption={t('fig.guitar')}
+      place={t('fig.guitar.place')}
+    />
+  </div>
+</section>

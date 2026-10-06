@@ -1,0 +1,34 @@
+---
+/** A full-width Aristotle quote between chapters, with a slow parallax glyph. */
+import type { Lang } from '../i18n/ui';
+import { quote as getQuote } from '../data/aristotle';
+
+interface Props {
+  id: string;
+  lang: Lang;
+  gloss?: boolean;
+  tone?: 'navy' | 'deep';
+}
+const { id, lang, gloss = true, tone = 'navy' } = Astro.props;
+const q = getQuote(id);
+---
+
+<section
+  class:list={['relative overflow-hidden border-y border-rule', tone === 'deep' ? 'bg-deep' : 'bg-sunken']}
+  aria-label={lang === 'es' ? 'Cita de Aristóteles' : 'Quote from Aristotle'}
+>
+  <span
+    class="parallax pointer-events-none absolute top-1/2 -left-6 -translate-y-1/2 font-display text-[16rem] leading-none text-accent opacity-[0.07] select-none"
+    style="--px-from:30%;--px-to:-30%"
+    aria-hidden="true">“</span
+  >
+  <figure class="reveal relative mx-auto max-w-5xl px-5 py-24 sm:px-8 lg:py-32">
+    <blockquote class="font-display text-[clamp(1.75rem,4.4vw,3.25rem)] leading-[1.15] text-ink italic">
+      {q.text[lang]}
+    </blockquote>
+    <figcaption class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:gap-6">
+      <span class="eyebrow text-accent!">{lang === 'es' ? 'Aristóteles' : 'Aristotle'} · {q.source[lang]}</span>
+      {gloss && <span class="max-w-md text-[0.9375rem] text-muted">{q.gloss[lang]}</span>}
+    </figcaption>
+  </figure>
+</section>

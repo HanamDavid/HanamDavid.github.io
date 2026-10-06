@@ -1,0 +1,20 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  id: string;
+}
+const { eyebrow, title, intro, id } = Astro.props;
+---
+
+<header class="reveal grid gap-6 lg:grid-cols-12 lg:gap-16">
+  <div class="lg:col-span-5">
+    <p class="eyebrow flex items-center gap-4">
+      <span class="h-px w-8 bg-accent" aria-hidden="true"></span>
+      {eyebrow}
+    </p>
+    <h2 id={id} class="mt-5 text-4xl text-ink sm:text-5xl">{title}</h2>
+  </div>
+  {intro && <p class="max-w-xl self-end text-[1.0625rem] leading-relaxed text-muted lg:col-span-7">{intro}</p>}
+</header>

@@ -1,0 +1,70 @@
+---
+import FolioFigure from '../folio/FolioFigure.astro';
+import Button from '../ui/Button.astro';
+import type { Lang } from '../../i18n/ui';
+import { routePath, useTranslations } from '../../i18n/utils';
+import { site } from '../../data/site';
+import lajas from '../../assets/deco/cathedral-spire.jpg';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="top" data-spotlight aria-labelledby="hero-title" class="relative overflow-hidden">
+  <!-- running head, like the top of a printed folio -->
+  <div class="mx-auto flex max-w-6xl justify-between px-5 pt-8 sm:px-8">
+    <span class="fig-caption">{t('folio.running')} 0 · {t('nav.home')}</span>
+    <span class="fig-caption hidden sm:inline">{t('hero.location')} · MMXXVI</span>
+  </div>
+
+  <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 pt-14 pb-24 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-32">
+    <div class="lg:col-span-7">
+      <p class="eyebrow flex items-center gap-4">
+        <span class="h-px w-8 bg-accent" aria-hidden="true"></span>{t('hero.eyebrow')}
+      </p>
+
+      <h1 id="hero-title" class="mt-8 font-display text-[clamp(2.75rem,7.4vw,6rem)] leading-[0.98] text-ink">
+        <span class="italic">{t('hero.title.a')}</span>
+        <span class="block text-muted">{t('hero.title.b')}</span>
+      </h1>
+
+      <div class="mt-10 grid gap-8 border-l border-accent pl-6 sm:max-w-xl">
+        <p class="font-display text-2xl leading-snug text-ink sm:text-[1.6rem]">{t('hero.subtitle')}</p>
+        <p class="text-[1.0625rem] leading-relaxed text-muted">{t('hero.lede')}</p>
+      </div>
+
+      <div class="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <Button href={routePath('work', lang)}>{t('hero.cta.primary')}</Button>
+        <Button href="#index" variant="ghost" arrow="↓">{t('hero.cta.secondary')}</Button>
+      </div>
+
+      <div class="mt-14">
+        <p class="eyebrow">{t('hero.stack')}</p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {site.stack.map((s) => <li class="border border-rule px-3 py-1.5 font-mono text-[0.75rem] text-ink">{s}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none lg:pl-6">
+      <FolioFigure
+        src={lajas}
+        alt={t('fig.lajas.alt')}
+        fig="0"
+        caption={t('fig.lajas')}
+        place={t('fig.lajas.place')}
+        position="50% 20%"
+        lens="Las Lajas"
+        eager
+        sizes="(min-width: 1024px) 26rem, 90vw"
+      />
+      <p class="reveal glass absolute top-[58%] -left-4 hidden max-w-[16rem] border px-5 py-4 text-[0.8125rem] leading-snug text-muted shadow-2xl sm:block lg:-left-12" style="--reveal-delay:900ms">
+        <span class="mr-2 inline-block size-1.5 -translate-y-px rounded-full bg-warm align-middle" aria-hidden="true"></span>
+        <span class="text-ink">{t('hero.location')}</span> · {t('hero.focus')}
+      </p>
+    </div>
+  </div>
+</section>

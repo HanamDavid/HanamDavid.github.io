@@ -1,0 +1,69 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import ChapterIndex from '../components/ChapterIndex.astro';
+import QuoteInterlude from '../components/QuoteInterlude.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import WorkList from '../components/WorkList.astro';
+import PostList from '../components/PostList.astro';
+import PortraitFolio from '../components/portrait/PortraitFolio.astro';
+import AtelierSpread from '../components/sections/AtelierSpread.astro';
+import Button from '../components/ui/Button.astro';
+import type { Lang } from '../i18n/ui';
+import { routePath, useTranslations } from '../i18n/utils';
+import { getPosts } from '../lib/blog';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const posts = (await getPosts(lang)).slice(0, 3);
+
+const rail = [
+  { id: 'top', label: t('nav.home') },
+  { id: 'index', label: t('index.eyebrow') },
+  { id: 'works', label: t('nav.works') },
+  { id: 'portrait', label: t('portrait.eyebrow') },
+  { id: 'atelier', label: t('nav.atelier') },
+  { id: 'journal', label: t('nav.blog') },
+  { id: 'contact', label: t('nav.contact') },
+];
+---
+
+<MainLayout lang={lang} current="home" rail={rail}>
+  <Hero lang={lang} />
+  <ChapterIndex lang={lang} />
+  <QuoteInterlude id="desire-to-know" lang={lang} />
+
+  <section id="works" aria-labelledby="works-title">
+    <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+      <SectionHeader id="works-title" eyebrow={`I. ${t('works.eyebrow')}`} title={t('works.title')} intro={t('works.intro')} />
+      <div class="mt-16">
+        <WorkList lang={lang} />
+      </div>
+      <div class="mt-12">
+        <Button href={routePath('work', lang)} variant="ghost">{t('works.all')}</Button>
+      </div>
+    </div>
+  </section>
+
+  <PortraitFolio lang={lang} />
+
+  <QuoteInterlude id="beginning-half" lang={lang} tone="deep" />
+
+  <AtelierSpread lang={lang} />
+
+  <section id="journal" aria-labelledby="journal-title">
+    <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+      <SectionHeader id="journal-title" eyebrow={`V. ${t('blog.latest')}`} title={t('blog.title')} intro={t('blog.intro')} />
+      <div class="mt-16">
+        <PostList lang={lang} posts={posts} />
+      </div>
+      <div class="mt-12">
+        <Button href={routePath('blog', lang)} variant="ghost">{t('blog.all')}</Button>
+      </div>
+    </div>
+  </section>
+</MainLayout>

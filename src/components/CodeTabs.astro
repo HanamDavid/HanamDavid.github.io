@@ -1,0 +1,156 @@
+---
+/**
+ * Accessible tab switcher for code samples and diagrams. Every panel is
+ * rendered at build time; a tiny script handles selection. Without JS all
+ * panels are simply stacked.
+ *
+ * A tab either carries `code` (highlighted with Shiki at build time) or names
+ * a `slot` whose content becomes the panel.
+ */
+import { Code } from 'astro:components';
+import { atelierTheme } from '../styles/shiki-theme.mjs';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+export interface Tab {
+  label: string;
+  file?: string;
+  lang?: string;
+  code?: string;
+  slot?: string;
+}
+
+interface Props {
+  id: string;
+  tabs: Tab[];
+  lang: Lang;
+  label?: string;
+}
+
+const { id, tabs, lang, label } = Astro.props;
+const t = useTranslations(lang);
+
+const panels = await Promise.all(
+  tabs.map(async (tab) => (tab.slot ? await Astro.slots.render(tab.slot) : null)),
+);
+---
+
+<div class="code-tabs overflow-hidden border border-rule bg-code" data-tabs>
+  <div class="flex items-stretch justify-between border-b border-rule">
+    <div role="tablist" aria-label={label ?? t('code.tabs')} class="flex overflow-x-auto">
+      {
+        tabs.map((tab, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`${id}-tab-${i}`}
+            aria-controls={`${id}-panel-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="relative shrink-0 whitespace-nowrap px-5 py-3.5 font-mono text-[0.6875rem] tracking-[0.14em] text-faint uppercase transition-colors duration-500 hover:text-ink aria-selected:text-ink after:absolute after:inset-x-5 after:bottom-0 after:h-px after:bg-accent after:opacity-0 after:transition-opacity after:duration-500 aria-selected:after:opacity-100"
+          >
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    tabs.map((tab, i) => (
+      <div
+        role="tabpanel"
+        id={`${id}-panel-${i}`}
+        aria-labelledby={`${id}-tab-${i}`}
+        tabindex="0"
+        data-inactive={i !== 0 ? '' : undefined}
+        data-tab-panel
+        class="focus-visible:outline-offset-[-4px]"
+      >
+        {tab.code ? (
+          <>
+            <div class="flex items-center justify-between gap-4 border-b border-rule px-6 py-2.5">
+              <span class="truncate font-mono text-[0.6875rem] text-faint">{tab.file ?? tab.label}</span>
+              <div class="flex items-center gap-4">
+                {tab.lang && (
+                  <span class="font-mono text-[0.625rem] tracking-[0.2em] text-faint uppercase">{tab.lang}</span>
+                )}
+                <button
+                  type="button"
+                  data-copy
+                  data-copied-label={t('code.copied')}
+                  class="hidden font-mono text-[0.625rem] tracking-[0.2em] text-muted uppercase transition-colors duration-500 hover:text-accent [.js_&]:inline-flex"
+                >
+                  {t('code.copy')}
+                </button>
+              </div>
+            </div>
+            <Code code={tab.code.trimEnd()} lang={tab.lang as any} theme={atelierTheme as any} />
+          </>
+        ) : (
+          <div class="p-6 sm:p-10">
+            <Fragment set:html={panels[i]} />
+          </div>
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  :global(html:not(.js)) .code-tabs [role='tablist'] {
+    display: none;
+  }
+  /* Inactive panels are only hidden once JS is confirmed; without it they stack. */
+  :global(html.js) .code-tabs [data-tab-panel][data-inactive] {
+    display: none;
+  }
+  :global(html:not(.js)) .code-tabs [data-tab-panel] + [data-tab-panel] {
+    border-top: 1px solid var(--rule);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].toggleAttribute('data-inactive', !active);
+      });
+      if (focus) tabs[index].focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        const next =
+          e.key === 'ArrowRight' ? (i === last ? 0 : i + 1)
+          : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1)
+          : e.key === 'Home' ? 0
+          : e.key === 'End' ? last
+          : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        select(next, true);
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+      const original = button.textContent;
+      button.addEventListener('click', async () => {
+        const code = button.closest('[role="tabpanel"]')?.querySelector('pre')?.textContent ?? '';
+        try {
+          await navigator.clipboard.writeText(code);
+          button.textContent = button.dataset.copiedLabel ?? original;
+          setTimeout(() => (button.textContent = original), 1600);
+        } catch {}
+      });
+    });
+  });
+</script>

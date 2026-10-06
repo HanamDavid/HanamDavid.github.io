@@ -1,0 +1,106 @@
+---
+/** Ports & adapters: driving adapters on the left, driven adapters on the right. */
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  id?: string;
+}
+const { lang, id = 'hex' } = Astro.props;
+
+const copy = {
+  en: {
+    title: 'Hexagonal architecture',
+    desc: 'Inbound adapters (HTTP, gRPC, queue consumer) call use cases through inbound ports. The domain core depends only on outbound ports, which are implemented by adapters for PostgreSQL, an event bus and an external API.',
+    inbound: 'INBOUND PORTS', outbound: 'OUTBOUND PORTS', core: 'Domain', coreSub: 'entities · invariants',
+    useCases: 'use cases', repos: 'repositories', driving: 'DRIVING ADAPTERS', driven: 'DRIVEN ADAPTERS',
+    left: ['HTTP / REST', 'gRPC', 'Queue consumer'], right: ['PostgreSQL', 'Event bus', 'External API'],
+  },
+  es: {
+    title: 'Arquitectura hexagonal',
+    desc: 'Los adaptadores de entrada (HTTP, gRPC, consumidor de colas) invocan casos de uso mediante puertos de entrada. El núcleo de dominio solo depende de puertos de salida, implementados por adaptadores para PostgreSQL, un bus de eventos y una API externa.',
+    inbound: 'PUERTOS DE ENTRADA', outbound: 'PUERTOS DE SALIDA', core: 'Dominio', coreSub: 'entidades · invariantes',
+    useCases: 'casos de uso', repos: 'repositorios', driving: 'ADAPTADORES PRIMARIOS', driven: 'ADAPTADORES SECUNDARIOS',
+    left: ['HTTP / REST', 'gRPC', 'Consumidor de colas'], right: ['PostgreSQL', 'Bus de eventos', 'API externa'],
+  },
+}[lang];
+
+const cx = 320, cy = 220;
+const hex = (r: number) =>
+  Array.from({ length: 6 }, (_, i) => {
+    const a = (i * 60 * Math.PI) / 180;
+    return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+  }).join(' ');
+const rows = [130, 220, 310];
+// Horizontal distance from the center to the outer hexagon's edge at a given y.
+const edge = (y: number) => 170 - Math.abs(y - cy) * Math.tan(Math.PI / 6);
+---
+
+<div class="overflow-x-auto">
+  <svg
+    viewBox="0 0 640 440"
+    class="mx-auto block w-full min-w-[540px] max-w-3xl text-ink"
+    role="img"
+    aria-labelledby={`${id}-title ${id}-desc`}
+  >
+    <title id={`${id}-title`}>{copy.title}</title>
+    <desc id={`${id}-desc`}>{copy.desc}</desc>
+    <defs>
+      <marker id={`${id}-arrow`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 8 4 0 8" fill="none" stroke="currentColor" stroke-width="1" />
+      </marker>
+    </defs>
+
+    <g font-family="var(--font-mono)" font-size="9" letter-spacing="1.6" fill="currentColor" opacity="0.6">
+      <text x="70" y="62" text-anchor="middle">{copy.driving}</text>
+      <text x="570" y="62" text-anchor="middle">{copy.driven}</text>
+    </g>
+
+    <!-- application boundary + core -->
+    <polygon points={hex(170)} fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.55" />
+    <polygon points={hex(150)} fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 5" opacity="0.45" />
+    <polygon points={hex(90)} class="fill-accent-soft text-accent" stroke="currentColor" stroke-width="1" />
+
+    <g font-family="var(--font-serif)" fill="currentColor" text-anchor="middle">
+      <text x={cx} y={cy + 2} font-size="22" font-style="italic">{copy.core}</text>
+    </g>
+    <g font-family="var(--font-mono)" fill="currentColor" text-anchor="middle" font-size="8.5" letter-spacing="1.2">
+      <text x={cx} y={cy + 22} opacity="0.7" font-size="7.5" letter-spacing="0.8">{copy.coreSub}</text>
+      <text x={cx} y={cy - 108} opacity="0.65">{copy.inbound} → {copy.useCases}</text>
+      <text x={cx} y={cy + 118} opacity="0.65">{copy.outbound} → {copy.repos}</text>
+    </g>
+
+    <!-- inbound ports (left edge) and outbound ports (right edge) -->
+    <g class="text-accent" fill="currentColor">
+      {rows.map((y) => <rect x={cx - edge(y) - 4} y={y - 4} width="8" height="8" transform={`rotate(45 ${cx - edge(y)} ${y})`} />)}
+      {rows.map((y) => <rect x={cx + edge(y) - 4} y={y - 4} width="8" height="8" transform={`rotate(45 ${cx + edge(y)} ${y})`} />)}
+    </g>
+
+    <!-- adapters -->
+    <g font-family="var(--font-sans)" font-size="11" fill="currentColor">
+      {
+        copy.left.map((label, i) => (
+          <g>
+            <rect x="8" y={rows[i] - 17} width="124" height="34" rx="2" class="fill-surface" stroke="currentColor" stroke-width="0.7" opacity="0.9" />
+            <text x="70" y={rows[i] + 4} text-anchor="middle">{label}</text>
+            <line x1="134" y1={rows[i]} x2={cx - edge(rows[i]) - 8} y2={rows[i]} stroke="currentColor" stroke-width="0.8" marker-end={`url(#${id}-arrow)`} opacity="0.7" />
+          </g>
+        ))
+      }
+      {
+        copy.right.map((label, i) => (
+          <g>
+            <rect x="508" y={rows[i] - 17} width="124" height="34" rx="2" class="fill-surface" stroke="currentColor" stroke-width="0.7" opacity="0.9" />
+            <text x="570" y={rows[i] + 4} text-anchor="middle">{label}</text>
+            <line x1={cx + edge(rows[i]) + 8} y1={rows[i]} x2="504" y2={rows[i]} stroke="currentColor" stroke-width="0.8" marker-end={`url(#${id}-arrow)`} opacity="0.7" />
+          </g>
+        ))
+      }
+    </g>
+
+    <!-- dependency rule -->
+    <g font-family="var(--font-mono)" font-size="8.5" letter-spacing="1.2" fill="currentColor" opacity="0.6" text-anchor="middle">
+      <text x={cx} y="420">{lang === 'es' ? 'LAS DEPENDENCIAS APUNTAN HACIA EL DOMINIO' : 'DEPENDENCIES POINT INWARD'}</text>
+    </g>
+  </svg>
+</div>

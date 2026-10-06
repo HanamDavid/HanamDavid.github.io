@@ -1,0 +1,46 @@
+---
+/** Previous / next chapter links, so every page leads somewhere. */
+import type { Lang } from '../../i18n/ui';
+import { routePath, useTranslations, type RouteKey } from '../../i18n/utils';
+import { pageChapters } from '../../data/chapters';
+
+interface Props {
+  lang: Lang;
+  current: RouteKey;
+}
+const { lang, current } = Astro.props;
+const t = useTranslations(lang);
+const i = pageChapters.findIndex((c) => c.key === current);
+const prev = pageChapters[i - 1];
+const next = pageChapters[i + 1] ?? pageChapters[0];
+---
+
+<nav aria-label={t('chapter.next')} class="border-t border-rule">
+  <div class="mx-auto grid max-w-6xl sm:grid-cols-2">
+    {
+      prev ? (
+        <a
+          href={routePath(prev.key, lang)}
+          class="group flex flex-col gap-2 border-b border-rule px-5 py-10 transition-colors duration-700 hover:bg-accent-soft sm:border-r sm:border-b-0 sm:px-8"
+        >
+          <span class="eyebrow">← {t('chapter.prev')}</span>
+          <span class="font-display text-2xl text-ink">
+            <span class="text-accent italic">{prev.numeral}.</span> {t(prev.title)}
+          </span>
+        </a>
+      ) : (
+        <span class="hidden sm:block" />
+      )
+    }
+    <a
+      href={routePath(next.key, lang)}
+      class="group flex flex-col items-end gap-2 px-5 py-10 text-right transition-colors duration-700 hover:bg-accent-soft sm:px-8"
+    >
+      <span class="eyebrow">{t('chapter.next')} →</span>
+      <span class="font-display text-2xl text-ink">
+        <span class="text-accent italic">{next.numeral}.</span> {t(next.title)}
+      </span>
+      <span class="max-w-sm text-[0.875rem] text-muted">{t(next.desc)}</span>
+    </a>
+  </div>
+</nav>

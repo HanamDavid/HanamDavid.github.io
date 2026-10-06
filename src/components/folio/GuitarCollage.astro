@@ -1,0 +1,67 @@
+---
+/**
+ * The guitar photograph recomposed as the original collage: three crops of
+ * the same frame, offset, each drifting at its own tempo — counterpoint.
+ */
+import { Picture } from 'astro:assets';
+import guitar from '../../assets/deco/guitar.jpg';
+
+interface Props {
+  alt: string;
+  lens?: string;
+  fig?: string;
+  caption?: string;
+  place?: string;
+  class?: string;
+}
+const { alt, lens = 'Improv', fig, caption, place, class: className } = Astro.props;
+
+const crops = [
+  // [box classes, object-position, parallax from/to, delay]
+  { box: 'left-0 top-[14%] w-[46%] aspect-[3/4]', pos: '18% 50%', from: '10%', to: '-10%', delay: 0, hover: 'group-hover:-translate-x-3 group-hover:-rotate-1' },
+  { box: 'right-0 top-0 w-[62%] aspect-[16/10]', pos: '70% 30%', from: '-6%', to: '6%', delay: 150, hover: 'group-hover:translate-x-2 group-hover:-translate-y-3' },
+  { box: 'left-[22%] bottom-0 w-[58%] aspect-[16/9]', pos: '58% 80%', from: '16%', to: '-14%', delay: 300, hover: 'group-hover:translate-y-3 group-hover:rotate-1' },
+];
+---
+
+<figure class:list={['group relative', className]}>
+  <div class="relative aspect-[5/4]" data-cursor="view" data-cursor-label={lens}>
+    {
+      crops.map((c, i) => (
+        <div class:list={['parallax absolute', c.box]} style={`--px-from:${c.from};--px-to:${c.to}`}>
+          <div class:list={['absolute inset-0 transition-[translate,rotate] duration-[1200ms] ease-(--ease-heavy)', c.hover]}>
+          <div
+            class="unveil absolute inset-0 overflow-hidden border border-alabaster/10 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)] transition-shadow duration-1000 group-hover:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.85)]"
+            style={`transition-delay:${c.delay}ms`}
+          >
+            <Picture
+              src={guitar}
+              alt={i === 1 ? alt : ''}
+              aria-hidden={i === 1 ? undefined : 'true'}
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[400, 700, 1000]}
+              sizes="(min-width: 1024px) 24rem, 60vw"
+              loading="lazy"
+              class="unveil-img h-full w-full object-cover transition-[filter] duration-1000 group-hover:contrast-[1.08] group-hover:saturate-[1.15]"
+              style={`object-position:${c.pos}`}
+            />
+          </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  {
+    (fig || caption) && (
+      <figcaption class="fig-caption mt-6 flex justify-between gap-6">
+        <span>
+          {fig && <span class="text-accent">Fig. {fig}</span>}
+          {fig && caption && ' — '}
+          {caption}
+        </span>
+        {place && <span class="text-right">{place}</span>}
+      </figcaption>
+    )
+  }
+</figure>

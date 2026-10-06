@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getStaticPostPaths } from '../../lib/paths';
+import Page from '../../views/BlogPost.astro';
+
+export const getStaticPaths = (async () => getStaticPostPaths('en')) satisfies GetStaticPaths;
+
+type Props = Awaited<ReturnType<typeof getStaticPostPaths>>[number]['props'];
+---
+
+<Page {...(Astro.props as Props)} />

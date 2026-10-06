@@ -1,0 +1,568 @@
+@import "tailwindcss";
+
+/* Self-hosted variable fonts (latin subsets are served through unicode-range) */
+@import "@fontsource-variable/newsreader/wght.css";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+/* Theme toggling is driven by [data-theme] on <html>, not the OS preference */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* ------------------------------------------------------------------
+   1. Raw palette: navy + lavender, sampled from the portrait
+      (suit navy, tie royal, rosary garnet, watch silver, echo teal)
+   ------------------------------------------------------------------ */
+@theme {
+  --color-navy-975: #060920;
+  --color-navy-950: #0a0e2e;
+  --color-navy-900: #0f1440;
+  --color-navy-800: #172058;
+  --color-navy-700: #243077;
+  --color-royal: #3a4fc2;
+  --color-lavender: #c8c3f4;
+  --color-lavender-400: #a79fea;
+  --color-lavender-deep: #4a4391;
+  --color-teal-950: #002b33;
+  --color-teal-900: #0c2a2e;
+  --color-garnet: #8a2e3b;
+  --color-silver: #bdb8c6;
+  --color-rose: #cfa9a1;
+  --color-alabaster: #f3efe6;
+  --color-linen: #f8f6f0;
+  --color-sage: #d4e2d4;
+  /* sampled from the root photographs */
+  --color-peach: #e9b49a; /* Golden Hour, Bogotá */
+  --color-ember: #f2a65a; /* Golden Hour horizon */
+  --color-violet: #2e1a57; /* guitar duotone shadow */
+  --color-coral: #c9575a; /* guitar duotone light */
+
+  --font-serif: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --ease-heavy: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --tracking-eyebrow: 0.28em;
+  --breakpoint-xs: 26rem;
+  --breakpoint-3xl: 85rem;
+}
+
+/* ------------------------------------------------------------------
+   2. Semantic tokens: navy (default) / alabaster editorial (light)
+   ------------------------------------------------------------------ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--color-navy-950);
+  --bg-elevated: var(--color-navy-900);
+  --bg-sunken: var(--color-navy-975);
+  --bg-deep: var(--color-teal-900);
+  --fg: var(--color-alabaster);
+  --fg-muted: color-mix(in oklab, var(--color-alabaster) 76%, var(--color-navy-950));
+  --fg-faint: color-mix(in oklab, var(--color-alabaster) 60%, var(--color-navy-950));
+  --rule: color-mix(in oklab, var(--color-lavender) 16%, transparent);
+  --rule-strong: color-mix(in oklab, var(--color-lavender) 34%, transparent);
+  --accent: var(--color-lavender);
+  --accent-soft: color-mix(in oklab, var(--color-lavender) 12%, transparent);
+  --accent-2: var(--color-rose);
+  --signal: var(--color-garnet);
+  --glow: var(--color-royal);
+  --warm: var(--color-peach);
+  --velvet: radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--color-violet) 70%, transparent), transparent 60%),
+    radial-gradient(120% 140% at 100% 100%, color-mix(in oklab, var(--color-royal) 30%, transparent), transparent 55%);
+  --code-bg: var(--color-navy-975);
+  --veil-a: color-mix(in oklab, var(--color-royal) 30%, transparent);
+  --veil-b: color-mix(in oklab, var(--color-teal-900) 75%, transparent);
+  --selection: color-mix(in oklab, var(--color-lavender) 35%, transparent);
+
+  /* Syntax tokens, read by the css-variables Shiki theme */
+  --code-fg: #e7e3ee;
+  --code-comment: #8c90b4;
+  --code-keyword: #c8c3f4;
+  --code-string: #d4e2d4;
+  --code-function: #f3efe6;
+  --code-type: #a9b8f0;
+  --code-constant: #e3b9ae;
+  --code-punctuation: #9da1c2;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--color-linen);
+  --bg-elevated: var(--color-alabaster);
+  --bg-sunken: #eeeaf3;
+  --bg-deep: #e7ecee;
+  --fg: var(--color-navy-950);
+  --fg-muted: color-mix(in oklab, var(--color-navy-950) 76%, var(--color-linen));
+  --fg-faint: color-mix(in oklab, var(--color-navy-950) 62%, var(--color-linen));
+  --rule: color-mix(in oklab, var(--color-navy-950) 13%, transparent);
+  --rule-strong: color-mix(in oklab, var(--color-navy-950) 28%, transparent);
+  --accent: var(--color-lavender-deep);
+  --accent-soft: color-mix(in oklab, var(--color-lavender) 40%, transparent);
+  --accent-2: var(--color-garnet);
+  --signal: var(--color-garnet);
+  --glow: var(--color-lavender);
+  --warm: #b4643f;
+  --velvet: radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--color-lavender) 45%, transparent), transparent 60%),
+    radial-gradient(120% 140% at 100% 100%, color-mix(in oklab, var(--color-peach) 30%, transparent), transparent 55%);
+  --code-bg: #efecf5;
+  --veil-a: color-mix(in oklab, var(--color-lavender) 30%, transparent);
+  --veil-b: color-mix(in oklab, var(--color-rose) 18%, transparent);
+  --selection: color-mix(in oklab, var(--color-lavender) 60%, transparent);
+
+  --code-fg: #0f1440;
+  --code-comment: #5f6380;
+  --code-keyword: #4a4391;
+  --code-string: #2f5d3a;
+  --code-function: #0a0e2e;
+  --code-type: #243077;
+  --code-constant: #8a2e3b;
+  --code-punctuation: #4b5070;
+}
+
+/* Expose semantic tokens as Tailwind utilities: bg-surface, text-ink, border-rule… */
+@theme inline {
+  --color-surface: var(--bg);
+  --color-elevated: var(--bg-elevated);
+  --color-sunken: var(--bg-sunken);
+  --color-ink: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-faint: var(--fg-faint);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-2: var(--accent-2);
+  --color-deep: var(--bg-deep);
+  --color-signal: var(--signal);
+  --color-glow: var(--glow);
+  --color-warm: var(--warm);
+  --color-code: var(--code-bg);
+}
+
+/* ------------------------------------------------------------------
+   3. Custom utilities
+   ------------------------------------------------------------------ */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+@utility hairline {
+  border: 1px solid var(--rule);
+}
+
+@utility glass {
+  background-color: color-mix(in oklab, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  border-color: var(--rule);
+}
+
+@utility gradient-veil {
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, var(--veil-a), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 30%, var(--veil-b), transparent 65%);
+}
+
+@utility link-quiet {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.3em;
+  transition:
+    text-decoration-color 400ms var(--ease-heavy),
+    text-underline-offset 400ms var(--ease-heavy),
+    color 400ms var(--ease-heavy);
+  &:hover {
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.42em;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 350;
+  letter-spacing: -0.02em;
+}
+
+/* ------------------------------------------------------------------
+   4. Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background-color: var(--bg);
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 600ms var(--ease-heavy),
+      color 600ms var(--ease-heavy);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--selection);
+    color: var(--fg);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--rule-strong);
+    border-radius: 999px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   5. Scroll reveal (only hides content once JS is confirmed)
+   ------------------------------------------------------------------ */
+@layer components {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 900ms var(--ease-heavy),
+      transform 900ms var(--ease-heavy);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Shiki output */
+  .astro-code {
+    background-color: transparent !important;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    padding: 1.25rem 1.5rem;
+    overflow-x: auto;
+    tab-size: 2;
+    /* Keep operators literal (<-, !=) rather than ligatures */
+    font-variant-ligatures: none;
+  }
+  .astro-code code {
+    font-family: inherit;
+  }
+
+  /* Long-form case study prose */
+  .prose-atelier {
+    color: var(--fg-muted);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+  .prose-atelier > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-atelier h2 {
+    color: var(--fg);
+    font-size: 1.75rem;
+    margin-top: 2.25em;
+  }
+  .prose-atelier h3 {
+    color: var(--fg);
+    font-size: 1.35rem;
+    margin-top: 1.75em;
+  }
+  .prose-atelier strong {
+    color: var(--fg);
+    font-weight: 550;
+  }
+  .prose-atelier a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 0.3em;
+  }
+  .prose-atelier ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-atelier ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .prose-atelier ul > li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .prose-atelier blockquote {
+    border-left: 1px solid var(--accent);
+    padding-left: 1.5rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--fg);
+  }
+  .prose-atelier :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+  .prose-atelier pre {
+    border: 1px solid var(--rule);
+    background-color: var(--code-bg) !important;
+    border-radius: 4px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   6. Scroll-driven motion (CSS only; static where unsupported)
+   Elements set --px-from / --px-to (and optionally --px-x-from / --px-x-to).
+   ------------------------------------------------------------------ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax {
+      animation: parallax-shift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+      will-change: transform;
+    }
+    .reading-progress {
+      animation: reading-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes parallax-shift {
+  from {
+    transform: translate3d(var(--px-x-from, 0), var(--px-from, 0), 0) scale(var(--px-scale-from, 1));
+  }
+  to {
+    transform: translate3d(var(--px-x-to, 0), var(--px-to, 0), 0) scale(var(--px-scale-to, 1));
+  }
+}
+
+@keyframes reading-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reading-progress {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Portrait echoes: dissolve the photo's hard side crops into the background */
+.echo-fade {
+  -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 34%, #000 45%, transparent 78%);
+  mask-image: radial-gradient(ellipse 58% 62% at 50% 34%, #000 45%, transparent 78%);
+}
+
+
+/* ------------------------------------------------------------------
+   7. Folio editorial details
+   ------------------------------------------------------------------ */
+
+/* Velvet: a fine film grain over everything, below the content's contrast threshold */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@utility bg-velvet {
+  background-image: var(--velvet);
+}
+
+/* Unveil: images rise from behind a curtain, then settle */
+.js .unveil {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1300ms var(--ease-heavy);
+}
+.js .unveil .unveil-img {
+  transform: scale(1.14);
+  transition: transform 2200ms var(--ease-heavy);
+}
+.js .unveil.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+.js .unveil.is-visible .unveil-img {
+  transform: none;
+}
+
+/* Draw: hairline outlines trace themselves in */
+.js .draw path,
+.js .draw rect,
+.js .draw polygon {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2400ms var(--ease-heavy) var(--draw-delay, 300ms);
+}
+.js .draw.is-visible path,
+.js .draw.is-visible rect,
+.js .draw.is-visible polygon {
+  stroke-dashoffset: 0;
+}
+
+/* CTA — velvet: lavender satin with a slow sheen */
+.btn-velvet {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.75rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  color: var(--color-navy-950);
+  background: linear-gradient(135deg, #ddd9fb 0%, var(--color-lavender) 45%, var(--color-lavender-400) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 10px 30px -12px color-mix(in oklab, var(--color-lavender) 70%, transparent);
+  transition:
+    box-shadow 700ms var(--ease-heavy),
+    transform 700ms var(--ease-heavy);
+}
+.btn-velvet::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  z-index: -1;
+  width: 50%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: skewX(-18deg);
+  transition: left 1100ms var(--ease-heavy);
+}
+.btn-velvet:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 18px 40px -14px color-mix(in oklab, var(--color-lavender) 90%, transparent);
+}
+.btn-velvet:hover::before {
+  left: 120%;
+}
+[data-theme="light"] .btn-velvet:not([data-theme="dark"] .btn-velvet) {
+  color: var(--color-alabaster);
+  background: linear-gradient(135deg, var(--color-navy-800) 0%, var(--color-navy-950) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 12px 30px -14px color-mix(in oklab, var(--color-navy-950) 70%, transparent);
+}
+
+/* CTA — ghost: hairline that fills from the left */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.75rem;
+  font-size: 0.875rem;
+  color: var(--fg);
+  border: 1px solid var(--rule-strong);
+  background: linear-gradient(var(--accent-soft), var(--accent-soft)) no-repeat left / 0% 100%;
+  transition:
+    background-size 800ms var(--ease-heavy),
+    border-color 600ms var(--ease-heavy);
+}
+.btn-ghost:hover {
+  background-size: 100% 100%;
+  border-color: var(--accent);
+}
+.btn-velvet .btn-arrow,
+.btn-ghost .btn-arrow {
+  display: inline-block;
+  transition: transform 700ms var(--ease-heavy);
+}
+.btn-velvet:hover .btn-arrow,
+.btn-ghost:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Folio captions */
+.fig-caption {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .unveil,
+  .js .unveil .unveil-img {
+    clip-path: none;
+    transform: none;
+  }
+  .js .draw path,
+  .js .draw rect,
+  .js .draw polygon {
+    stroke-dashoffset: 0;
+  }
+}

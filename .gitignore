@@ -50,3 +50,10 @@ resources/
 /Catedral.svg
 /Golden_Hour.svg
 /guitar_improv.svg
+
+# mimirs index
+.mimirs/
+
+# Local-only archives
+/temp/
+/Clair de Lune (Studio Version).mp3

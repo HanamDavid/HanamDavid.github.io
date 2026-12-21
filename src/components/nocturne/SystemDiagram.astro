@@ -1,0 +1,23 @@
+---
+import type { ProjectAnalysis } from '../../data/project-analysis';
+import type { Lang } from '../../i18n/ui';
+interface Props { analysis: ProjectAnalysis; lang: Lang; slug: string; }
+const {analysis,lang,slug} = Astro.props;
+if (!analysis) throw new Error(`Falta el análisis de ${slug}. Agrégalo en src/data/project-analysis.ts.`);
+if (analysis.nodes.length !== 6 || analysis.flow.length !== 6) throw new Error(`El mapa de ${slug} necesita seis nodos y seis etiquetas de flujo.`);
+const es = lang==='es';
+const positions = [{x:30,y:55},{x:340,y:55},{x:650,y:55},{x:650,y:235},{x:340,y:235},{x:30,y:235}];
+const edges = ['M250 97H340','M560 97H650','M760 139V235','M650 277H560','M340 277H250'];
+---
+<div class="system-diagram" data-architecture>
+<div class="diagram-toolbar"><span class="eyebrow">{es?'MAPA DEL SISTEMA':'SYSTEM MAP'}</span><div class="diagram-modes" role="group" aria-label={es?'Vista del diagrama':'Diagram view'}><button type="button" data-diagram-mode="architecture" aria-pressed="true">{es?'Arquitectura':'Architecture'}</button><button type="button" data-diagram-mode="flow" aria-pressed="false">{es?'Flujo':'Flow'}</button></div></div>
+<div class="diagram-viewport"><svg viewBox="0 0 900 365" role="img" aria-labelledby={`${slug}-diagram-title ${slug}-diagram-desc`}>
+<title id={`${slug}-diagram-title`}>{es?'Arquitectura conceptual del proyecto':'Conceptual project architecture'}</title><desc id={`${slug}-diagram-desc`}>{analysis.nodes.map(n=>n.title[lang]).join(' → ')}. {es?'Selecciona un componente en la lista para ver su responsabilidad.':'Select a component in the list to see its responsibility.'}</desc>
+<defs><marker id={`${slug}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="currentColor"/></marker></defs>
+{edges.map(d=><g><path class="system-edge" d={d} fill="none" marker-end={`url(#${slug}-arrow)`}/><path class="system-current" d={d} fill="none"/></g>)}
+{analysis.nodes.map((node,i)=><g class="system-node" data-node-visual={node.id} data-active={i===0?'true':undefined}><rect x={positions[i].x} y={positions[i].y} width="220" height="84" rx="3"/><text class="node-number" x={positions[i].x+18} y={positions[i].y+23}>0{i+1}</text><text class="node-title" x={positions[i].x+18} y={positions[i].y+55} data-architecture-label={node.title[lang]} data-flow-label={analysis.flow[i][lang]}>{node.title[lang]}</text><circle cx={positions[i].x+200} cy={positions[i].y+20} r="2"/></g>)}
+</svg></div>
+<div class="diagram-node-list" role="group" aria-label={es?'Componentes del sistema':'System components'}>{analysis.nodes.map((node,i)=><button type="button" data-node={node.id} data-description={node.detail[lang]} aria-pressed={i===0?'true':'false'} aria-controls={`${slug}-node-detail`}><span>0{i+1}</span>{node.title[lang]}</button>)}</div>
+<p class="diagram-detail" id={`${slug}-node-detail`} aria-live="polite">{analysis.nodes[0].detail[lang]}</p>
+<p class="diagram-caption">{es?'ESQUEMA CONCEPTUAL · Basado en las decisiones documentadas; no representa una topología de despliegue exhaustiva.':'CONCEPTUAL DIAGRAM · Based on documented decisions; not an exhaustive deployment topology.'}</p>
+</div>

@@ -1,0 +1,47 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import '../styles/editions/editions.css';
+import '../styles/nocturne.css';
+import Cursor from '../components/ui/Cursor.astro';
+import { site } from '../data/site';
+import type { Lang } from '../i18n/ui';
+import { homePath, routePath } from '../i18n/utils';
+interface Props { title?: string; description?: string; lang?: Lang; current?: 'home'|'blog'|'work'; type?: 'website'|'article'; noindex?: boolean; alternates?: Record<Lang,string>; }
+const { title, description: descriptionProp, lang='en', current='home', type='website', alternates, noindex=false } = Astro.props;
+const es = lang === 'es';
+const description = descriptionProp ?? (es ? 'Ingeniería con alma. Juan David Guarnizo: sistemas, pensamiento y belleza. Un oficio al servicio de lo que permanece.' : 'Engineering with soul. Juan David Guarnizo: systems, thought and beauty. A craft in service of what endures.');
+const home = routePath('home', lang);
+const other: Lang = es ? 'en' : 'es';
+const switchHref = alternates?.[other] ?? routePath('home', other);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${es ? 'Ingeniería con alma' : 'Engineering with soul'}`;
+const nav = [{id:'home',label:es?'Inicio':'Home',href:home},{id:'blog',label:es?'Cuaderno':'Journal',href:routePath('blog',lang)},{id:'work',label:es?'Proyectos':'Projects',href:routePath('work',lang)}];
+---
+<!doctype html>
+<html lang={lang} data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{pageTitle}</title><meta name="description" content={description}/><meta name="author" content={site.name}/>{noindex && <meta name="robots" content="noindex, nofollow"/>}<meta name="theme-color" content="#0b111c"/>
+<link rel="canonical" href={canonical}/><link rel="icon" href="/favicon.svg"/><link rel="sitemap" href="/sitemap-index.xml"/>
+{alternates && Object.entries(alternates).map(([l,path])=><link rel="alternate" hreflang={l} href={new URL(path,Astro.site)}/>)}
+<link rel="alternate" type="application/rss+xml" title={es?'Cuaderno — Juan David Guarnizo':'Journal — Juan David Guarnizo'} href={es?'/es/rss.xml':'/rss.xml'}/>
+<meta property="og:type" content={type}/><meta property="og:title" content={pageTitle}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL('/og.png',Astro.site)}/><meta name="twitter:card" content="summary_large_image"/>
+<script is:inline>document.documentElement.classList.add("js");</script>
+<ClientRouter />
+</head>
+<body class="edition edition-a nocturne" data-page={current}>
+<a class="skip" href="#main">{es?'Saltar al contenido':'Skip to content'}</a>
+<div class="reading-line" aria-hidden="true"></div>
+<div class="ambience" aria-hidden="true"><div class="light-field"></div><div class="ocean-light" data-depth="0.035"></div><div class="night-orbit" data-depth="0.06"></div><div class="dust-layer" data-depth="0.11">{Array.from({length:24},(_,i)=><i style={`--i:${i};left:${(i*47)%100}%;top:${(i*31)%100}%`}></i>)}</div></div>
+<canvas class="water-surface" aria-hidden="true"></canvas>
+<header class="masthead"><a class="wordmark" href={home} aria-label={`Juan David Guarnizo — ${es?'Inicio':'Home'}`}><span class="monogram">jd<span>g</span></span><span>JUAN DAVID<br/>GUARNIZO</span></a><nav aria-label={es?'Navegación principal':'Main navigation'}>{nav.map(n=><a href={n.href} aria-current={current===n.id?'page':undefined}>{n.label}</a>)}</nav><div class="masthead-tools"><a class="header-contact" href={homePath(lang,'#correspondencia')} data-magnetic>{es?'Conversemos':'Get in touch'} <span>↗</span></a><a class="lang-switch" href={switchHref} hreflang={other} lang={other} aria-label={es?'Read this page in English':'Leer esta página en español'} data-magnetic><span aria-current={es?undefined:'true'}>EN</span><i aria-hidden="true">/</i><span aria-current={es?'true':undefined}>ES</span></a></div></header>
+<main id="main"><slot /></main>
+<footer class="footer"><a class="footer-signature" href={home}>Juan David <em>Guarnizo.</em></a><div><span>© {new Date().getFullYear()} JUAN DAVID GUARNIZO</span><span>{es?'HECHO CON INTENCIÓN. BAJO LA MISMA LUNA.':'MADE WITH INTENTION. UNDER THE SAME MOON.'} ☾</span></div><a href="#main">{es?'Volver arriba':'Back to top'} ↑</a></footer>
+<div class="sound-player" transition:persist="nocturne-player"><button id="sound-toggle" type="button" aria-pressed="false" aria-label={es?'Reproducir Clair de lune':'Play Clair de lune'}><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">{es?'Escuchar Clair de lune':'Listen to Clair de lune'}</span></button><button id="effects-toggle" type="button" aria-pressed="false" aria-label={es?'Activar sonidos de interacción':'Turn on interaction sounds'} title={es?'Sonidos de interacción':'Interaction sounds'}>✧</button></div>
+<p id="audio-status" class="sr-only" role="status" transition:persist="nocturne-audio-status"></p>
+<audio id="moon-audio" src="/audio/clair-de-lune.mp3" loop preload="metadata" transition:persist="nocturne-audio"></audio>
+<Cursor />
+<script src="../components/editions/experience.ts"></script>
+</body>
+</html>

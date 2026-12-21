@@ -1,0 +1,12 @@
+---
+import PortraitLayer from '../portrait/PortraitLayer.astro';
+import type { Lang } from '../../i18n/ui';
+interface Props { lang?: Lang; }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+---
+<figure class="portrait-composition" data-tilt data-cursor="view" data-cursor-label={es?'Eco':'Echo'}>
+<div class="portrait-orbit" aria-hidden="true"><span>φ · 1.618</span></div>
+<div class="portrait-window"><div class="portrait-halo" aria-hidden="true"></div><div class="portrait-echoes"><div class="portrait-exposure exposure-mono"><PortraitLayer layer="mono" eager sizes="(max-width:700px) 85vw, 40vw" /></div><div class="portrait-exposure exposure-teal"><PortraitLayer layer="teal" eager sizes="(max-width:700px) 85vw, 40vw" /></div><div class="portrait-exposure exposure-navy"><PortraitLayer layer="navy" eager alt={es?'Juan David Guarnizo, ingeniero de software':'Juan David Guarnizo, software engineer'} sizes="(max-width:700px) 85vw, 40vw" /></div></div></div>
+<figcaption><span>{es?'FIG. 01 — EL ARTÍFICE':'FIG. 01 — THE MAKER'}</span><span>BOGOTÁ, CO</span></figcaption>
+</figure>

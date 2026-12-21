@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: ImageMetadata|string; alt: string; caption?: string; credit?: string; creditHref?: string; number?: string; variant?: 'wide'|'arch'|'contained'; width?: number; height?: number; }
+const {src,alt,caption,credit,creditHref,number='I',variant='wide',width,height}=Astro.props;
+if(!alt?.trim())throw new Error('Figure necesita un texto alternativo descriptivo.');
+if(typeof src==='string'&&(!width||!height))throw new Error('Las imágenes de public/ o remotas necesitan width y height en Figure.');
+---
+<figure class:list={['blog-figure',`figure-${variant}`]} data-blog-block="figure">
+<div class="blog-image-frame" data-cursor="view" data-cursor-label="Contemplar"><span class="image-registration registration-tl" aria-hidden="true"></span><span class="image-registration registration-br" aria-hidden="true"></span><div class="blog-image-window">{typeof src==='string'?<img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async"/>:<Image src={src} alt={alt} widths={[640,960,1440]} sizes="(max-width:700px) 86vw, 960px" format="webp" loading="lazy"/>}</div></div>
+<figcaption><span class="figure-index">FIG. {number}</span><span class="figure-caption">{caption}{credit&&<span class="figure-credit">{creditHref?<a href={creditHref} rel="noopener noreferrer">{credit} ↗</a>:credit}</span>}</span><span class="figure-ornament" aria-hidden="true">✦</span></figcaption>
+</figure>

@@ -1,86 +1,38 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
-import MainLayout from './MainLayout.astro';
-import CaseStudy from '../components/CaseStudy.astro';
-import Breadcrumbs from '../components/nav/Breadcrumbs.astro';
-import { homePath, routePath, slugOf, useTranslations, workPath } from '../i18n/utils';
+import { Code } from 'astro:components';
+import NocturneLayout from './NocturneLayout.astro';
+import SystemDiagram from '../components/nocturne/SystemDiagram.astro';
+import ProjectEvidence from '../components/nocturne/ProjectEvidence.astro';
+import Aristotle from '../components/nocturne/Aristotle.astro';
+import { projectAnalysis } from '../data/project-analysis';
+import { atelierTheme } from '../styles/shiki-theme.mjs';
+import { routePath, slugOf, workPath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
-
-interface Props {
-  work: CollectionEntry<'works'>;
-  index: number;
-  /** Languages in which this case study exists. */
-  available: Lang[];
-  prev?: CollectionEntry<'works'>;
-  next?: CollectionEntry<'works'>;
-}
-
-const { work, index, available, prev, next } = Astro.props;
-const lang = work.data.lang;
-const t = useTranslations(lang);
-const slug = slugOf(work.id);
-const { Content } = await render(work);
-
-const alternates = Object.fromEntries(
-  (['en', 'es'] as Lang[]).map((l) => [l, available.includes(l) ? workPath(slug, l) : homePath(l)]),
-) as Record<Lang, string>;
+interface Props {work:CollectionEntry<'works'>;index:number;available:Lang[];prev?:CollectionEntry<'works'>;next?:CollectionEntry<'works'>;}
+const {work,index,available,prev,next}=Astro.props;
+const {data}=work;
+const lang=data.lang;
+const es=lang==='es';
+const slug=slugOf(work.id);
+const analysis=projectAnalysis[slug];
+const {Content}=await render(work);
+const alternates=Object.fromEntries((['en','es'] as Lang[]).map(l=>[l,available.includes(l)?workPath(slug,l):routePath('work',l)])) as Record<Lang,string>;
+const chapters=[['context',es?'Contexto':'Context'],['architecture',es?'Arquitectura':'Architecture'],['analysis',es?'Análisis':'Analysis'],['outcomes',es?'Resultados':'Outcomes'],['post-mortem','Post-mortem']];
 ---
-
-<MainLayout
-  lang={lang}
-  current="work"
-  title={work.data.title}
-  description={work.data.summary}
-  alternates={alternates}
-  type="article"
-  rail={[
-    { id: `work-${slug}`, label: t('case.overview') },
-    { id: 'schema', label: t('case.schema') },
-    { id: 'notes', label: t('case.notes') },
-  ]}
->
-  <div class="mx-auto max-w-6xl px-5 pt-16 pb-24 sm:px-8 lg:pt-24">
-    <Breadcrumbs
-      label={t('breadcrumb.label')}
-      items={[
-        { label: t('nav.home'), href: homePath(lang) },
-        { label: t('nav.works'), href: routePath('work', lang) },
-        { label: work.data.title },
-      ]}
-    />
-
-    <div class="mt-12">
-      <CaseStudy work={work} index={index} mode="detail" />
-    </div>
-
-    <section id="notes" class="mt-24 grid scroll-mt-24 gap-10 border-t border-rule pt-16 lg:grid-cols-12 lg:gap-16" aria-labelledby="notes-title">
-      <div class="lg:col-span-4">
-        <h2 id="notes-title" class="eyebrow">{t('case.notes')}</h2>
-      </div>
-      <div class="prose-atelier max-w-2xl lg:col-span-8">
-        <Content />
-      </div>
-    </section>
-  </div>
-
-  <nav aria-label={t('nav.works')} class="border-t border-rule">
-    <div class="mx-auto grid max-w-6xl sm:grid-cols-2">
-      <a
-        href={prev ? workPath(slugOf(prev.id), lang) : routePath('work', lang)}
-        class="flex flex-col gap-2 border-b border-rule px-5 py-10 transition-colors duration-700 hover:bg-accent-soft sm:border-r sm:border-b-0 sm:px-8"
-      >
-        <span class="eyebrow">← {prev ? t('chapter.prev') : ''}</span>
-        <span class="font-display text-2xl text-ink">{prev ? prev.data.title : t('case.back')}</span>
-      </a>
-      {
-        next && (
-          <a href={workPath(slugOf(next.id), lang)} class="flex flex-col items-end gap-2 px-5 py-10 text-right transition-colors duration-700 hover:bg-accent-soft sm:px-8">
-            <span class="eyebrow">{t('pager.next')} →</span>
-            <span class="font-display text-2xl text-ink">{next.data.title}</span>
-          </a>
-        )
-      }
-    </div>
-  </nav>
-</MainLayout>
+<NocturneLayout lang={lang} current="work" title={data.title} description={data.summary} alternates={alternates} type="article">
+<header class="case-hero"><a class="text-link" href={routePath('work',lang)}>← {es?'Todos los proyectos':'All projects'}</a><div class="case-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</div><p class="eyebrow reveal">{data.kicker}</p><h1 class="reveal">{data.title}</h1><p class="interior-intro reveal">{data.summary}</p><dl class="case-facts reveal"><div><dt>{es?'RESPONSABILIDAD':'RESPONSIBILITY'}</dt><dd>{data.role}</dd></div><div><dt>{es?'PERÍODO':'PERIOD'}</dt><dd>{data.period}</dd></div><div><dt>{es?'CÓDIGO':'SOURCE'}</dt><dd>{data.repo?<a href={data.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a>:<span>{es?'Proyecto privado':'Private project'}</span>}</dd></div></dl><div class="tags">{data.stack.map(tag=><span>{tag}</span>)}</div></header>
+<nav class="case-chapters" aria-label={es?'Secciones del estudio':'Study sections'}>{chapters.map(([id,label],i)=><a href={`#${id}`}><span>0{i+1}</span>{label}</a>)}</nav>
+<div class="case-content section">
+<section id="context" class="case-section reveal"><div><p class="eyebrow">01 / {es?'EL CONTEXTO':'THE CONTEXT'}</p><h2>{es?'Antes del':'Before the'}<br/><em>{es?'código.':'code.'}</em></h2></div><div class="case-narrative"><h3>{es?'El problema':'The problem'}</h3><p>{data.problem}</p><h3>{es?'Las condiciones':'The conditions'}</h3><p>{data.context}</p></div></section>
+<section id="architecture" class="case-section architecture-section"><div class="reveal"><p class="eyebrow">02 / {es?'LA ARQUITECTURA':'THE ARCHITECTURE'}</p><h2>{es?'Hacer visibles':'Make the boundaries'}<br/><em>{es?'los límites.':'visible.'}</em></h2><p class="section-note">{es?'Explora cada componente y cambia entre la estructura del sistema y el flujo de una operación.':'Explore each component and switch between the system structure and an operation flow.'}</p></div><div class="reveal"><SystemDiagram analysis={analysis} lang={lang} slug={slug}/></div></section>
+<section id="analysis" class="case-section"><div class="reveal"><p class="eyebrow">03 / {es?'EL ANÁLISIS':'THE ANALYSIS'}</p><h2>{es?'Decidir también':'To decide is also'}<br/><em>{es?'es renunciar.':'to give up.'}</em></h2><p class="section-note">{es?'El contexto, la decisión y su costo. Ninguna arquitectura es gratis.':'Context, decision and cost. No architecture is free.'}</p></div><div class="decision-list">{data.decisions.map((adr,i)=><details class="decision reveal" open={i===0}><summary><span>ADR-{String(i+1).padStart(3,'0')}</span><h3>{adr.title}</h3><i aria-hidden="true">+</i></summary><dl><div><dt>{es?'CONTEXTO':'CONTEXT'}</dt><dd>{adr.context}</dd></div><div><dt>{es?'DECISIÓN':'DECISION'}</dt><dd>{adr.decision}</dd></div><div><dt>{es?'CONSECUENCIA':'CONSEQUENCE'}</dt><dd>{adr.consequence}</dd></div></dl></details>)}</div></section>
+{data.snippets && data.snippets.length>0 && <section class="implementation-section"><p class="eyebrow reveal">{es?'EL DETALLE DEL SISTEMA':'SYSTEM DETAILS'}</p><h2 class="reveal">{es?'El pensamiento,':'The thinking,'} <em>{es?'en código.':'in code.'}</em></h2><div class="implementation-examples">{data.snippets.map(snippet=><details class="code-example reveal"><summary><span>{snippet.label}</span><span>{snippet.file} <i aria-hidden="true">+</i></span></summary><Code code={snippet.code} lang={snippet.lang as any} theme={atelierTheme as any}/></details>)}</div></section>}
+<section id="outcomes" class="case-section"><div class="reveal"><p class="eyebrow">04 / {es?'LOS RESULTADOS':'THE OUTCOMES'}</p><h2>{es?'Lo que':'What'}<br/><em>{es?'permanece.':'remains.'}</em></h2><p class="section-note">{es?'Resultados documentados del proyecto. Las cifras y los límites se leen juntos.':'Documented project outcomes. Figures and limitations belong together.'}</p>{data.repo && <a class="text-link" href={data.repo} target="_blank" rel="noopener noreferrer">{es?'Consultar el repositorio':'View the repository'} ↗</a>}</div><div><ProjectEvidence slug={slug} lang={lang} outcomes={data.outcomes}/></div></section>
+<section id="post-mortem" class="case-section postmortem"><div class="reveal"><p class="eyebrow">05 / POST-MORTEM</p><h2>{es?'Mirar atrás.':'Look back.'}<br/><em>{es?'Construir mejor.':'Build better.'}</em></h2><p class="section-note">{es?'Retrospectiva de diseño basada en la documentación del proyecto.':'A design retrospective based on the project documentation.'}</p></div><div class="retrospective"><article class="reveal"><span>Ⅰ</span><h3>{es?'Lo que aprendí':'What I learned'}</h3><p>{analysis.lesson[lang]}</p></article><article class="reveal"><span>Ⅱ</span><h3>{es?'Lo que sigue abierto':'What remains open'}</h3><p>{analysis.limitation[lang]}</p></article><article class="reveal"><span>Ⅲ</span><h3>{es?'La siguiente iteración':'The next iteration'}</h3><p>{analysis.next[lang]}</p></article></div></section>
+<section class="project-notes"><p class="eyebrow">{es?'NOTAS DEL AUTOR':'AUTHOR’S NOTES'}</p><div class="prose-atelier"><Content/></div></section>
+</div>
+<Aristotle id="learn-by-doing" lang={lang} compact/>
+<nav class="page-pager section" aria-label={es?'Otros proyectos':'Other projects'}><a href={prev?workPath(slugOf(prev.id),lang):routePath('work',lang)}><span class="eyebrow">← {es?'VOLVER A EXPLORAR':'KEEP EXPLORING'}</span><span>{prev?.data.title??(es?'Todos los proyectos':'All projects')}</span></a>{next && <a href={workPath(slugOf(next.id),lang)}><span class="eyebrow">{es?'SIGUIENTE ESTUDIO':'NEXT STUDY'} →</span><span>{next.data.title}</span></a>}</nav>
+</NocturneLayout>

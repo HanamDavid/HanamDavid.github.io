@@ -1,0 +1,11 @@
+---
+import { quote } from '../../data/aristotle';
+import type { Lang } from '../../i18n/ui';
+interface Props { id: string; lang?: Lang; compact?: boolean; }
+const {id, lang='es', compact=false} = Astro.props;
+const q = quote(id);
+---
+<aside class:list={['aristotle', {compact}]} aria-label={lang==='es'?'Una nota de Aristóteles':'A note from Aristotle'}>
+<div class="quote-ornament reveal" aria-hidden="true">✦</div>
+<blockquote class="reveal"><p>“{q.text[lang]}”</p><footer>{lang==='es'?'ARISTÓTELES':'ARISTOTLE'}<span>·</span><cite>{q.source[lang]}</cite></footer></blockquote>
+</aside>

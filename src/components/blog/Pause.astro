@@ -1,0 +1,5 @@
+---
+interface Props { label?: string; }
+const {label='UNA PAUSA PARA CONTEMPLAR'}=Astro.props;
+---
+<div class="blog-pause" data-blog-block="pause" role="separator" aria-label={label}><span></span><svg viewBox="0 0 100 50" aria-hidden="true"><ellipse cx="50" cy="34" rx="30" ry="7"/><ellipse cx="50" cy="34" rx="18" ry="4"/><path d="M55 4A11 11 0 1 0 66 19A11 11 0 0 1 55 4Z"/></svg><span></span><p>{label}</p></div>

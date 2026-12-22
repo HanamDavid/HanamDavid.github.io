@@ -1,0 +1,82 @@
+---
+/**
+ * A corridor of torches. Scrolling walks the visitor down the hall; each
+ * torch kindles as they approach and lights the skill carved beneath it.
+ * Without JavaScript, or with reduced motion, it is a quiet lit gallery.
+ * Skills live in src/data/skills.ts.
+ */
+import '../../styles/skills-hall.css';
+import { skillGroups } from '../../data/skills';
+import type { Lang } from '../../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const es = lang === 'es';
+
+// Depth layout (px along the corridor): an arch opens each group, torches
+// alternate walls, and a lit doorway closes the hall.
+let z = 900;
+let k = 0;
+const groups = skillGroups.map((group) => {
+  const gateZ = z;
+  z += 420;
+  const torches = group.skills.map((skill, i) => {
+    const t = { ...skill, z, side: k % 2 === 0 ? -1 : 1, k, index: i + 1 };
+    k += 1;
+    z += 320;
+    return t;
+  });
+  z += 220;
+  return { ...group, gateZ, torches };
+});
+const doorZ = z + 520;
+const depth = doorZ;
+const total = k;
+const pad = (n: number) => String(n).padStart(2, '0');
+// Clair de lune is in D-flat major: each torch sounds the next degree of that
+// scale, so every note sits inside the piece if it is playing.
+const degrees = [0, 2, 4, 5, 7, 9, 11];
+const names = ['D♭', 'E♭', 'F', 'G♭', 'A♭', 'B♭', 'C'];
+const noteFor = (k: number) => {
+  const semis = degrees[k % 7] + 12 * Math.floor(k / 7);
+  return { hz: (277.18 * 2 ** (semis / 12)).toFixed(2), name: names[k % 7] };
+};
+const playLabel = es ? 'Tocar la nota de' : 'Play the note of';
+---
+<section id="oficio" class="hall" data-hall data-hall-depth={depth} style={`--depth:${depth}`} aria-labelledby="hall-title">
+<div class="hall-stage">
+<header class="hall-hud">
+<p class="eyebrow">{es ? 'EL OFICIO · HABILIDADES' : 'THE CRAFT · SKILLS'}</p>
+<h2 id="hall-title">{es ? 'Un pasillo' : 'A corridor'} <em>{es ? 'de luces.' : 'of lights.'}</em></h2>
+<p class="hall-intro">{es ? 'Avanza despacio. Cada antorcha que se enciende es algo que he aprendido a cuidar.' : 'Walk slowly. Every torch that kindles is something I have learned to tend.'}</p>
+</header>
+<nav class="hall-controls" aria-label={es ? 'Opciones de la sección de habilidades' : 'Skills section options'}><button type="button" class="hall-btn hall-btn-list" data-hall-list aria-pressed="false" data-label-list={es ? 'Ver como lista' : 'View as a list'} data-label-walk={es ? 'Recorrer el pasillo' : 'Walk the corridor'}>{es ? 'Ver como lista' : 'View as a list'}</button><a class="hall-btn" href="#tras-el-oficio" data-hall-skip>{es ? 'Saltar sección' : 'Skip section'} <span aria-hidden="true">↓</span></a></nav>
+<div class="hall-meter" aria-hidden="true"><span data-hall-group>{skillGroups[0].numeral} · {skillGroups[0].title[lang]}</span><span><b data-hall-count>00</b> / {pad(total)}</span></div>
+<div class="hall-view">
+<div class="hall-world">
+<span class="hall-plane hall-floor" aria-hidden="true"></span>
+<span class="hall-plane hall-ceiling" aria-hidden="true"></span>
+<span class="hall-plane hall-wall hall-wall-left" aria-hidden="true"></span>
+<span class="hall-plane hall-wall hall-wall-right" aria-hidden="true"></span>
+{groups.map((group) => <>
+<div class="hall-gate" data-z={group.gateZ} data-group={`${group.numeral} · ${group.title[lang]}`} style={`--z:${group.gateZ}`}>
+<span class="gate-numeral">{group.numeral}</span>
+<h3>{group.title[lang]}</h3>
+</div>
+{group.torches.map((torch) => <article class="stele" data-z={torch.z} data-torch style={`--z:${torch.z};--side:${torch.side};--k:${torch.k}`}>
+<button type="button" class="stele-chime" data-note={noteFor(torch.k).hz} data-note-name={noteFor(torch.k).name} aria-label={`${playLabel} ${torch.name[lang]}`}></button>
+<span class="torch" aria-hidden="true"><span class="flame-wrap"><i class="flame"></i><i class="flame-core"></i></span><span class="sconce"></span></span>
+<div class="stele-face">
+<span class="stele-numeral">{group.numeral} · {pad(torch.index)}</span>
+<h4>{torch.name[lang]}</h4>
+<p>{torch.note[lang]}</p>
+</div>
+</article>)}
+</>)}
+<div class="hall-door" style={`--z:${doorZ}`} aria-hidden="true"><span class="door-light"></span></div>
+</div>
+</div>
+<div class="hall-caption" data-hall-caption aria-hidden="true"><span class="caption-numeral" data-cap-num></span><p class="caption-name" data-cap-name></p><p class="caption-note" data-cap-note></p></div>
+<p class="hall-coda">{es ? 'Lo que sé,' : 'What I know,'} <em>{es ? 'al servicio de lo que construyo.' : 'in service of what I build.'}</em></p>
+</div>
+</section>
+<span id="tras-el-oficio" class="hall-after" tabindex="-1"></span>

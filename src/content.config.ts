@@ -6,7 +6,7 @@ const lang = z.enum(['en', 'es']);
 
 const works = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/works' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     lang,
     order: z.number(),
@@ -28,6 +28,8 @@ const works = defineCollection({
       }),
     ),
     outcomes: z.array(z.string()),
+    cover: image().optional(),
+    coverAlt: z.string().optional(),
     diagram: z.enum(['hexagonal', 'pipeline', 'corpus']).optional(),
     snippets: z
       .array(z.object({ label: z.string(), file: z.string(), lang: z.string(), code: z.string() }))
@@ -48,7 +50,7 @@ const atelier = defineCollection({
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     lang,
@@ -56,6 +58,8 @@ const blog = defineCollection({
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    cover: image().optional(),
+    coverAlt: z.string().optional(),
   }),
 });
 

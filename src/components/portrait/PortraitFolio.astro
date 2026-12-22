@@ -1,0 +1,144 @@
+---
+/**
+ * The portrait spread, composed exactly like the original artwork
+ * (Personal.svg): three exposures (monochrome, teal, navy), full opacity,
+ * offset to the right by 9.59% and 5.59% of the figure's width, standing on
+ * a hard baseline. On hover the exposures fan out a little further and settle
+ * back, like a thought replayed.
+ */
+import PortraitLayer from './PortraitLayer.astro';
+import ArchOutline from '../folio/ArchOutline.astro';
+import Button from '../ui/Button.astro';
+import type { Lang } from '../../i18n/ui';
+import { routePath, useTranslations } from '../../i18n/utils';
+import { quote } from '../../data/aristotle';
+
+interface Props {
+  lang: Lang;
+  /** Show the "More about me" link (off on the About page itself). */
+  more?: boolean;
+  /** Load eagerly when the portrait is above the fold (About page). */
+  eager?: boolean;
+}
+const { lang, more = true, eager = false } = Astro.props;
+const t = useTranslations(lang);
+const q = quote('learn-by-doing');
+const sizes = '(min-width: 1024px) 28rem, 85vw';
+---
+
+<section id="portrait" aria-labelledby="portrait-title" class="relative overflow-hidden border-y border-rule" data-spotlight>
+  <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-36">
+    <figure class="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
+      <div class="portrait relative pr-[10%]" data-cursor="view" data-cursor-label={lang === 'es' ? 'Eco' : 'Echo'}>
+        <!-- the arch: a backdrop, not a mask -->
+        <div class="relative aspect-[4/5]">
+          <div class="unveil absolute inset-0 overflow-hidden rounded-t-full border border-rule-strong bg-deep bg-velvet">
+            <div
+              class="portrait-glow absolute inset-0"
+              style="background: radial-gradient(70% 55% at 50% 32%, color-mix(in oklab, var(--glow) 45%, transparent), transparent 70%)"
+              aria-hidden="true"
+            >
+            </div>
+          </div>
+          <ArchOutline
+            aspect={0.8}
+            class="portrait-outline absolute inset-0 h-full w-full translate-x-4 translate-y-4 text-accent/60"
+          />
+        </div>
+
+        <!-- the three exposures, standing on the arch's baseline -->
+        <div class="reveal absolute bottom-0 left-0 w-[90%]" style="--reveal-delay:400ms">
+          <div class="portrait-stack relative aspect-[1200/1607]">
+            <div class="exposure exposure-mono absolute inset-0">
+              <PortraitLayer layer="mono" sizes={sizes} eager={eager} />
+            </div>
+            <div class="exposure exposure-teal absolute inset-0">
+              <PortraitLayer layer="teal" sizes={sizes} eager={eager} />
+            </div>
+            <div class="exposure exposure-navy absolute inset-0">
+              <PortraitLayer layer="navy" alt={t('portrait.alt')} sizes={sizes} eager={eager} />
+            </div>
+          </div>
+        </div>
+        <!-- the baseline the figure stands on -->
+        <span class="absolute right-0 bottom-0 left-0 h-px bg-rule-strong" aria-hidden="true"></span>
+      </div>
+      <figcaption class="fig-caption mt-6 flex justify-between">
+        <span><span class="text-accent">Fig. I</span> — {t('portrait.eyebrow')}</span>
+        <span>Bogotá</span>
+      </figcaption>
+    </figure>
+
+    <div class="reveal lg:col-span-6 lg:col-start-7">
+      <p class="eyebrow flex items-center gap-4"><span class="h-px w-8 bg-accent" aria-hidden="true"></span>{t('portrait.eyebrow')}</p>
+      <h2 id="portrait-title" class="mt-5 text-4xl text-ink sm:text-5xl">{t('portrait.name')}</h2>
+      <blockquote class="mt-10 border-l border-accent pl-6">
+        <p class="font-display text-[clamp(1.5rem,3vw,2.25rem)] leading-snug text-ink italic">“{q.text[lang]}”</p>
+        <footer class="eyebrow mt-4 text-accent!">{lang === 'es' ? 'Aristóteles' : 'Aristotle'} · {q.source[lang]}</footer>
+      </blockquote>
+      <p class="mt-10 max-w-lg text-[1.0625rem] leading-relaxed text-muted">{t('portrait.bio')}</p>
+      <dl class="mt-10 grid gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-3">
+        {
+          (['base', 'lang', 'tools'] as const).map((k) => (
+            <div class="bg-surface p-5">
+              <dt class="font-mono text-[0.625rem] tracking-[0.16em] text-faint uppercase">{t(`portrait.fact.${k}`)}</dt>
+              <dd class="mt-2 text-[0.875rem] text-ink">{t(`portrait.fact.${k}.v`)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      {
+        more && (
+          <div class="mt-10">
+            <Button href={routePath('about', lang)} variant="ghost">{t('portrait.more')}</Button>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* --spread animates the offsets (1 = the original composition) */
+  @property --spread {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 1;
+  }
+
+  .portrait-stack {
+    --spread: 1;
+    transition: --spread 1100ms var(--ease-heavy);
+  }
+  .exposure-mono {
+    transform: translateX(calc(9.59% * var(--spread)));
+  }
+  .exposure-teal {
+    transform: translateX(calc(5.59% * var(--spread)));
+  }
+  .exposure-navy {
+    transition: transform 1100ms var(--ease-heavy), filter 1100ms var(--ease-heavy);
+  }
+  .portrait-glow,
+  .portrait-outline {
+    transition: opacity 900ms var(--ease-heavy), transform 1100ms var(--ease-heavy);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .portrait:hover .portrait-stack {
+      --spread: 1.75;
+    }
+    .portrait:hover .exposure-navy {
+      filter: drop-shadow(-12px 0 28px rgb(0 0 0 / 0.4)) brightness(1.04);
+    }
+    .portrait:hover .portrait-glow {
+      opacity: 1;
+    }
+    .portrait-glow {
+      opacity: 0.75;
+    }
+    .portrait:hover .portrait-outline {
+      transform: translate(1.5rem, 1.5rem);
+    }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import { quotes } from '../../data/aristotle';
+import type { Lang } from '../../i18n/ui';
+interface Props { quoteId?: string; author?: string; source?: string; href?: string; lang?: Lang; }
+const {quoteId,author,source,href,lang='es'}=Astro.props;
+const q=quoteId?quotes.find(q=>q.id===quoteId):undefined;
+if(quoteId&&!q)throw new Error(`La cita ${quoteId} no existe en src/data/aristotle.ts.`);
+if(!q&&!author)throw new Error('Citation necesita quoteId o author.');
+const name=q?(lang==='es'?'Aristóteles':'Aristotle'):author;
+const reference=q?q.source[lang]:source;
+---
+<figure class="blog-citation" data-blog-block="citation" data-spotlight>
+<div class="citation-geometry" aria-hidden="true"><span></span><span></span><span></span></div>
+<span class="citation-mark" aria-hidden="true">“</span>
+<blockquote><slot><p>{q?.text[lang]}</p></slot></blockquote>
+<figcaption><span class="citation-rule" aria-hidden="true"></span><span>{name}{reference && <cite>{href?<a href={href} rel="noopener noreferrer">{reference} ↗</a>:reference}</cite>}</span></figcaption>
+</figure>

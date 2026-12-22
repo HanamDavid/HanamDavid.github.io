@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getStaticWorkPaths } from '../../lib/paths';
+import Page from '../../layouts/WorkLayout.astro';
+
+export const getStaticPaths = (async () => getStaticWorkPaths('en')) satisfies GetStaticPaths;
+
+type Props = Awaited<ReturnType<typeof getStaticWorkPaths>>[number]['props'];
+---
+
+<Page {...(Astro.props as Props)} />

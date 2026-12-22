@@ -1,0 +1,48 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import SisypheanContour from '../ui/SisypheanContour.astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import { experience } from '../../data/experience';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="practice" aria-labelledby="practice-title" class="relative overflow-hidden border-t border-rule">
+  <SisypheanContour class="absolute inset-x-0 bottom-0 -z-10 h-[70%] w-full" />
+  <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+    <SectionHeader id="practice-title" eyebrow={t('exp.eyebrow')} title={t('exp.title')} intro={t('exp.intro')} />
+
+    <ol class="mt-16 border-t border-rule">
+      {
+        experience[lang].map((role) => (
+          <li class="reveal grid gap-8 border-b border-rule py-12 lg:grid-cols-12 lg:gap-16">
+            <div class="lg:col-span-4">
+              <p class="font-mono text-[0.75rem] tracking-[0.14em] text-accent uppercase">{role.period}</p>
+              <p class="mt-2 font-mono text-[0.6875rem] tracking-[0.12em] text-faint">{role.location}</p>
+            </div>
+            <div class="lg:col-span-8">
+              <h3 class="text-3xl text-ink">{role.title}</h3>
+              <p class="mt-2 text-[0.9375rem] text-muted italic">{role.org} · {role.engagement}</p>
+              <p class="mt-6 text-ink">{role.summary}</p>
+              <ol class="mt-8 grid gap-x-12 gap-y-5 sm:grid-cols-2">
+                {role.points.map((point, i) => (
+                  <li class="flex gap-4 text-[0.9375rem] text-muted">
+                    <span class="shrink-0 font-mono text-[0.6875rem] leading-[1.9rem] text-accent">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span><strong class="block font-medium text-ink">{point.title}</strong>{point.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

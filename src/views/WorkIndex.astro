@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import '../styles/project-bento.css';
+import ProjectBento from '../components/nocturne/ProjectBento.astro';
+import NocturneLayout from '../layouts/NocturneLayout.astro';
+import Aristotle from '../components/nocturne/Aristotle.astro';
+import SystemDiagram from '../components/nocturne/SystemDiagram.astro';
+import { projectAnalysis } from '../data/project-analysis';
+import { routeAlternates, slugOf, workPath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props {lang: Lang;}
+const {lang}=Astro.props;
+const es=lang==='es';
+const works=(await getCollection('works',({data})=>data.lang===lang)).sort((a,b)=>a.data.order-b.data.order);
+---
+<NocturneLayout lang={lang} current="work" title={es?'Los proyectos':'The projects'} description={es?'Arquitectura, decisiones y aprendizajes. Estudios de ingeniería con contexto, diagramas y retrospectivas.':'Architecture, decisions and lessons. Engineering studies with context, diagrams and retrospectives.'} alternates={routeAlternates('work')}>
+<header class="interior-hero"><div class="interior-orbit" aria-hidden="true"></div><p class="eyebrow reveal">{es?'LOS PROYECTOS · EL OFICIO EN PRÁCTICA':'THE PROJECTS · CRAFT IN PRACTICE'}</p><h1 class="reveal">{es?'La intención,':'Intention,'}<br/><em>{es?'hecha estructura.':'given structure.'}</em></h1><p class="interior-intro reveal">{es?'Cada sistema es una colección de decisiones. Aquí abro el proceso: qué intenté resolver, cómo lo construí, qué aprendí y qué haría distinto.':'Every system is a collection of decisions. Here I open the process: what I tried to solve, how I built it, what I learned and what I would change.'}</p><nav class="project-anchor-nav" aria-label={es?'Índice de proyectos':'Project index'}>{works.map((w,i)=><a href={`#project-${slugOf(w.id)}`}>{String(i+1).padStart(2,'0')} {w.data.title.split(' — ')[0]}</a>)}</nav></header>
+<ProjectBento works={works} lang={lang}/>
+<div class="project-studies">{works.map((work,i)=>{const slug=slugOf(work.id);return <section id={`project-${slug}`} class="project-study section"><div class="study-overview reveal"><span class="study-numeral">{String(i+1).padStart(2,'0')}</span><p class="eyebrow">{work.data.kicker}</p><h2><a href={workPath(slug,lang)}>{work.data.title}</a></h2><p>{work.data.summary}</p><div class="tags">{work.data.stack.map(tag=><span>{tag}</span>)}</div><a class="primary-link" data-magnetic href={workPath(slug,lang)}>{es?'Abrir el estudio completo':'Open the full study'} <span>↗</span></a><p class="study-contents">{es?'ARQUITECTURA · ANÁLISIS · RESULTADOS · POST-MORTEM':'ARCHITECTURE · ANALYSIS · OUTCOMES · POST-MORTEM'}</p></div><div class="study-map reveal"><SystemDiagram analysis={projectAnalysis[slug]} lang={lang} slug={slug}/></div></section>})}</div>
+<Aristotle id="one-swallow" lang={lang}/>
+</NocturneLayout>

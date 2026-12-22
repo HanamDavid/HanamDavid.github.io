@@ -1,0 +1,23 @@
+---
+interface Props { scene?: 'sea'|'architecture'; title?: string; caption?: string; }
+const {scene='sea',title=scene==='sea'?'Un claro de luna sobre el mar':'La geometría del cuidado',caption}=Astro.props;
+const id=`drawing-${crypto.randomUUID()}`;
+---
+<figure class:list={['blog-illustration',`illustration-${scene}`]} data-blog-block="illustration" data-tilt>
+<div class="illustration-plate"><div class="illustration-register"><span>ESTUDIO {scene==='sea'?'01':'02'}</span><span>NOCTURNO / CUADERNO</span></div>
+<svg viewBox="0 0 800 440" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+<title id={`${id}-title`}>{title}</title><desc id={`${id}-desc`}>{scene==='sea'?'Una luna plateada sobre un horizonte de ondas finas, estrellas y reflejos azules.':'Arcos concéntricos de una catedral trazados como un plano, con un núcleo de luz y proporciones geométricas.'}</desc>
+<defs><radialGradient id={`${id}-glow`}><stop stop-color="#9dbce9" stop-opacity=".25"/><stop offset="1" stop-color="#9dbce9" stop-opacity="0"/></radialGradient><linearGradient id={`${id}-silver`} x2="1" y2="1"><stop stop-color="#ece9dc"/><stop offset=".6" stop-color="#acbdd6"/><stop offset="1" stop-color="#506788"/></linearGradient><linearGradient id={`${id}-reflection`} x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cedcf2" stop-opacity=".7"/><stop offset="1" stop-color="#738cae" stop-opacity="0"/></linearGradient></defs>
+{scene==='sea'?<g>
+<circle cx="440" cy="128" r="150" fill={`url(#${id}-glow)`}/><circle class="drawing-moon" cx="440" cy="113" r="32" fill={`url(#${id}-silver)`}/><circle cx="430" cy="104" r="8" fill="#526b88" opacity=".13"/><circle cx="450" cy="123" r="5" fill="#526b88" opacity=".2"/>
+<g fill="#cbdaf0">{[[110,90],[210,145],[312,64],[602,105],[690,155],[560,50],[155,195],[650,60]].map(([x,y],i)=><circle class="drawing-star" cx={x} cy={y} r={i%3===0?1.4:.8} style={`--delay:${i*-1.2}s`}/>)}</g>
+<path d="M65 237Q200 228 335 237T735 237" fill="none" stroke="#afc7e1" stroke-opacity=".22"/>
+<g class="drawing-water" stroke={`url(#${id}-reflection)`} fill="none" stroke-width="1.2">{Array.from({length:17},(_,i)=><path d={`M${430-i*4} ${244+i*8}Q440 ${240+i*8} ${450+i*4} ${244+i*8}`}/>)}</g>
+<g stroke="#a3bddb" stroke-width=".7" fill="none" opacity=".22">{Array.from({length:7},(_,i)=><path class="drawing-wave" style={`--delay:${i*-.7}s`} d={`M45 ${275+i*19}Q180 ${260+i*19} 310 ${275+i*19}T750 ${275+i*19}`}/>)}</g>
+<path d="M75 70V370M65 80H85M65 360H85" stroke="#c1d1e3" opacity=".15" fill="none"/><text x="89" y="358" class="drawing-label">SILENCIO · LUZ · PERMANENCIA</text>
+</g>:<g>
+<circle cx="400" cy="210" r="170" fill={`url(#${id}-glow)`}/><g stroke="#adc4e4" fill="none">{[0,1,2,3].map(i=><path class="drawing-arch" style={`--delay:${i*.2}s`} d={`M${200+i*34} 370V210Q${200+i*34} ${95+i*15} 400 ${50+i*35}Q${600-i*34} ${95+i*15} ${600-i*34} 210V370`} stroke-opacity={.2+i*.12}/>)}<path d="M130 370H670M400 30V397M150 210H650" stroke-dasharray="3 7" stroke-opacity=".2"/><circle cx="400" cy="213" r="54" stroke-opacity=".35"/><circle class="drawing-rosette" cx="400" cy="213" r="39" stroke-dasharray="1 9" stroke-opacity=".65"/>{Array.from({length:8},(_,i)=><path d={`M400 213L${400+54*Math.cos(i*Math.PI/4)} ${213+54*Math.sin(i*Math.PI/4)}`} stroke-opacity=".25"/>)}</g><circle cx="400" cy="213" r="5" fill={`url(#${id}-silver)`}/><path d="M200 394H600M200 388V400M600 388V400" stroke="#b5c7df" stroke-opacity=".25"/><text x="400" y="422" text-anchor="middle" class="drawing-label">φ ≈ 1.618 · LA FORMA AL SERVICIO DEL SENTIDO</text>
+</g>}
+</svg><div class="illustration-footer"><span>{title}</span><span aria-hidden="true">✦</span></div></div>
+{caption&&<figcaption>{caption}</figcaption>}
+</figure>

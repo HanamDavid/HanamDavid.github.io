@@ -1,0 +1,199 @@
+---
+/**
+ * An elegant, living cursor for fine pointers only:
+ * - a lavender dot that tracks the pointer exactly, and a hairline ring that follows with inertia;
+ * - the ring swells over links/buttons and opens into a labelled lens over [data-cursor="view"];
+ * - [data-magnetic] elements lean toward the pointer; [data-tilt] figures tilt in 3D;
+ * - [data-spotlight] sections get a soft velvet light that follows the pointer.
+ * Touch devices and reduced-motion users keep the native cursor and nothing runs.
+ */
+---
+
+<div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<style is:global>
+  .cursor-ring,
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-heavy);
+  }
+  html.has-cursor .cursor-ring,
+  html.has-cursor .cursor-dot {
+    opacity: 1;
+  }
+  html.cursor-hidden .cursor-ring,
+  html.cursor-hidden .cursor-dot {
+    opacity: 0;
+  }
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .cursor-ring {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border: 1px solid color-mix(in oklab, var(--accent) 65%, transparent);
+    border-radius: 999px;
+    transition:
+      opacity 400ms var(--ease-heavy),
+      width 600ms var(--ease-heavy),
+      height 600ms var(--ease-heavy),
+      margin 600ms var(--ease-heavy),
+      background-color 600ms var(--ease-heavy),
+      border-color 600ms var(--ease-heavy),
+      backdrop-filter 600ms var(--ease-heavy);
+  }
+  .cursor-label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-navy-950);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-heavy);
+  }
+  html.cursor-link .cursor-ring {
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
+  }
+  html.cursor-link .cursor-dot {
+    opacity: 0;
+  }
+  html.cursor-view .cursor-ring {
+    width: 88px;
+    height: 88px;
+    margin: -44px 0 0 -44px;
+    border-color: transparent;
+    background: color-mix(in oklab, var(--color-lavender) 88%, transparent);
+    backdrop-filter: blur(2px);
+  }
+  html.cursor-view .cursor-label {
+    opacity: 1;
+  }
+  html.cursor-view .cursor-dot {
+    opacity: 0;
+  }
+  html.cursor-down .cursor-ring {
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+  }
+  /* The native cursor stays for text; the ring replaces it on interactive surfaces */
+  html.has-cursor a,
+  html.has-cursor button,
+  html.has-cursor [data-cursor] {
+    cursor: none;
+  }
+
+  /* Spotlight: velvet light following the pointer */
+  [data-spotlight] {
+    position: relative;
+    isolation: isolate;
+  }
+  [data-spotlight]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      32rem 32rem at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--color-lavender) 11%, transparent),
+      transparent 65%
+    );
+    transition: opacity 900ms var(--ease-heavy);
+  }
+  [data-spotlight].is-lit::before {
+    opacity: 1;
+  }
+
+  /* Tilt: figures lean toward the pointer */
+  [data-tilt] {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 900ms var(--ease-heavy);
+    will-change: transform;
+  }
+
+  /* Magnetic: CTAs lean toward the pointer */
+  a[data-magnetic] {
+    translate: var(--tx, 0) var(--ty, 0);
+    transition:
+      translate 700ms var(--ease-heavy),
+      box-shadow 700ms var(--ease-heavy),
+      background-size 800ms var(--ease-heavy),
+      border-color 600ms var(--ease-heavy),
+      transform 700ms var(--ease-heavy);
+  }
+</style>
+
+<script>
+  let disposeCursor = () => {};
+  function mountCursor() {
+    disposeCursor();
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || motion.matches) return;
+    const root = document.documentElement;
+    const ring = document.querySelector<HTMLElement>('.cursor-ring');
+    const dot = document.querySelector<HTMLElement>('.cursor-dot');
+    if (!ring || !dot) return;
+    const label = ring.querySelector<HTMLElement>('.cursor-label')!;
+    const abort = new AbortController();
+    const { signal } = abort;
+    let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,frame=0;
+    let magnet:HTMLElement|null=null,tilt:HTMLElement|null=null,lit:HTMLElement|null=null;
+    const release=(element:HTMLElement|null,...props:string[])=>props.forEach(p=>element?.style.removeProperty(p));
+    const loop=()=>{
+      rx+=(x-rx)*.12;ry+=(y-ry)*.12;
+      ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;
+      frame=Math.abs(x-rx)+Math.abs(y-ry)>.1?requestAnimationFrame(loop):0;
+    };
+    addEventListener('pointermove',event=>{
+      if(event.pointerType!=='mouse' || !(event.target instanceof Element))return;
+      x=event.clientX;y=event.clientY;
+      root.classList.add('has-cursor');root.classList.remove('cursor-hidden');
+      dot.style.transform=`translate3d(${x}px,${y}px,0)`;
+      if(!frame)frame=requestAnimationFrame(loop);
+      const target=event.target;
+      const view=target.closest<HTMLElement>('[data-cursor="view"]');
+      root.classList.toggle('cursor-view',!!view);
+      root.classList.toggle('cursor-link',!view&&!!target.closest('a,button,summary'));
+      if(view)label.textContent=view.dataset.cursorLabel??'';
+      const m=target.closest<HTMLElement>('[data-magnetic]');
+      if(m!==magnet){release(magnet,'--tx','--ty');magnet=m;}
+      if(m){const r=m.getBoundingClientRect();m.style.setProperty('--tx',`${(x-r.left-r.width/2)/r.width*10}px`);m.style.setProperty('--ty',`${(y-r.top-r.height/2)/r.height*8}px`);}
+      const t=target.closest<HTMLElement>('[data-tilt]');
+      if(t!==tilt){release(tilt,'--rx','--ry');tilt=t;}
+      if(t){const r=t.getBoundingClientRect();t.style.setProperty('--ry',`${((x-r.left)/r.width-.5)*5}deg`);t.style.setProperty('--rx',`${-((y-r.top)/r.height-.5)*4}deg`);}
+      const section=target.closest<HTMLElement>('[data-spotlight]');
+      if(section!==lit){lit?.classList.remove('is-lit');lit=section;lit?.classList.add('is-lit');}
+      if(section){const r=section.getBoundingClientRect();section.style.setProperty('--mx',`${x-r.left}px`);section.style.setProperty('--my',`${y-r.top}px`);}
+    },{passive:true,signal});
+    addEventListener('pointerdown',()=>root.classList.add('cursor-down'),{signal});
+    addEventListener('pointerup',()=>root.classList.remove('cursor-down'),{signal});
+    const hide=()=>{root.classList.add('cursor-hidden');root.classList.remove('cursor-down');release(magnet,'--tx','--ty');release(tilt,'--rx','--ry');lit?.classList.remove('is-lit');};
+    document.addEventListener('pointerleave',hide,{signal});
+    addEventListener('blur',hide,{signal});
+    disposeCursor=()=>{abort.abort();cancelAnimationFrame(frame);hide();root.classList.remove('has-cursor','cursor-link','cursor-view');};
+  }
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',mountCursor);
+  document.addEventListener('astro:page-load',mountCursor);
+  document.addEventListener('astro:before-swap',()=>disposeCursor());
+  // Existing pages without the client router also use this component.
+  if(!document.querySelector('meta[name="astro-view-transitions-enabled"]'))mountCursor();
+</script>

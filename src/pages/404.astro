@@ -1,0 +1,17 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { ui } from '../i18n/ui';
+---
+
+<MainLayout lang="en" title="404">
+  <section class="mx-auto max-w-6xl px-5 py-32 sm:px-8 lg:py-48">
+    <p class="font-display text-7xl text-accent italic">404</p>
+    <h1 class="mt-8 text-4xl text-ink sm:text-6xl">{ui.en['404.title']}</h1>
+    <p class="mt-6 max-w-xl text-muted">{ui.en['404.body']}</p>
+    <p lang="es" class="mt-2 max-w-xl text-faint">{ui.es['404.body']}</p>
+    <div class="mt-10 flex gap-6 text-[0.875rem]">
+      <a href="/" class="link-quiet text-ink">{ui.en['404.home']}</a>
+      <a href="/es/" lang="es" class="link-quiet text-muted">{ui.es['404.home']}</a>
+    </div>
+  </section>
+</MainLayout>

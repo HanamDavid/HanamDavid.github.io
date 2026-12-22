@@ -1,0 +1,24 @@
+---
+import NocturneLayout from '../layouts/NocturneLayout.astro';
+import Aristotle from '../components/nocturne/Aristotle.astro';
+import type { Lang } from '../i18n/ui';
+import { getPosts } from '../lib/blog';
+import { Image } from 'astro:assets';
+import { routePath, slugOf, formatDate, readingMinutes, routeAlternates } from '../i18n/utils';
+import { coverFor, coverStyle } from '../lib/cover';
+interface Props { lang: Lang; }
+const {lang} = Astro.props;
+const es=lang==='es';
+const posts=await getPosts(lang);
+const [featured,...rest]=posts;
+---
+<NocturneLayout lang={lang} current="blog" title={es?'El cuaderno':'The journal'} description={es?'Notas sobre ingeniería, filosofía y el oficio de construir con sentido.':'Notes on engineering, philosophy and the craft of building with meaning.'} alternates={routeAlternates('blog')}>
+<header class="interior-hero"><div class="interior-orbit" aria-hidden="true"></div><p class="eyebrow reveal">{es?'EL CUADERNO · PENSAMIENTO EN PROCESO':'THE JOURNAL · THINKING IN PROGRESS'}</p><h1 class="reveal">{es?'Notas al':'Notes in the'} <em>{es?'margen.':'margins.'}</em></h1><p class="interior-intro reveal">{es?'Escribo para entender mejor. Sobre el código que construimos, las preguntas que nos habitan y la belleza de encontrar una forma clara.':'I write to understand better. About the code we build, the questions we carry and the beauty of finding a clear form.'}</p><a class="text-link reveal" href={es?'/es/rss.xml':'/rss.xml'}>RSS ↗</a></header>
+<section class="section blog-content" aria-label={es?'Artículos publicados':'Published articles'}>
+{featured && <article class="featured-post reveal" data-spotlight><div class="featured-index"><span class="eyebrow">{es?'EN PRIMER PLANO':'IN FOCUS'}</span><figure class="featured-cover" style={coverStyle(featured)}><Image src={coverFor(featured)} alt={featured.data.coverAlt ?? ''} widths={[360,560,720]} sizes="(max-width: 700px) 80vw, 320px" format="webp"/><figcaption><span aria-hidden="true">✦</span> {formatDate(featured.data.date,lang)}</figcaption></figure><p>{readingMinutes(featured.body)} {es?'min de lectura':'min read'}</p></div><div><div class="tags">{featured.data.tags.map(t=><span>{t}</span>)}</div><h2><a href={routePath('blog',lang,slugOf(featured.id))} data-cursor="view" data-cursor-label={es?'Leer':'Read'}>{featured.data.title}</a></h2><p>{featured.data.description}</p><a class="primary-link" data-magnetic href={routePath('blog',lang,slugOf(featured.id))}>{es?'Abrir el ensayo':'Read the essay'} <span>↗</span></a></div></article>}
+<div class="writing-list">{rest.map((post,i)=><article class="writing-entry reveal" style={`--i:${i}`}><span class="writing-number eyebrow">{String(i+2).padStart(2,'0')}</span><span class="writing-thumb" style={coverStyle(post)} aria-hidden="true"><Image src={coverFor(post)} alt="" width={320} format="webp" loading="lazy"/></span><div><p class="eyebrow">{formatDate(post.data.date,lang)} · {readingMinutes(post.body)} MIN</p><h2><a href={routePath('blog',lang,slugOf(post.id))} data-cursor="view" data-cursor-label={es?'Leer':'Read'}>{post.data.title}</a></h2><p>{post.data.description}</p></div><span class="writing-arrow" aria-hidden="true">↗</span></article>)}</div>
+{posts.length===0 && <p>{es?'El cuaderno está por abrirse. Pronto habrá nuevas notas.':'The journal is about to open. New notes will follow soon.'}</p>}
+</section>
+<Aristotle id="desire-to-know" lang={lang}/>
+<div class="closing-note section"><p>{es?'La curiosidad abre la pregunta.':'Curiosity opens the question.'}<br/><em>{es?'El cuidado le da forma.':'Care gives it form.'}</em></p><a class="text-link" href={routePath('work',lang)}>{es?'Ver las ideas en la práctica':'See the ideas in practice'} ↗</a></div>
+</NocturneLayout>

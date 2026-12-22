@@ -1,0 +1,5 @@
+---
+interface Props { eyebrow?: string; }
+const {eyebrow='UNA IDEA PARA EMPEZAR'}=Astro.props;
+---
+<div class="blog-lede" data-blog-block="lede"><span class="blog-micro">{eyebrow}</span><div><slot/></div><span class="lede-foot" aria-hidden="true">☾</span></div>

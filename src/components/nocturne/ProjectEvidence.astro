@@ -1,0 +1,5 @@
+---
+interface Props { outcomes: string[]; }
+const {outcomes} = Astro.props;
+---
+<ul class="outcome-list">{outcomes.map((o,i)=><li class="reveal"><span>0{i+1}</span><p>{o}</p></li>)}</ul>

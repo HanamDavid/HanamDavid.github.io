@@ -1,0 +1,65 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import '../styles/editions/editions.css';
+import '../styles/nocturne.css';
+import '../styles/nocturne-details.css';
+import '../styles/nocturne-light.css';
+import Cursor from '../components/ui/Cursor.astro';
+import { site } from '../data/site';
+import type { Lang } from '../i18n/ui';
+import { homePath, routePath } from '../i18n/utils';
+interface Props { title?: string; description?: string; lang?: Lang; current?: 'home'|'blog'|'work'; type?: 'website'|'article'; noindex?: boolean; alternates?: Record<Lang,string>; }
+const { title, description: descriptionProp, lang='en', current='home', type='website', alternates, noindex=false } = Astro.props;
+const es = lang === 'es';
+const description = descriptionProp ?? (es ? 'Ingeniería con alma. Juan David Guarnizo: sistemas, pensamiento y belleza. Un oficio al servicio de lo que permanece.' : 'Engineering with soul. Juan David Guarnizo: systems, thought and beauty. A craft in service of what endures.');
+const home = routePath('home', lang);
+const other: Lang = es ? 'en' : 'es';
+const switchHref = alternates?.[other] ?? routePath('home', other);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${es ? 'Ingeniería con alma' : 'Engineering with soul'}`;
+// Hairline icons, drawn on a 24px grid with a single 1.2px stroke.
+const icons: Record<string,string> = {
+  home: '<svg viewBox="0 0 24 24"><path d="M15.5 4.2a8 8 0 1 0 4.3 11.6A6.6 6.6 0 0 1 15.5 4.2Z"/><path d="M18.2 3.6v2.2M17.1 4.7h2.2"/></svg>',
+  blog: '<svg viewBox="0 0 24 24"><path d="M4 5.5c2.8-.9 5.4-.6 8 1.1 2.6-1.7 5.2-2 8-1.1v13c-2.8-.9-5.4-.6-8 1.1-2.6-1.7-5.2-2-8-1.1Z"/><path d="M12 6.6v13"/></svg>',
+  work: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><path d="M11.2 6.4 6 19.5M12.8 6.4 18 19.5M8 14.5c2.6 1.3 5.4 1.3 8 0"/></svg>',
+  theme: '<svg viewBox="0 0 24 24" class="theme-glyph"><mask id="theme-bite"><rect width="24" height="24" fill="#fff"/><circle class="theme-bite" cx="17" cy="7.5" r="6" fill="#000"/></mask><circle class="theme-disc" cx="12" cy="12" r="6.2" mask="url(#theme-bite)"/><g class="theme-rays"><path d="M12 2.2v1.9M12 19.9v1.9M2.2 12h1.9M19.9 12h1.9M5.1 5.1l1.3 1.3M17.6 17.6l1.3 1.3M5.1 18.9l1.3-1.3M17.6 6.4l1.3-1.3"/></g></svg>',
+  letter: '<svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
+};
+const nav = [{id:'home',label:es?'Inicio':'Home',href:home},{id:'blog',label:es?'Cuaderno':'Journal',href:routePath('blog',lang)},{id:'work',label:es?'Proyectos':'Projects',href:routePath('work',lang)}];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{pageTitle}</title><meta name="description" content={description}/><meta name="author" content={site.name}/>{noindex && <meta name="robots" content="noindex, nofollow"/>}<meta name="theme-color" content="#0b111c"/>
+<link rel="canonical" href={canonical}/><link rel="icon" href="/favicon.svg"/><link rel="sitemap" href="/sitemap-index.xml"/>
+{alternates && Object.entries(alternates).map(([l,path])=><link rel="alternate" hreflang={l} href={new URL(path,Astro.site)}/>)}
+<link rel="alternate" type="application/rss+xml" title={es?'Cuaderno — Juan David Guarnizo':'Journal — Juan David Guarnizo'} href={es?'/es/rss.xml':'/rss.xml'}/>
+<meta property="og:type" content={type}/><meta property="og:title" content={pageTitle}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL('/og.png',Astro.site)}/><meta name="twitter:card" content="summary_large_image"/>
+<script is:inline>document.documentElement.classList.add("js");
+/* Theme: dark unless the visitor chose light with the switch; re-applied after every client-side navigation. */
+(()=>{const root=document.documentElement;
+const apply=()=>{let t="dark";try{if(localStorage.getItem("theme")==="light")t="light"}catch{}root.dataset.theme=t;root.style.colorScheme=t;const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#f3eee3":"#0b111c")};
+apply();document.addEventListener("astro:after-swap",apply);})();</script>
+<ClientRouter />
+</head>
+<body class="edition edition-a nocturne" data-page={current}>
+<a class="skip" href="#main">{es?'Saltar al contenido':'Skip to content'}</a>
+<div class="reading-line" aria-hidden="true"></div>
+<div class="ambience" aria-hidden="true"><div class="light-field"></div><div class="ocean-light" data-depth="0.035"></div><div class="night-orbit" data-depth="0.06"></div><div class="dust-layer" data-depth="0.11">{Array.from({length:24},(_,i)=><i style={`--i:${i};left:${(i*47)%100}%;top:${(i*31)%100}%`}></i>)}</div></div>
+<canvas class="water-surface" aria-hidden="true"></canvas>
+<header class="rail" data-rail transition:animate="none" transition:name="nocturne-rail">
+<a class="rail-mark" href={home} aria-label={`Juan David Guarnizo — ${es?'Inicio':'Home'}`}><span class="monogram">jd<span>g</span></span><span class="rail-label rail-name">JUAN DAVID<br/>GUARNIZO</span></a>
+<nav class="rail-nav" aria-label={es?'Navegación principal':'Main navigation'}><span class="rail-indicator" aria-hidden="true"></span>{nav.map((n,i)=><a class="rail-link" href={n.href} aria-current={current===n.id?'page':undefined} style={`--n:${i}`}><span class="rail-icon" aria-hidden="true" set:html={icons[n.id]}></span><span class="rail-label">{n.label}</span></a>)}</nav>
+<div class="rail-tools"><a class="rail-link rail-contact" href={homePath(lang,'#correspondencia')} style="--n:3"><span class="rail-icon" aria-hidden="true" set:html={icons.letter}></span><span class="rail-label">{es?'Conversemos':'Get in touch'} ↗</span></a><button class="rail-link theme-toggle" type="button" data-theme-toggle style="--n:4" aria-label={es?'Cambiar a modo claro':'Switch to light mode'} data-label-light={es?'Cambiar a modo claro':'Switch to light mode'} data-label-dark={es?'Cambiar a modo oscuro':'Switch to dark mode'}><span class="rail-icon" aria-hidden="true" set:html={icons.theme}></span><span class="rail-label"><span class="theme-name-light">{es?'Modo claro':'Light mode'}</span><span class="theme-name-dark">{es?'Modo oscuro':'Dark mode'}</span></span></button><a class="lang-switch" href={switchHref} hreflang={other} lang={other} aria-label={es?'Read this page in English':'Leer esta página en español'}><span aria-current={es?undefined:'true'}>EN</span><i aria-hidden="true">/</i><span aria-current={es?'true':undefined}>ES</span></a></div>
+</header>
+<main id="main"><slot /></main>
+<footer class="footer"><a class="footer-signature" href={home}>Juan David <em>Guarnizo.</em></a><div><span>© {new Date().getFullYear()} JUAN DAVID GUARNIZO</span><span>{es?'HECHO CON INTENCIÓN. BAJO LA MISMA LUNA.':'MADE WITH INTENTION. UNDER THE SAME MOON.'} ☾</span></div><a href="#main">{es?'Volver arriba':'Back to top'} ↑</a></footer>
+<div class="sound-player" transition:persist="nocturne-player"><button id="sound-toggle" type="button" aria-pressed="false" aria-label={es?'Reproducir Clair de lune':'Play Clair de lune'}><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">{es?'Escuchar Clair de lune':'Listen to Clair de lune'}</span></button><button id="effects-toggle" type="button" aria-pressed="false" aria-label={es?'Activar sonidos de interacción':'Turn on interaction sounds'} title={es?'Sonidos de interacción':'Interaction sounds'}>✧</button></div>
+<p id="audio-status" class="sr-only" role="status" transition:persist="nocturne-audio-status"></p>
+<audio id="moon-audio" src="/audio/clair-de-lune.mp3" loop preload="metadata" transition:persist="nocturne-audio"></audio>
+<Cursor />
+<script src="../components/editions/experience.ts"></script>
+</body>
+</html>

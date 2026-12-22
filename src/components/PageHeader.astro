@@ -1,0 +1,36 @@
+---
+/** Opening of every chapter page: breadcrumbs, a drifting roman numeral, title. */
+import Breadcrumbs from './nav/Breadcrumbs.astro';
+
+interface Props {
+  numeral: string;
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  breadcrumbLabel: string;
+  crumbs: { label: string; href?: string }[];
+}
+const { numeral, eyebrow, title, intro, breadcrumbLabel, crumbs } = Astro.props;
+---
+
+<header class="relative overflow-hidden border-b border-rule">
+  <span
+    class="parallax pointer-events-none absolute -top-16 right-[-2vw] font-display text-[clamp(12rem,32vw,28rem)] leading-none text-transparent italic select-none [-webkit-text-stroke:1px_var(--rule-strong)]"
+    style="--px-from:-6%;--px-to:22%"
+    aria-hidden="true">{numeral}</span
+  >
+  <div class="relative mx-auto flex max-w-6xl justify-between px-5 pt-8 sm:px-8">
+    <span class="fig-caption">Folio {numeral} · {eyebrow}</span>
+    <span class="fig-caption hidden sm:inline">J. D. Guarnizo</span>
+  </div>
+  <div class="relative mx-auto max-w-6xl px-5 pt-12 pb-20 sm:px-8 lg:pt-16 lg:pb-28">
+    <Breadcrumbs label={breadcrumbLabel} items={crumbs} />
+    <p class="eyebrow mt-14 flex items-center gap-4">
+      <span class="font-display text-lg tracking-normal text-accent normal-case italic">{numeral}.</span>
+      {eyebrow}
+    </p>
+    <h1 class="mt-5 max-w-4xl text-[clamp(2.5rem,7vw,5.5rem)] leading-[1.02] text-ink">{title}</h1>
+    {intro && <p class="mt-8 max-w-2xl text-[1.125rem] leading-relaxed text-muted">{intro}</p>}
+    <slot />
+  </div>
+</header>

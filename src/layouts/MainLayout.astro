@@ -1,0 +1,10 @@
+---
+/** Compatibility shell for older deep links; the official navigation has three sections. */
+import NocturneLayout from './NocturneLayout.astro';
+import type { Lang } from '../i18n/ui';
+import type { RouteKey } from '../i18n/utils';
+import type { RailItem } from '../components/nav/ChapterRail.astro';
+interface Props {lang:Lang; title?:string;description?:string;alternates?:Record<Lang,string>;type?:'website'|'article';current?:RouteKey;rail?:RailItem[];contact?:boolean;noindex?:boolean;}
+const {lang,title,description,alternates,type,current,noindex}=Astro.props;
+---
+<NocturneLayout lang={lang} title={title} description={description} alternates={alternates} type={type} noindex={noindex} current={current==='work'?'work':current==='blog'?'blog':'home'}><slot/></NocturneLayout>

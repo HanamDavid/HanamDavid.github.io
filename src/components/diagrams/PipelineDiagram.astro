@@ -1,0 +1,43 @@
+---
+/** AFDA signal pipeline, as a responsive ordered list (no SVG scaling issues). */
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const stages = {
+  en: [
+    ['Recording', 'DementiaNet voice samples'],
+    ['Segment', 'filter · 4 s windows · balance 202/202'],
+    ['MFCC', 'Mel-frequency cepstral frames'],
+    ['Conv1D × 2', 'local vocal patterns · BatchNorm · pooling'],
+    ['LSTM', 'temporal dynamics across the clip'],
+    ['Dense · σ', 'probability of Alzheimer markers'],
+  ],
+  es: [
+    ['Grabación', 'muestras de voz de DementiaNet'],
+    ['Segmentar', 'filtrar · ventanas de 4 s · balancear 202/202'],
+    ['MFCC', 'frames cepstrales en frecuencia Mel'],
+    ['Conv1D × 2', 'patrones vocales locales · BatchNorm · pooling'],
+    ['LSTM', 'dinámica temporal a lo largo del clip'],
+    ['Dense · σ', 'probabilidad de marcadores de Alzheimer'],
+  ],
+}[lang];
+---
+
+<ol
+  class="grid gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3"
+  aria-label={lang === 'es' ? 'Pipeline del modelo' : 'Model pipeline'}
+>
+  {
+    stages.map(([name, detail], i) => (
+      <li class="flex flex-col gap-2 bg-surface p-5">
+        <span class="font-mono text-[0.6875rem] tracking-[0.2em] text-accent">{String(i + 1).padStart(2, '0')} →</span>
+        <span class="font-display text-xl text-ink">{name}</span>
+        <span class="text-[0.8125rem] leading-snug text-muted">{detail}</span>
+      </li>
+    ))
+  }
+</ol>

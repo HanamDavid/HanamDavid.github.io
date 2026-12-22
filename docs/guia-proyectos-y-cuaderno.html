@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía del oficio · Proyectos y Cuaderno</title>
+<style>
+@font-face{font-family:"Newsreader";src:url("file:///home/Athanav/Documents/Code/personal/HanamDavid.github.io/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal}
+@font-face{font-family:"Newsreader";src:url("file:///home/Athanav/Documents/Code/personal/HanamDavid.github.io/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2") format("woff2");font-weight:200 800;font-style:italic}
+@font-face{font-family:"Inter";src:url("file:///home/Athanav/Documents/Code/personal/HanamDavid.github.io/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"Mono";src:url("file:///home/Athanav/Documents/Code/personal/HanamDavid.github.io/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 800}
+
+:root{
+  --paper:#f6f0e4; --paper-2:#efe6d5; --card:#fbf7ef;
+  --ink:#2b2721; --ink-soft:#4a443b; --muted:#857a6a;
+  --line:#dacfbb; --line-soft:#e7dfcf;
+  --gold:#a07d4a; --gold-soft:#c9ad80; --navy:#1d2a42;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper)}
+body{font-family:"Inter",sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.62;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"ss01","cv11"}
+
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:22mm 21mm 24mm;background:var(--paper)}
+.page:last-child{page-break-after:auto}
+.page::before{content:"";position:absolute;inset:9mm;border:0.5pt solid var(--line);pointer-events:none}
+.folio{position:absolute;left:21mm;right:21mm;bottom:13.5mm;display:flex;justify-content:space-between;font-family:"Mono";font-size:6.2pt;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.folio b{font-weight:400;color:var(--gold)}
+.runner{position:absolute;left:21mm;right:21mm;top:13.5mm;display:flex;justify-content:space-between;font-family:"Mono";font-size:6.2pt;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+
+.eyebrow{font-family:"Mono";font-size:6.8pt;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:5mm}
+.eyebrow .star{margin-right:2.2mm}
+h1,h2,h3,h4{font-family:"Newsreader",serif;font-weight:350;letter-spacing:-.012em;color:var(--ink);line-height:1.06}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--gold)}
+h2{font-size:31pt;margin-bottom:5mm}
+h3{font-size:14pt;margin:6mm 0 2.4mm}
+h4{font-size:11pt;font-style:italic;margin:4mm 0 1.6mm;color:var(--ink-soft)}
+p{margin-bottom:2.6mm;color:var(--ink-soft)}
+.lead{font-family:"Newsreader",serif;font-size:12.6pt;line-height:1.5;color:var(--ink-soft);max-width:150mm;margin-bottom:7mm}
+strong{font-weight:600;color:var(--ink)}
+code{font-family:"Mono";font-size:7.6pt;background:var(--paper-2);border:0.4pt solid var(--line-soft);padding:.2mm 1.1mm;border-radius:1mm;color:var(--navy)}
+.rule{height:0;border-top:0.5pt solid var(--line);margin:6mm 0}
+.ornament{text-align:center;color:var(--gold-soft);letter-spacing:1.2em;font-size:8pt;margin:5mm 0}
+
+pre{font-family:"Mono";font-size:7.2pt;line-height:1.62;background:var(--card);border:0.5pt solid var(--line);border-left:1.6pt solid var(--gold-soft);padding:3.6mm 4.4mm;border-radius:1.2mm;white-space:pre;color:var(--navy);margin:2.5mm 0 4mm;overflow:hidden}
+pre .k{color:var(--gold)} pre .c{color:var(--muted);font-style:italic} pre .s{color:#5d6b4a} pre .t{color:#8a4a3a}
+.file{font-family:"Mono";font-size:6.4pt;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:3mm}
+
+table{width:100%;border-collapse:collapse;margin:2mm 0 4.5mm;font-size:8.4pt}
+th{font-family:"Mono";font-weight:400;font-size:6.3pt;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:left;padding:0 2.4mm 2mm 0;border-bottom:0.6pt solid var(--gold-soft)}
+td{padding:2mm 2.4mm 2mm 0;border-bottom:0.4pt solid var(--line-soft);vertical-align:top;color:var(--ink-soft);line-height:1.5}
+td:first-child{white-space:nowrap}
+td .req{font-family:"Mono";font-size:5.8pt;letter-spacing:.14em;color:var(--gold);margin-left:1.4mm}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.card{background:var(--card);border:0.5pt solid var(--line);border-radius:1.6mm;padding:4.6mm 5mm}
+.card h4{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.tip{position:relative;border-top:0.5pt solid var(--gold-soft);border-bottom:0.5pt solid var(--gold-soft);padding:4mm 0 3.4mm 12mm;margin:4mm 0}
+.tip::before{content:"✦";position:absolute;left:2mm;top:3.6mm;color:var(--gold);font-size:11pt}
+.tip .label{font-family:"Mono";font-size:6.2pt;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:1mm}
+.tip p{margin:0;font-family:"Newsreader",serif;font-size:10.8pt;line-height:1.45;color:var(--ink)}
+.quote{font-family:"Newsreader",serif;font-style:italic;font-size:15pt;line-height:1.35;color:var(--ink);text-align:center;margin:7mm 12mm 2mm}
+.quote-src{font-family:"Mono";font-size:6.3pt;letter-spacing:.24em;color:var(--muted);text-align:center;text-transform:uppercase}
+
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-left:11mm;margin-bottom:3.4mm;color:var(--ink-soft)}
+ol.steps li::before{content:counter(s,upper-roman);position:absolute;left:0;top:-.6mm;font-family:"Newsreader",serif;font-style:italic;font-size:12pt;color:var(--gold)}
+ul.check{list-style:none}
+ul.check li{position:relative;padding-left:7mm;margin-bottom:2mm;color:var(--ink-soft)}
+ul.check li::before{content:"";position:absolute;left:0;top:1.4mm;width:2.6mm;height:2.6mm;border:0.6pt solid var(--gold);border-radius:.4mm}
+ul.dot{list-style:none}
+ul.dot li{position:relative;padding-left:5mm;margin-bottom:1.6mm;color:var(--ink-soft)}
+ul.dot li::before{content:"·";position:absolute;left:1mm;color:var(--gold);font-weight:700}
+
+.dont{color:#8a4a3a} .do{color:#55683f}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:2mm 0 4mm}
+.pair div{border:0.5pt solid var(--line);border-radius:1.4mm;padding:3.4mm 4mm;background:var(--card);font-size:8.4pt}
+.pair .lab{font-family:"Mono";font-size:6pt;letter-spacing:.22em;text-transform:uppercase;display:block;margin-bottom:1.2mm}
+
+/* Cover */
+.cover{padding:0;background:radial-gradient(ellipse at 72% 26%,#fbf6ea 0%,var(--paper) 46%,#ece2cf 100%)}
+.cover::before{inset:11mm}
+.cover .inner{position:absolute;inset:11mm;padding:20mm 17mm}
+.cover .top{display:flex;justify-content:space-between;font-family:"Mono";font-size:6.6pt;letter-spacing:.28em;color:var(--muted)}
+.monogram{font-family:"Newsreader",serif;font-style:italic;font-size:30pt;letter-spacing:-.14em;color:var(--ink)}
+.monogram span{font-size:21pt;color:var(--gold)}
+.cover h1{font-size:58pt;line-height:.98;margin-top:52mm}
+.cover .sub{font-family:"Newsreader",serif;font-size:14pt;color:var(--ink-soft);margin-top:8mm;max-width:120mm;line-height:1.45}
+.cover .moon{position:absolute;right:20mm;top:36mm;width:56mm;height:56mm}
+.cover .bottom{position:absolute;left:17mm;right:17mm;bottom:18mm;display:flex;justify-content:space-between;align-items:flex-end;border-top:0.5pt solid var(--line);padding-top:5mm;font-family:"Mono";font-size:6.4pt;letter-spacing:.24em;color:var(--muted)}
+
+/* TOC */
+.toc{list-style:none;margin-top:4mm}
+.toc li{display:grid;grid-template-columns:14mm 1fr auto;align-items:baseline;padding:1.7mm 0;border-bottom:0.4pt solid var(--line-soft)}
+.toc .n{font-family:"Newsreader",serif;font-style:italic;color:var(--gold);font-size:12pt}
+.toc .t{font-family:"Newsreader",serif;font-size:12pt;color:var(--ink)}
+.toc .t small{display:block;font-family:"Inter";font-size:7.8pt;color:var(--muted);margin-top:.6mm}
+.toc .p{font-family:"Mono";font-size:7pt;color:var(--muted);letter-spacing:.14em}
+.part{font-family:"Mono";font-size:6.4pt;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;margin:4mm 0 0}
+
+.chapter-num{position:absolute;right:21mm;top:20mm;font-family:"Newsreader",serif;font-style:italic;font-size:64pt;color:var(--line);line-height:1}
+.annot{display:grid;grid-template-columns:1.15fr 1fr;gap:6mm;align-items:start}
+.annot ol{list-style:none;counter-reset:a;margin-top:2.5mm}
+.annot ol li{counter-increment:a;position:relative;padding-left:7mm;margin-bottom:2.6mm;font-size:8.4pt;color:var(--ink-soft)}
+.annot ol li::before{content:counter(a);position:absolute;left:0;top:.3mm;width:4.2mm;height:4.2mm;border-radius:50%;border:0.6pt solid var(--gold);color:var(--gold);font-family:"Mono";font-size:6pt;display:flex;align-items:center;justify-content:center}
+.pin{display:inline-flex;width:3.6mm;height:3.6mm;border-radius:50%;background:var(--gold);color:var(--card);font-family:"Inter";font-size:5.4pt;font-weight:600;align-items:center;justify-content:center;vertical-align:1px;margin-left:1mm;font-style:normal}
+
+.block-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.block{border:0.5pt solid var(--line);border-radius:1.6mm;background:var(--card);padding:3mm 4.2mm}
+.block .name{font-family:"Newsreader",serif;font-size:12.4pt;color:var(--ink)}
+.block .name i{color:var(--gold)}
+.block .use{font-size:7.9pt;color:var(--muted);margin:.6mm 0 1.8mm}
+.block code{font-size:6.6pt}
+.block .props{font-family:"Mono";font-size:6.5pt;color:var(--navy);line-height:1.7}
+
+.back{background:radial-gradient(ellipse at 50% 40%,#fbf6ea 0%,var(--paper) 55%,#ece2cf 100%)}
+</style>
+</head>
+<body>
+
+<!-- ============ 1 · PORTADA ============ -->
+<section class="page cover">
+  <div class="inner">
+    <div class="top"><span class="monogram">jd<span>g</span></span><span>GUÍA DEL OFICIO · VOL. I · MMXXVI</span></div>
+    <svg class="moon" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#c9ad80" stroke-width=".6" stroke-dasharray="1 5"/>
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#dacfbb" stroke-width=".6"/>
+      <circle cx="100" cy="100" r="46" fill="#efe4cf"/>
+      <circle cx="118" cy="88" r="42" fill="#f6f0e4"/>
+      <text x="100" y="196" text-anchor="middle" font-family="Mono" font-size="6" letter-spacing="2.4" fill="#857a6a">φ · 1.618</text>
+    </svg>
+    <p class="eyebrow" style="margin-top:44mm"><span class="star">✦</span>PROYECTOS · CUADERNO</p>
+    <h1 style="margin-top:0">Escribir lo que<br/><em>merece permanecer.</em></h1>
+    <p class="sub">Una guía para crear estudios de proyecto y artículos del cuaderno en Nocturno: estructura, componentes, estilo y los pequeños cuidados que hacen la diferencia.</p>
+    <div class="bottom"><span>JUAN DAVID GUARNIZO</span><span>HANAMDAVID.GITHUB.IO</span><span>BAJO LA MISMA LUNA ☾</span></div>
+  </div>
+</section>
+
+<!-- ============ 2 · ÍNDICE ============ -->
+<section class="page">
+  <div class="runner"><span>Guía del oficio</span><span>Índice</span></div>
+  <p class="eyebrow"><span class="star">✦</span>Antes de empezar</p>
+  <h2>Un mapa<br/><em>para no perderse.</em></h2>
+  <p class="lead">El sitio se escribe en archivos de texto. Astro lee el contenido, valida sus campos y construye cada página por ti: no hay rutas que crear a mano ni HTML que copiar.</p>
+
+  <ol class="toc">
+    <li class="part" style="display:block;border:0">Primera parte · El cuaderno</li>
+    <li><span class="n">I</span><span class="t">Anatomía de un artículo<small>Front matter, nombre del archivo, borradores y orden</small></span><span class="p">03</span></li>
+    <li><span class="n">II</span><span class="t">Los bloques especiales<small>MDX, Lede, Citation, Note, Figure, Illustration y Pause</small></span><span class="p">04</span></li>
+    <li><span class="n">III</span><span class="t">Componer un ensayo<small>Ritmo, imágenes y traducción</small></span><span class="p">05</span></li>
+    <li><span class="n">IV</span><span class="t">La voz de la casa<small>Tono, títulos y lista antes de publicar</small></span><span class="p">06</span></li>
+    <li class="part" style="display:block;border:0">Segunda parte · Los proyectos</li>
+    <li><span class="n">V</span><span class="t">Anatomía de un estudio<small>Los campos del proyecto, uno por uno</small></span><span class="p">07</span></li>
+    <li><span class="n">VI</span><span class="t">Decisiones y resultados honestos<small>Cómo contar el porqué y el costo</small></span><span class="p">08</span></li>
+    <li><span class="n">VII</span><span class="t">El mapa del sistema<small>Retrospectiva y seis nodos en project-analysis.ts</small></span><span class="p">09</span></li>
+    <li><span class="n">VIII</span><span class="t">La constelación y los detalles<small>Bento, glifos, código, gráficas y traducción</small></span><span class="p">10</span></li>
+    <li class="part" style="display:block;border:0">Cierre</li>
+    <li><span class="n">IX</span><span class="t">Verificar y publicar<small>Comandos, errores frecuentes y lista final</small></span><span class="p">11</span></li>
+  </ol>
+
+  <p style="margin-top:5mm;font-size:8.4pt">Artículos en <code>src/content/blog/es|en/</code> · proyectos en <code>src/content/works/es|en/</code> · análisis en <code>src/data/project-analysis.ts</code>. Para ver tus cambios: <code>npm run dev</code> y abre <code>localhost:4321</code>.</p>
+  <div class="folio"><span>Guía del oficio</span><b>02</b></div>
+</section>
+
+<!-- ============ 3 · ANATOMÍA DEL ARTÍCULO ============ -->
+<section class="page">
+  <div class="runner"><span>Primera parte · El cuaderno</span><span>I</span></div>
+  <div class="chapter-num">I</div>
+  <p class="eyebrow"><span class="star">✦</span>Capítulo I</p>
+  <h2>Anatomía de<br/><em>un artículo.</em></h2>
+  <p class="lead">Un artículo es un archivo <code>.md</code> (o <code>.mdx</code>) con una cabecera de datos —el <em>front matter</em>— y el texto debajo. Nada más.</p>
+
+  <div class="annot">
+    <div>
+      <p class="file">src/content/blog/es/el-cuidado-de-lo-invisible.md <i class="pin">1</i></p>
+<pre><span class="k">---</span>
+<span class="t">title</span>: El cuidado de lo invisible <i class="pin">2</i>
+<span class="t">description</span>: Una nota sobre atención y claridad. <i class="pin">3</i>
+<span class="t">lang</span>: es <i class="pin">4</i>
+<span class="t">date</span>: 2026-12-21 <i class="pin">5</i>
+<span class="t">tags</span>: [oficio, arquitectura]
+<span class="t">draft</span>: false <i class="pin">6</i>
+<span class="k">---</span>
+
+<span class="k">##</span> Una pregunta para empezar
+
+Aquí comienza el texto. **Negritas**,
+_cursivas_, listas, enlaces y bloques
+de código con su lenguaje.
+
+<span class="k">&gt;</span> Una idea que merece una pausa.</pre>
+    </div>
+    <div>
+      <h4 style="margin-top:3mm">Lo que hace cada parte</h4>
+      <ol>
+        <li><strong>El nombre del archivo es la URL.</strong> Este se publica en <code>/es/blog/el-cuidado-de-lo-invisible/</code>. Minúsculas, sin tildes, palabras separadas por guiones.</li>
+        <li><strong>title</strong> aparece en el índice, la portada, la pestaña y al compartir.</li>
+        <li><strong>description</strong> es la frase que ven Google, LinkedIn y el RSS. Una o dos líneas.</li>
+        <li><strong>lang</strong> debe coincidir con la carpeta: <code>es</code> o <code>en</code>.</li>
+        <li><strong>date</strong> ordena el cuaderno, del más reciente al más antiguo. Puedes añadir <code>updated</code> si lo revisas después.</li>
+        <li><strong>draft: true</strong> lo oculta del sitio y del RSS hasta que esté listo.</li>
+        <li><strong>cover</strong> (opcional) es la imagen de la miniatura y la portada, con ruta relativa al archivo: <code>cover: ../../../assets/deco/golden-hour.jpg</code>, más <code>coverAlt</code> para describirla. Sin ella se usa la luna. Lo mismo vale para los proyectos.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Lo que ocurre al guardar</h3>
+  <table>
+    <tr><th>Dónde aparece</th><th>Cómo</th></tr>
+    <tr><td>Índice del cuaderno</td><td>Automáticamente, ordenado por <code>date</code>.</td></tr>
+    <tr><td>Portada</td><td>Los <strong>dos artículos más recientes</strong> de ese idioma aparecen en «Notas al margen».</td></tr>
+    <tr><td>RSS</td><td><code>/rss.xml</code> en inglés y <code>/es/rss.xml</code> en español.</td></tr>
+    <tr><td>Selector de idioma</td><td>Si existe el mismo archivo en la otra carpeta, el botón EN / ES lleva a él; si no, al índice del cuaderno.</td></tr>
+  </table>
+
+  <div class="tip"><span class="label">Un consejo</span><p>Si un campo obligatorio falta o tiene otro tipo, <code>npm run dev</code> te lo dirá con el nombre del archivo. Lee el error con calma: casi siempre es una fecha mal escrita o un <code>lang</code> que no coincide.</p></div>
+  <div class="folio"><span>El cuaderno</span><b>03</b></div>
+</section>
+
+<!-- ============ 4 · BLOQUES ============ -->
+<section class="page">
+  <div class="runner"><span>Primera parte · El cuaderno</span><span>II</span></div>
+  <div class="chapter-num">II</div>
+  <p class="eyebrow"><span class="star">✦</span>Capítulo II</p>
+  <h2>Los bloques<br/><em>especiales.</em></h2>
+  <p class="lead">Para ensayos con más respiración, cambia la extensión a <code>.mdx</code>. Así puedes intercalar componentes con el texto. El front matter es el mismo. Cada bloque se importa al inicio, después del front matter: <code>import Note from '../../../components/blog/Note.astro';</code></p>
+
+
+
+  <div class="block-grid">
+    <div class="block"><div class="name">Lede <i>·</i> la entrada</div><div class="use">El primer párrafo, más grande, con una etiqueta encima. Úsalo una vez, al inicio.</div><div class="props">eyebrow?  <span style="color:var(--muted)">"DEL CUADERNO · SOBRE EL OFICIO"</span></div></div>
+    <div class="block"><div class="name">Citation <i>·</i> la cita</div><div class="use">Del catálogo de Aristóteles por <code>quoteId</code>, o libre con <code>author</code> y el texto dentro.</div><div class="props">quoteId? · author? · source? · href? · lang?</div></div>
+    <div class="block"><div class="name">Note <i>·</i> la nota al margen</div><div class="use">Tres tonos: <code>observation</code> ✧, <code>question</code> ? y <code>principle</code> φ.</div><div class="props">title · kind? · label?</div></div>
+    <div class="block"><div class="name">Figure <i>·</i> la fotografía</div><div class="use">Con número romano, pie y crédito. Formas: <code>wide</code>, <code>arch</code>, <code>contained</code>.</div><div class="props">src · alt · caption? · credit? · creditHref? · number? · variant?</div></div>
+    <div class="block"><div class="name">Illustration <i>·</i> el dibujo</div><div class="use">Una escena dibujada en SVG: <code>sea</code> (mar y luna) o <code>architecture</code>.</div><div class="props">scene? · title? · caption?</div></div>
+    <div class="block"><div class="name">Pause <i>·</i> el silencio</div><div class="use">Un separador ornamental entre movimientos del texto.</div><div class="props">label?  <span style="color:var(--muted)">"BAJO LA MISMA LUNA"</span></div></div>
+  </div>
+
+  <h3 style="margin-top:4mm">Así se escriben</h3>
+<pre>&lt;<span class="t">Lede</span> eyebrow=<span class="s">"DEL CUADERNO · SOBRE EL OFICIO"</span>&gt;
+Hay cosas que no piden ser admiradas…
+&lt;/<span class="t">Lede</span>&gt;
+
+&lt;<span class="t">Citation</span> quoteId=<span class="s">"desire-to-know"</span> /&gt;
+
+&lt;<span class="t">Note</span> kind=<span class="s">"principle"</span> title=<span class="s">"La forma sigue al cuidado"</span>&gt;
+Elegir una arquitectura es elegir qué queremos proteger.
+&lt;/<span class="t">Note</span>&gt;</pre>
+
+  <div class="tip"><span class="label">Importante</span><p>Deja una línea en blanco antes y después de cada bloque, y escribe el texto de <code>Note</code> o <code>Lede</code> sin sangría. Así MDX lo trata como párrafo y no como código.</p></div>
+  <div class="folio"><span>El cuaderno</span><b>04</b></div>
+</section>
+
+<!-- ============ 5 · COMPONER ============ -->
+<section class="page">
+  <div class="runner"><span>Primera parte · El cuaderno</span><span>III</span></div>
+  <div class="chapter-num">III</div>
+  <p class="eyebrow"><span class="star">✦</span>Capítulo III</p>
+  <h2>Componer<br/><em>un ensayo.</em></h2>
+  <p class="lead">Los bloques son puntuación, no decoración. Un buen ensayo alterna texto, una imagen, una pausa: como una pieza que respira entre frases.</p>
+
+  <div class="cols">
+    <div>
+      <h4 style="margin-top:0">Una partitura que funciona</h4>
+      <ol class="steps">
+        <li><strong>Lede</strong> — la idea en tres o cuatro frases.</li>
+        <li>Dos párrafos que sitúan al lector, y una <strong>Illustration</strong> para abrir el espacio.</li>
+        <li><strong>## Primer movimiento</strong>, sostenido por una <strong>Citation</strong>.</li>
+        <li>Una <strong>Note</strong> con lo que el lector no debería olvidar.</li>
+        <li><strong>## Segundo movimiento</strong> con una <strong>Figure</strong> y, después, una <strong>Pause</strong>.</li>
+        <li>El cierre: una <strong>Note</strong> de tipo <code>question</code> que deje algo abierto, y la última <strong>Pause</strong>.</li>
+      </ol>
+      <p style="font-size:8.3pt">El ejemplo completo está en <code>la-belleza-de-lo-que-permanece.mdx</code>: cópialo y cambia el texto.</p>
+    </div>
+    <div>
+      <h4 style="margin-top:0">Medida</h4>
+      <ul class="dot">
+        <li>Entre <strong>800 y 1 600 palabras</strong>; el sitio calcula unos 220 por minuto de lectura.</li>
+        <li>Un bloque cada <strong>tres o cuatro párrafos</strong>, no más.</li>
+        <li>Como máximo <strong>dos figuras</strong> y <strong>una ilustración</strong> de cada escena.</li>
+        <li>Subtítulos <code>##</code> para movimientos; <code>###</code> solo si de verdad hace falta.</li>
+      </ul>
+      <h4>Imágenes</h4>
+      <ul class="dot">
+        <li>Guárdalas en <code>src/assets/</code> e impórtalas: Astro genera versiones ligeras.</li>
+        <li><code>alt</code> es obligatorio: describe lo que se ve, no lo que significa.</li>
+        <li>Desde <code>public/</code> o una URL externa necesitan <code>width</code> y <code>height</code>.</li>
+        <li><code>arch</code> va bien con arquitectura vertical; <code>wide</code> con paisajes.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+  <h3 style="margin-top:0">Traducir un artículo</h3>
+  <div class="cols">
+    <div>
+<pre style="margin-top:0">src/content/blog/es/<span class="k">mi-ensayo</span>.mdx  <span class="c">lang: es</span>
+src/content/blog/en/<span class="k">mi-ensayo</span>.mdx  <span class="c">lang: en</span></pre>
+      <p>El <strong>mismo nombre de archivo</strong> une ambas versiones: así funciona el botón EN / ES y las etiquetas <code>hreflang</code> para buscadores.</p>
+    </div>
+    <div>
+      <ul class="dot">
+        <li>En inglés, <code>Citation</code> del catálogo necesita <code>lang="en"</code>.</li>
+        <li>Traduce también <code>eyebrow</code>, <code>label</code>, <code>caption</code> y <code>alt</code>.</li>
+        <li>Los enlaces internos cambian: <code>/es/trabajo/</code> → <code>/work/</code>.</li>
+        <li>Traduce la idea, no las palabras: el inglés pide frases más cortas.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span>El cuaderno</span><b>05</b></div>
+</section>
+
+<!-- ============ 6 · LA VOZ ============ -->
+<section class="page">
+  <div class="runner"><span>Primera parte · El cuaderno</span><span>IV</span></div>
+  <div class="chapter-num">IV</div>
+  <p class="eyebrow"><span class="star">✦</span>Capítulo IV</p>
+  <h2>La voz<br/><em>de la casa.</em></h2>
+  <p class="lead">Nocturno habla en voz baja. Lujo silencioso: precisión, calma y una sola imagen bien elegida en lugar de diez adjetivos.</p>
+
+  <div class="cols-3">
+    <div class="card"><h4>Claridad</h4><p>Frases cortas. Un solo concepto por párrafo. Si una palabra técnica es necesaria, explícala una vez.</p></div>
+    <div class="card"><h4>Concreción</h4><p>Lo abstracto se gana con un ejemplo: «un error comprensible», «una migración reversible».</p></div>
+    <div class="card"><h4>Contención</h4><p>Pocas mayúsculas, ningún signo de exclamación, nada de emojis. La emoción la pone el contenido.</p></div>
+  </div>
+
+  <h3>Títulos que invitan</h3>
+  <p>La casa usa un patrón de dos tiempos: una frase plana y su giro en cursiva.</p>
+  <div class="pair">
+    <div><span class="lab dont">Evitar</span>Cómo usar arquitectura hexagonal en Go<br/>10 consejos para escribir mejor código<br/>Mi experiencia con microservicios</div>
+    <div><span class="lab do">Preferir</span>Los límites también protegen.<br/>El detalle que nadie ve.<br/>Sistemas que encuentran su órbita.</div>
+  </div>
+
+  <h3>La descripción</h3>
+  <div class="pair">
+    <div><span class="lab dont">Evitar</span>En este artículo hablaré sobre varias ideas relacionadas con la ingeniería y la belleza.</div>
+    <div><span class="lab do">Preferir</span>Un pequeño ensayo sobre ingeniería, claros de luna y el cuidado de los detalles invisibles.</div>
+  </div>
+
+  <div class="cols" style="margin-top:4mm">
+    <div>
+      <h4 style="margin-top:0">Antes de publicar</h4>
+      <ul class="check">
+        <li>El nombre del archivo es corto y sin tildes.</li>
+        <li><code>description</code> se entiende sin leer el artículo.</li>
+        <li>Cada imagen tiene <code>alt</code>, pie y crédito.</li>
+        <li>Las citas son verificables: obra y referencia.</li>
+        <li><code>draft: false</code> y la fecha correcta.</li>
+        <li>Lo leí en voz alta una vez.</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-top:0">Pequeños cuidados</h4>
+      <ul class="dot">
+        <li>Comillas latinas « » en español; “ ” en inglés.</li>
+        <li>Raya — para incisos, sin espacios dentro.</li>
+        <li>Fechas ISO en el front matter: <code>2026-12-21</code>.</li>
+        <li>Etiquetas en minúscula y en el idioma del artículo.</li>
+        <li>Cierra con una pregunta o un enlace a los proyectos, no con un resumen.</li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <div class="folio"><span>El cuaderno</span><b>06</b></div>
+</section>
+
+<!-- ============ 7 · ANATOMÍA DEL ESTUDIO ============ -->
+<section class="page">
+  <div class="runner"><span>Segunda parte · Los proyectos</span><span>V</span></div>
+  <div class="chapter-num">V</div>
+  <p class="eyebrow"><span class="star">✦</span>Capítulo V</p>
+  <h2>Anatomía de<br/><em>un estudio.</em></h2>
+  <p class="lead">Cada proyecto es un caso de estudio: contexto, arquitectura, análisis, resultados y post-mortem. Todo nace de un archivo en <code>src/content/works/es/</code>.</p>
+
+  <table>
+    <tr><th style="width:30mm">Campo</th><th>Qué escribir</th><th style="width:44mm">Dónde se ve</th></tr>
+    <tr><td><code>title</code><span class="req">REQ</span></td><td>Nombre y promesa: «AFDA — Detección temprana de Alzheimer por la voz».</td><td>Portada, índice, estudio</td></tr>
+    <tr><td><code>order</code><span class="req">REQ</span></td><td>Posición: 1 aparece primero. Usa el mismo número en ambos idiomas.</td><td>Portada y proyectos</td></tr>
+    <tr><td><code>kicker</code><span class="req">REQ</span></td><td>Área · naturaleza. «Machine learning · Investigación en audio».</td><td>Sobre el título</td></tr>
+    <tr><td><code>summary</code><span class="req">REQ</span></td><td>Qué construiste y por qué importa, en una frase. Es también la descripción para buscadores.</td><td>Tarjetas y meta</td></tr>
+    <tr><td><code>role</code> · <code>period</code><span class="req">REQ</span></td><td>Tu responsabilidad real y el periodo o tipo de proyecto.</td><td>Ficha del estudio</td></tr>
+    <tr><td><code>stack</code><span class="req">REQ</span></td><td>Tecnologías, de la más a la menos importante. La portada muestra las cuatro primeras.</td><td>Etiquetas</td></tr>
+    <tr><td><code>problem</code><span class="req">REQ</span></td><td>El problema concreto, desde la persona que lo sufre.</td><td>01 · Contexto</td></tr>
+    <tr><td><code>context</code><span class="req">REQ</span></td><td>Restricciones reales: datos, equipo, tiempo, legado.</td><td>01 · Contexto</td></tr>
+    <tr><td><code>decisions</code><span class="req">REQ</span></td><td>Lista de decisiones con <code>title</code>, <code>context</code>, <code>decision</code> y <code>consequence</code>.</td><td>03 · Análisis</td></tr>
+    <tr><td><code>outcomes</code><span class="req">REQ</span></td><td>Resultados verificables y límites abiertos.</td><td>04 · Resultados</td></tr>
+    <tr><td><code>repo</code> · <code>private</code></td><td>URL del repositorio; si es privado, omite <code>repo</code> y pon <code>private: true</code>.</td><td>Enlace del estudio</td></tr>
+    <tr><td><code>diagram</code></td><td>Opcional: <code>hexagonal</code>, <code>pipeline</code> o <code>corpus</code>.</td><td>Arquitectura</td></tr>
+    <tr><td><code>snippets</code></td><td>Fragmentos de código desplegables (capítulo VIII).</td><td>Dentro del estudio</td></tr>
+  </table>
+
+  <div class="cols">
+    <div><h4 style="margin-top:0">El cuerpo del archivo</h4><p>Debajo del front matter va el relato, en Markdown. Dos a cuatro secciones <code>##</code>: <em>La forma del problema</em>, <em>Trazar los límites</em>, <em>Números honestos</em>, <em>Lo que haría distinto</em>.</p></div>
+    <div><h4 style="margin-top:0">La URL</h4><p><code>works/es/mi-proyecto.md</code> se publica en <code>/es/trabajo/mi-proyecto/</code>; su par inglés en <code>/work/mi-proyecto/</code>. Ese nombre es también la clave del análisis.</p></div>
+  </div>
+  <div class="folio"><span>Los proyectos</span><b>07</b></div>
+</section>
+
+<!-- ============ 8 · DECISIONES ============ -->
+<section class="page">
+  <div class="runner"><span>Segunda parte · Los proyectos</span><span>VI</span></div>
+  <div class="chapter-num">VI</div>
+  <p class="eyebrow"><span class="star">✦</span>Capítulo VI</p>
+  <h2>Decisiones y<br/><em>resultados honestos.</em></h2>
+  <p class="lead">Un estudio no presume: explica. Quien lo lee quiere saber cómo piensas cuando hay que elegir, y qué estás dispuesto a pagar por esa elección.</p>
+
+  <h3 style="margin-top:0">Las cuatro partes de una decisión</h3>
+<pre><span class="t">decisions</span>:
+  - <span class="t">title</span>: Características MFCC en lugar de ondas crudas
+    <span class="t">context</span>: Con solo unos cientos de clips, aprender desde el audio
+      crudo casi con certeza memorizaría ruido.            <span class="c"># la tensión</span>
+    <span class="t">decision</span>: Cada clip se convierte en coeficientes cepstrales en
+      frecuencia Mel, una representación compacta del habla. <span class="c"># la elección</span>
+    <span class="t">consequence</span>: El modelo se concentra en la voz, a costa de
+      descartar parte de la fase y del detalle temporal.    <span class="c"># lo ganado y lo pagado</span></pre>
+
+  <div class="cols">
+    <div>
+      <h4 style="margin-top:0">Para que una decisión se sostenga</h4>
+      <ul class="dot">
+        <li><strong>title</strong>: la elección en pocas palabras, no el tema.</li>
+        <li><strong>context</strong>: lo que hacía <em>necesario</em> decidir. Sin tensión no hay decisión.</li>
+        <li><strong>decision</strong>: qué elegiste y, en la misma frase, por qué.</li>
+        <li><strong>consequence</strong>: siempre las dos caras: lo que mejoró <em>y</em> el costo.</li>
+        <li>Tres o cuatro decisiones bastan. Elige las que cambiaron la forma del sistema.</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-top:0">Resultados que merecen confianza</h4>
+      <ul class="dot">
+        <li>Solo cifras <strong>documentadas</strong> y con su fuente: «el repositorio reporta 78 % de exactitud y un AUC de 0.89 en validación».</li>
+        <li>Junto a cada cifra, su límite: «la brecha entre entrenamiento y validación se documenta como el siguiente problema».</li>
+        <li>Si no hay métricas, describe resultados cualitativos y dilo con claridad.</li>
+        <li>Nunca inventes números ilustrativos que parezcan reales.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Escribir el problema</h3>
+  <div class="pair">
+    <div><span class="lab dont">Evitar</span>Quería aprender microservicios, así que construí una plataforma con Go, Kafka y Kubernetes.</div>
+    <div><span class="lab do">Preferir</span>Los primeros signos de Alzheimer aparecen en el habla mucho antes del diagnóstico, pero el tamizaje es costoso y depende de especialistas.</div>
+  </div>
+  <div class="tip"><span class="label">La regla de oro</span><p>Las cifras y los límites se leen juntos. Un estudio que reconoce lo que falta inspira más confianza que uno que parece perfecto.</p></div>
+  <div class="folio"><span>Los proyectos</span><b>08</b></div>
+</section>
+
+<!-- ============ 9 · MAPA ============ -->
+<section class="page">
+  <div class="runner"><span>Segunda parte · Los proyectos</span><span>VII</span></div>
+  <div class="chapter-num">VII</div>
+  <p class="eyebrow"><span class="star">✦</span>Capítulo VII</p>
+  <h2>El mapa<br/><em>del sistema.</em></h2>
+  <p class="lead">El análisis y el diagrama interactivo viven aparte, en <code>src/data/project-analysis.ts</code>, con ambos idiomas en una sola entrada. Si falta, la compilación se detiene y te avisa.</p>
+
+  <svg viewBox="0 0 520 150" style="width:100%;height:auto;margin:1mm 0 4mm" aria-hidden="true">
+    <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a07d4a"/></marker></defs>
+    <g font-family="Newsreader" font-size="12" fill="#2b2721" text-anchor="middle">
+      <g stroke="#a07d4a" stroke-width=".8" fill="none" marker-end="url(#ar)">
+        <path d="M150 35H195"/><path d="M325 35H370"/><path d="M440 55V95"/><path d="M370 115H325"/><path d="M195 115H150"/>
+      </g>
+      <g fill="#fbf7ef" stroke="#dacfbb" stroke-width=".8">
+        <rect x="20" y="15" width="130" height="40" rx="4"/><rect x="195" y="15" width="130" height="40" rx="4"/><rect x="370" y="15" width="130" height="40" rx="4"/>
+        <rect x="370" y="95" width="130" height="40" rx="4"/><rect x="195" y="95" width="130" height="40" rx="4"/><rect x="20" y="95" width="130" height="40" rx="4"/>
+      </g>
+      <text x="85" y="39">1 · Solicitud</text><text x="260" y="39">2 · Gateway</text><text x="435" y="39">3 · Dominio</text>
+      <text x="435" y="119">4 · Puertos</text><text x="260" y="119">5 · Eventos</text><text x="85" y="119">6 · Observación</text>
+      <g font-family="Mono" font-size="6.5" fill="#857a6a" letter-spacing="1.2"><text x="172" y="28">FLUJO</text><text x="347" y="28">FLUJO</text><text x="462" y="78">FLUJO</text></g>
+    </g>
+  </svg>
+  <p style="font-size:8.2pt;margin-top:-2mm">Seis nodos en dos filas: tres arriba de izquierda a derecha y tres abajo de derecha a izquierda. Los nombres de este esquema son solo un ejemplo.</p>
+
+  <div class="cols">
+<pre style="margin-top:0"><span class="s">'mi-proyecto'</span>: {      <span class="c">// = nombre del archivo</span>
+  <span class="t">lesson</span>: text(
+    <span class="s">'Lo que aprendí…'</span>,
+    <span class="s">'What I learned…'</span>),
+  <span class="t">limitation</span>: text(<span class="s">'…'</span>, <span class="s">'…'</span>),
+  <span class="t">next</span>: text(<span class="s">'…'</span>, <span class="s">'…'</span>),
+  <span class="t">nodes</span>: [
+    node(<span class="s">'client'</span>,
+      <span class="s">'Solicitud'</span>, <span class="s">'Request'</span>,
+      <span class="s">'Qué hace aquí…'</span>,
+      <span class="s">'What happens here…'</span>),
+    <span class="c">// … exactamente seis</span>
+  ],
+  <span class="t">flow</span>: [ text(<span class="s">'…'</span>,<span class="s">'…'</span>), <span class="c">/* seis */</span> ],
+},</pre>
+    <div>
+      <table style="margin-top:0">
+        <tr><th>Campo</th><th>Sentido</th></tr>
+        <tr><td><code>lesson</code></td><td>El aprendizaje principal, en dos frases.</td></tr>
+        <tr><td><code>limitation</code></td><td>Lo que el proyecto no resuelve o no mide.</td></tr>
+        <tr><td><code>next</code></td><td>La siguiente iteración, concreta.</td></tr>
+        <tr><td><code>nodes</code></td><td><strong>Seis</strong> componentes con <code>id</code> único, título y detalle.</td></tr>
+        <tr><td><code>flow</code></td><td><strong>Seis</strong> etiquetas del recorrido, en el mismo orden.</td></tr>
+      </table>
+      <p style="font-size:8.2pt"><code>text(es, en)</code> y <code>node(id, títuloEs, títuloEn, detalleEs, detalleEn)</code> ya existen en el archivo: úsalos y evita repetir la estructura.</p>
+    </div>
+  </div>
+  <div class="tip"><span class="label">Si seis no bastan</span><p>Agrupa: un nodo puede ser «Persistencia» en lugar de tres bases de datos. Para otra topología, edita <code>positions</code> y <code>edges</code> en <code>SystemDiagram.astro</code> y su validación.</p></div>
+  <div class="folio"><span>Los proyectos</span><b>09</b></div>
+</section>
+
+<!-- ============ 10 · CONSTELACIÓN ============ -->
+<section class="page">
+  <div class="runner"><span>Segunda parte · Los proyectos</span><span>VIII</span></div>
+  <div class="chapter-num">VIII</div>
+  <p class="eyebrow"><span class="star">✦</span>Capítulo VIII</p>
+  <h2>La constelación<br/><em>y los detalles.</em></h2>
+  <p class="lead">El índice de proyectos abre con una constelación de tarjetas filtrables. Un proyecto nuevo aparece solo, pero vale la pena darle su propio nombre, frase y dibujo.</p>
+
+  <h3 style="margin-top:0">En <code>ProjectBento.astro</code>, tres diccionarios</h3>
+<pre><span class="t">categories</span>: { ..., <span class="s">'mi-proyecto'</span>: <span class="s">'systems'</span> }   <span class="c">// systems · knowledge · ai</span>
+<span class="t">titles</span>:     { ..., <span class="s">'mi-proyecto'</span>: es ? <span class="s">'Una frase en español.'</span> : <span class="s">'One line in English.'</span> }
+<span class="t">names</span>:      { ..., <span class="s">'mi-proyecto'</span>: <span class="s">'Nombre corto'</span> }</pre>
+  <p>La categoría decide en qué filtro aparece (<em>Sistemas</em>, <em>Conocimiento</em>, <em>IA &amp; datos</em>). Si no la añades, la tarjeta solo se ve en «Todas las obras». El glifo animado está en <code>ProjectGlyph.astro</code>; sin uno propio, el proyecto hereda el dibujo de burbujas.</p>
+
+  <div class="cols">
+    <div>
+      <h3>Código que enseña</h3>
+<pre style="margin-top:0"><span class="t">snippets</span>:
+  - <span class="t">label</span>: Puerto de salida
+    <span class="t">file</span>: repository.ts
+    <span class="t">lang</span>: ts
+    <span class="t">code</span>: |
+      export interface Repository {
+        find(id: string): Promise&lt;unknown&gt;;
+      }</pre>
+      <ul class="dot">
+        <li>Fragmentos de 6 a 20 líneas que muestren una idea, no un archivo entero.</li>
+        <li>El <code>label</code> dice <em>qué</em> enseña, no cómo se llama.</li>
+        <li>Nunca pegues claves, URLs internas ni datos de clientes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Gráficas y evidencias</h3>
+      <p><code>ProjectEvidence.astro</code> contiene la gráfica de AFDA. Para otro proyecto, añade su caso con datos documentados, unidades, fuente y límites de la medición.</p>
+      <h3>Traducir el estudio</h3>
+      <ul class="dot">
+        <li>Mismo archivo en <code>works/en/</code> con <code>lang: en</code> y el mismo <code>order</code>.</li>
+        <li>El análisis y el mapa ya son bilingües: no se duplican.</li>
+        <li>El botón EN / ES enlaza ambas versiones por el nombre del archivo.</li>
+      </ul>
+      <h3>Imágenes del estudio</h3>
+      <p>En <code>src/assets/</code>, importadas con <code>Image</code> o <code>Picture</code>, con <code>alt</code> descriptivo y <code>loading="lazy"</code>.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Los proyectos</span><b>10</b></div>
+</section>
+
+<!-- ============ 11 · VERIFICAR ============ -->
+<section class="page">
+  <div class="runner"><span>Cierre</span><span>IX</span></div>
+  <div class="chapter-num">IX</div>
+  <p class="eyebrow"><span class="star">✦</span>Capítulo IX</p>
+  <h2>Verificar<br/><em>y publicar.</em></h2>
+  <p class="lead">Antes de subir, cuatro comandos. Si todos terminan en silencio, el sitio está listo para el mundo.</p>
+
+  <div class="cols">
+<pre style="margin-top:0"><span class="c"># tipos, componentes y contenido</span>
+npm run check
+<span class="c"># sitio estático en dist/</span>
+npm run build
+<span class="c"># portada, secciones, audio, estudios</span>
+npm run test:content
+<span class="c"># revisar la versión de producción</span>
+npm run preview</pre>
+    <div>
+      <h4 style="margin-top:0">Publicar</h4>
+      <p>Un <em>push</em> a <code>main</code> activa el flujo de GitHub Actions, que compila y publica <code>dist/</code> en <code>gh-pages</code>. No hay que subir nada a mano.</p>
+      <p>No edites <code>dist/</code>, <code>.astro/</code> ni <code>node_modules/</code>: se generan solos.</p>
+    </div>
+  </div>
+
+  <h3>Cuando algo no sale</h3>
+  <table>
+    <tr><th style="width:62mm">El mensaje dice…</th><th>Qué hacer</th></tr>
+    <tr><td>Falta el análisis de <em>mi-proyecto</em></td><td>Añade la entrada en <code>project-analysis.ts</code> con la clave exacta del archivo.</td></tr>
+    <tr><td>El mapa necesita seis nodos y seis etiquetas</td><td>Cuenta <code>nodes</code> y <code>flow</code>: deben ser seis cada uno.</td></tr>
+    <tr><td>La cita … no existe en aristotle.ts</td><td>Revisa el <code>quoteId</code> o añade la cita al catálogo con obra y referencia.</td></tr>
+    <tr><td>Figure necesita un texto alternativo</td><td>Escribe un <code>alt</code> que describa la imagen.</td></tr>
+    <tr><td>Las imágenes de public/ necesitan width y height</td><td>Impórtala desde <code>src/assets/</code> o añade ambas medidas.</td></tr>
+    <tr><td>Error de validación en el front matter</td><td>Una fecha mal escrita, un <code>lang</code> distinto a la carpeta o un campo obligatorio ausente.</td></tr>
+    <tr><td><code>MissingSharp</code> al abrir imágenes</td><td><code>npm install --include=optional</code> y vuelve a iniciar <code>npm run dev</code>.</td></tr>
+  </table>
+
+  <div class="cols">
+    <div>
+      <h4 style="margin-top:0">En la vista previa</h4>
+      <ul class="check">
+        <li>Escritorio y móvil.</li>
+        <li>El botón EN / ES lleva a la página gemela.</li>
+        <li>El artículo aparece en el cuaderno y la portada.</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-top:0">&nbsp;</h4>
+      <ul class="check">
+        <li>El estudio muestra mapa, decisiones y resultados.</li>
+        <li>La tarjeta del proyecto responde a su filtro.</li>
+        <li>Con movimiento reducido todo sigue legible.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span>Cierre</span><b>11</b></div>
+</section>
+
+<!-- ============ 12 · CONTRAPORTADA ============ -->
+<section class="page back">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 34mm">
+    <div class="ornament">✦ ✦ ✦</div>
+    <p class="quote" style="font-size:20pt;margin:6mm 0">“Que lo que construimos<br/>esté a la altura<br/>de nuestro potencial.”</p>
+    <p class="quote-src">Una convicción personal</p>
+    <div style="margin-top:20mm;width:40mm;border-top:0.5pt solid var(--gold-soft)"></div>
+    <p style="margin-top:8mm;font-family:'Mono';font-size:6.4pt;letter-spacing:.26em;color:var(--muted)">RAZÓN · DEDICACIÓN · TRASCENDENCIA</p>
+    <p style="margin-top:28mm"><span class="monogram">jd<span>g</span></span></p>
+    <p style="font-family:'Mono';font-size:6pt;letter-spacing:.26em;color:var(--muted)">HECHO CON INTENCIÓN. BAJO LA MISMA LUNA. ☾</p>
+  </div>
+</section>
+
+</body>
+</html>

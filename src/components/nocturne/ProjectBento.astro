@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../../i18n/ui';
+import { slugOf, workPath } from '../../i18n/utils';
+import ProjectGlyph from './ProjectGlyph.astro';
+interface Props { works: CollectionEntry<'works'>[]; lang: Lang; }
+const {works,lang}=Astro.props;
+const es=lang==='es';
+const categories:Record<string,string>={tint:'systems','soter-katholikos':'knowledge',aim:'ai'};
+const titles:Record<string,string>={tint:es?'Un mismo instante, compartido.':'One moment, shared.','soter-katholikos':es?'El conocimiento merece permanecer.':'Knowledge deserves to last.',aim:es?'Una pregunta abre un mundo.':'One question opens a world.'};
+const names:Record<string,string>={tint:'TINT','soter-katholikos':'Soter Katholikos',aim:'AIm'};
+const marks:Record<string,string>={tint:'SYNC · TOGETHER','soter-katholikos':'VERBUM · LUX',aim:'ASK · DISCOVER'};
+const filters=[['all',es?'Todas las obras':'All works'],['systems',es?'Sistemas':'Systems'],['knowledge',es?'Conocimiento':'Knowledge'],['ai',es?'IA':'AI']];
+---
+<section class="bento-section section" aria-labelledby="bento-title" data-project-bento>
+<div class="bento-heading"><div><p class="eyebrow">{es?'UNA CONSTELACIÓN DE OBRAS':'A CONSTELLATION OF WORK'}</p><h2 id="bento-title">{es?'Cada idea,':'Every idea,'}<br/><em>{es?'su propio universo.':'its own universe.'}</em></h2></div><p>{es?'Tres maneras de cuidar lo que importa. Acércate a una pieza: cada sistema tiene su propio pulso.':'Three ways to care for what matters. Explore a piece: every system has its own pulse.'}</p></div>
+<div class="bento-controls"><div role="group" aria-label={es?'Filtrar proyectos por área':'Filter projects by area'}>{filters.map(([id,label])=><button type="button" data-project-filter={id} aria-pressed={id==='all'?'true':'false'}>{label}</button>)}</div><p class="bento-count" aria-live="polite" aria-atomic="true"><span data-bento-count>{works.length}</span> {es?'OBRAS EN ÓRBITA':'WORKS IN ORBIT'}</p></div>
+<div class="project-bento" data-filter="all">
+{works.map((work,i)=>{const slug=slugOf(work.id);return <a class:list={['bento-card',`bento-${slug}`,{'bento-featured':i===0}]} href={workPath(slug,lang)} data-bento-card={categories[slug]??'systems'} data-cursor="view" data-cursor-label={es?'Explorar':'Explore'} data-spotlight data-tilt><div class="bento-card-top"><span class="bento-index">0{i+1} <span>/{names[slug]??work.data.title}</span></span><span class="bento-open" aria-hidden="true">↗</span></div><div class="bento-art"><ProjectGlyph slug={slug}/><span class="bento-coordinate" aria-hidden="true">{marks[slug]??'φ · 1.618'}</span></div><div class="bento-copy"><p class="eyebrow">{work.data.kicker}</p><h3>{titles[slug]??work.data.title}</h3><p class="bento-description">{work.data.summary}</p><div class="bento-card-bottom"><span>{work.data.stack.slice(0,3).join(' · ')}</span><span class="bento-discover">{es?'Abrir estudio':'Open study'} <i aria-hidden="true">↗</i></span></div></div><span class="bento-corner corner-one" aria-hidden="true"></span><span class="bento-corner corner-two" aria-hidden="true"></span></a>})}
+</div><p class="bento-bottom-note"><span aria-hidden="true">✦</span> {es?'DIFERENTES FORMAS. UNA MISMA INTENCIÓN.':'DIFFERENT FORMS. ONE SHARED INTENTION.'}</p>
+</section>
+<script>
+let cleanup=()=>{};
+function mountBento(){
+ cleanup();
+ const abort=new AbortController();const {signal}=abort;
+ document.querySelectorAll<HTMLElement>('[data-project-bento]').forEach(root=>{
+  const grid=root.querySelector<HTMLElement>('.project-bento')!;
+  const cards=Array.from(root.querySelectorAll<HTMLElement>('[data-bento-card]'));
+  root.querySelectorAll<HTMLButtonElement>('[data-project-filter]').forEach(button=>button.addEventListener('click',()=>{
+   const filter=button.dataset.projectFilter!;
+   if(grid.dataset.filter===filter)return;
+   const moving=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+   const before=new Map(cards.filter(c=>!c.hidden).map(c=>[c,c.getBoundingClientRect()]));
+   cards.forEach(card=>card.getAnimations().forEach(a=>a.cancel()));
+   grid.dataset.filter=filter;
+   root.querySelectorAll('[data-project-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   cards.forEach(card=>card.hidden=filter!=='all'&&card.dataset.bentoCard!==filter);
+   root.querySelector('[data-bento-count]')!.textContent=String(cards.filter(c=>!c.hidden).length);
+   if(moving)cards.filter(c=>!c.hidden).forEach(card=>{
+    const old=before.get(card),rect=card.getBoundingClientRect();
+    card.animate(old?[{translate:`${old.left-rect.left}px ${old.top-rect.top}px`,opacity:.65},{translate:'0 0',opacity:1}]:[{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:850,easing:'cubic-bezier(.16,1,.3,1)'});
+   });
+  },{signal}));
+ });
+ cleanup=()=>abort.abort();
+}
+document.addEventListener('astro:page-load',mountBento);
+document.addEventListener('astro:before-swap',()=>cleanup());
+</script>

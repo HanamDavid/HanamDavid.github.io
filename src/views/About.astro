@@ -1,0 +1,41 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PortraitFolio from '../components/portrait/PortraitFolio.astro';
+import Experience from '../components/sections/Experience.astro';
+import QuoteInterlude from '../components/QuoteInterlude.astro';
+import ChapterNav from '../components/nav/ChapterNav.astro';
+import type { Lang } from '../i18n/ui';
+import { homePath, routeAlternates, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<MainLayout
+  lang={lang}
+  current="about"
+  title={t('nav.about')}
+  description={t('about.intro')}
+  alternates={routeAlternates('about')}
+  rail={[
+    { id: 'portrait', label: t('portrait.eyebrow') },
+    { id: 'practice', label: t('exp.eyebrow') },
+  ]}
+>
+  <PageHeader
+    numeral="III"
+    eyebrow={t('about.eyebrow')}
+    title={t('about.title')}
+    intro={t('about.intro')}
+    breadcrumbLabel={t('breadcrumb.label')}
+    crumbs={[{ label: t('nav.home'), href: homePath(lang) }, { label: t('nav.about') }]}
+  />
+  <PortraitFolio lang={lang} more={false} eager />
+  <Experience lang={lang} />
+  <QuoteInterlude id="learn-by-doing" lang={lang} />
+  <ChapterNav lang={lang} current="about" />
+</MainLayout>

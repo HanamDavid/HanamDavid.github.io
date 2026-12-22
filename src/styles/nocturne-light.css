@@ -1,0 +1,632 @@
+/*
+ * Nocturno · light.
+ * Cream paper, navy ink. The night does not disappear: diagrams, project
+ * cards, illustrations and code stay as framed navy plates on the page, and
+ * the moon keeps its own dark sky inside every thumbnail and seal.
+ */
+[data-theme="light"] .nocturne,
+[data-theme="light"] .edition {
+  --bg: #f3eee3;
+  --fg: #101b35;
+  --muted: #48516b;
+  --accent: #1e3a6e;
+  --line: #101b3524;
+  --rule: #101b351c;
+  --rule-strong: #101b3540;
+  --bg-elevated: #faf7f0;
+  --bg-sunken: #ebe4d5;
+  --fg-muted: #48516b;
+  --fg-faint: #5c6580;
+  --accent-soft: #1e3a6e0d;
+  --code-bg: #ebe4d5;
+}
+[data-theme="light"] ::selection {
+  background: #1e3a6e;
+  color: #f3eee3;
+}
+
+/* ───────── Project cards, system maps, code and illustrations on paper ─────────
+ * These were drawn for the night; here they are redrawn in navy ink on ivory.
+ * SVG presentation attributes are overridden by CSS, so the artwork follows.
+ */
+[data-theme="light"] :is(.bento-card, .system-diagram, .illustration-plate, .code-example) {
+  border-color: #101b3521;
+  box-shadow:
+    0 0 0 6px #1e3a6e06,
+    0 36px 70px -52px #101b3566;
+}
+[data-theme="light"] :is(.bento-card, .system-diagram) {
+  background:
+    radial-gradient(120% 80% at 85% 0%, #ffffff, transparent 60%),
+    linear-gradient(160deg, #fbf8f2, #f2ecdf);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="light"] .bento-card:hover,
+  [data-theme="light"] .bento-card:focus-visible {
+    border-color: #1e3a6e55;
+    box-shadow:
+      0 0 0 6px #1e3a6e0c,
+      0 44px 80px -48px #101b3577;
+  }
+  [data-theme="light"] .bento-card:hover .bento-open {
+    text-shadow: none;
+  }
+  [data-theme="light"] .bento-card:hover .glyph-core {
+    filter: none;
+  }
+}
+[data-theme="light"] .bento-coordinate {
+  color: #1e3a6e66;
+}
+[data-theme="light"] .bento-card-bottom {
+  border-top-color: #101b351c;
+}
+[data-theme="light"] .bento-corner {
+  border-color: #1e3a6e40;
+}
+[data-theme="light"] .bento-card:focus-visible .glyph-core {
+  filter: none;
+}
+/* Project glyphs: navy hairlines, ivory pages, navy points of light. */
+[data-theme="light"] .project-glyph [stroke]:not([stroke="none"]) {
+  stroke: #24426f;
+}
+[data-theme="light"] .project-glyph :is([fill="#111b2a"], [fill="#101c2b"], [fill="#111c2c"], [fill="#18243a"]) {
+  fill: #fdfbf6;
+}
+[data-theme="light"] .project-glyph :is([fill="#cadcf4"], [fill="#c6d8f2"], [fill="#bacde9"], [fill="#b5bfda"]) {
+  fill: #1e3a6e;
+}
+[data-theme="light"] .project-glyph stop {
+  stop-color: #1e3a6e;
+}
+[data-theme="light"] .glyph-core {
+  fill: #1e3a6e14;
+}
+
+/* System map */
+[data-theme="light"] .diagram-modes [aria-pressed="true"] {
+  background: #1e3a6e10;
+  border-color: #1e3a6e33;
+  color: var(--fg);
+}
+[data-theme="light"] .system-edge {
+  stroke: #1e3a6e59;
+}
+[data-theme="light"] .system-current {
+  stroke: #1e3a6e;
+}
+[data-theme="light"] .system-node rect {
+  fill: #fffdf8;
+  stroke: #101b3533;
+}
+[data-theme="light"] .system-node[data-active="true"] rect {
+  fill: #e8edf6;
+  stroke: #1e3a6e8c;
+}
+[data-theme="light"] .system-node circle {
+  fill: #1e3a6e;
+}
+[data-theme="light"] .system-node[data-active="true"] circle {
+  filter: none;
+}
+[data-theme="light"] .node-number {
+  fill: #5c6580;
+}
+[data-theme="light"] .node-title {
+  fill: #101b35;
+}
+[data-theme="light"] .diagram-node-list button {
+  background: #fbf8f2;
+  color: var(--muted);
+}
+[data-theme="light"] .diagram-node-list button[aria-pressed="true"] {
+  background: #e8edf6;
+  color: var(--fg);
+}
+[data-theme="light"] .diagram-caption {
+  color: var(--fg-faint);
+}
+
+/* Code: ivory paper with the light syntax palette from global.css. */
+[data-theme="light"] .code-example {
+  background: #f8f4eb;
+}
+
+/* Essay illustrations: an ink drawing of the night on paper. */
+[data-theme="light"] .illustration-plate {
+  background:
+    radial-gradient(ellipse at 65% 40%, #1e3a6e10, transparent 65%),
+    linear-gradient(170deg, #fbf8f2, #f1ebdf);
+}
+[data-theme="light"] .illustration-plate svg [stroke]:not([stroke="none"]) {
+  stroke: #24426f;
+}
+[data-theme="light"] .illustration-plate svg [fill="#cbdaf0"],
+[data-theme="light"] .illustration-plate svg [fill="#cbdaf0"] * {
+  fill: #1e3a6e;
+}
+[data-theme="light"] .illustration-plate svg [id$="-glow"] stop {
+  stop-color: #1e3a6e;
+}
+[data-theme="light"] .drawing-label {
+  fill: #5c6580;
+}
+[data-theme="light"] .blog-image-window::after {
+  box-shadow: inset 0 0 55px #101b3514;
+}
+
+/* ───────── Atmosphere ───────── */
+[data-theme="light"] .nocturne .light-field,
+[data-theme="light"] .light-field {
+  background: radial-gradient(
+    600px at var(--light-x, 70%) var(--light-y, 25%),
+    #fffdf7b3,
+    transparent 75%
+  );
+}
+[data-theme="light"] .ocean-light {
+  background: radial-gradient(ellipse, #1e3a6e12, transparent 60%);
+}
+[data-theme="light"] .night-orbit {
+  border-color: #1e3a6e0d;
+  box-shadow:
+    0 0 0 60px #1e3a6e02,
+    0 0 0 61px #1e3a6e09;
+}
+[data-theme="light"] .dust-layer > i {
+  background: #1e3a6e;
+}
+[data-theme="light"] .reading-line {
+  background: linear-gradient(90deg, transparent, #1e3a6e);
+  box-shadow: 0 0 10px #1e3a6e33;
+}
+[data-theme="light"] .nocturne [data-spotlight]::before {
+  background: radial-gradient(
+    26rem at var(--mx, 50%) var(--my, 50%),
+    #fffdf8c0,
+    transparent 70%
+  );
+}
+[data-theme="light"] .nocturne .cursor-ring {
+  border-color: #1e3a6e59;
+}
+html[data-theme="light"].cursor-view .cursor-ring {
+  background: #101b35e0;
+}
+html[data-theme="light"].cursor-view .cursor-label {
+  color: #f3eee3;
+}
+[data-theme="light"] .nocturne .sound-player {
+  background: #f6f1e7e8;
+}
+
+/* ───────── Type and links ───────── */
+[data-theme="light"] .nocturne .hero-copy h1 em {
+  background: linear-gradient(105deg, #16294f, #3b5a92 45%, #1e3a6e 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+[data-theme="light"] .nocturne .text-link:hover {
+  color: #0f2550;
+  text-shadow: none;
+}
+[data-theme="light"] .nocturne .section-heading:hover h2 em,
+[data-theme="light"] .nocturne .atelier-copy:hover h2 em,
+[data-theme="light"] .nocturne .correspondence:hover h2 em {
+  text-shadow: 0 0 40px #1e3a6e1f;
+}
+[data-theme="light"] .nocturne .primary-link::before {
+  background: linear-gradient(110deg, transparent 20%, #1e3a6e12 50%, transparent 80%);
+}
+[data-theme="light"] .nocturne .project:hover {
+  background: #fffdf870;
+}
+[data-theme="light"] .nocturne .project:hover .project-arrow {
+  text-shadow: 0 0 18px #1e3a6e40;
+}
+[data-theme="light"] .aristotle blockquote > p {
+  color: #1d2944;
+}
+[data-theme="light"] .nocturne .prose-atelier {
+  color: #2c3650;
+}
+[data-theme="light"] .nocturne .prose-atelier strong {
+  color: #101b35;
+}
+[data-theme="light"] .nocturne .prose-atelier blockquote {
+  background: linear-gradient(90deg, #1e3a6e0a, transparent);
+}
+
+/* ───────── Portrait and hero ───────── */
+[data-theme="light"] .nocturne .portrait-window {
+  background: radial-gradient(ellipse at 50% 35%, #1e3a6e1a, transparent 65%);
+}
+[data-theme="light"] .portrait-window {
+  background: linear-gradient(145deg, #1e3a6e10, #1e3a6e04);
+}
+[data-theme="light"] .portrait-halo {
+  background: radial-gradient(ellipse at 50% 36%, #1e3a6e1f, transparent 65%);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="light"] .portrait-composition:hover .portrait-orbit {
+    border-color: #1e3a6e55;
+  }
+}
+
+/* ───────── Interior pages ───────── */
+[data-theme="light"] .interior-orbit {
+  border-color: #1e3a6e1a;
+  box-shadow:
+    0 0 0 40px #1e3a6e06,
+    0 0 0 41px #1e3a6e10;
+}
+[data-theme="light"] .interior-orbit::after {
+  color: #1e3a6e1a;
+}
+[data-theme="light"] .featured-post {
+  background: linear-gradient(145deg, #fbf8f2, #f3eee300);
+  box-shadow: 0 40px 80px -60px #101b3540;
+}
+[data-theme="light"] .featured-symbol {
+  color: #1e3a6e66;
+}
+[data-theme="light"] .study-numeral {
+  color: #1e3a6e40;
+}
+[data-theme="light"] .case-number {
+  color: #1e3a6e0d;
+}
+[data-theme="light"] .case-chapters {
+  background: #f3eee3eb;
+}
+[data-theme="light"] .bento-controls button[aria-pressed="true"] {
+  background: #1e3a6e10;
+}
+[data-theme="light"] .bento-controls button:hover {
+  background: #1e3a6e08;
+}
+[data-theme="light"] .bento-controls:has(button:focus-visible) {
+  border-bottom-color: #1e3a6e55;
+}
+
+/* ───────── Essay blocks ───────── */
+[data-theme="light"] .blog-lede > div,
+[data-theme="light"] .essay-body .blog-citation blockquote {
+  color: #101b35;
+}
+[data-theme="light"] .essay-body .blog-citation {
+  background: linear-gradient(135deg, #fbf8f2, #ebe4d580);
+}
+[data-theme="light"] .citation-mark {
+  color: #1e3a6e59;
+}
+[data-theme="light"] .citation-geometry span {
+  border-color: #1e3a6e1f;
+}
+[data-theme="light"] .image-registration {
+  border-color: #1e3a6e66;
+}
+[data-theme="light"] .figure-credit {
+  color: var(--fg-faint);
+}
+[data-theme="light"] .essay-body .blog-note {
+  background: radial-gradient(ellipse at 0 0, #1e3a6e0c, transparent 70%);
+}
+[data-theme="light"] .note-emblem {
+  border-color: #1e3a6e33;
+}
+[data-theme="light"] .note-emblem i {
+  border-color: #1e3a6e29;
+}
+[data-theme="light"] .note-corner {
+  color: #1e3a6e59;
+}
+[data-theme="light"] .note-principle {
+  background: radial-gradient(ellipse at 0 0, #a07a2e14, transparent 70%) !important;
+}
+[data-theme="light"] .note-principle .note-emblem {
+  color: #7c5d22;
+  border-color: #7c5d2240;
+}
+[data-theme="light"] .blog-pause > span {
+  background: linear-gradient(90deg, transparent, #1e3a6e40);
+}
+[data-theme="light"] :is(.illustration-register, .illustration-footer) {
+  border-color: var(--line);
+}
+
+/* ───────── Rail ───────── */
+@media (min-width: 900px) {
+  [data-theme="light"] .rail {
+    background: linear-gradient(180deg, #f6f2e9f2, #f0eadef2);
+  }
+  [data-theme="light"] .rail:hover,
+  [data-theme="light"] .rail:focus-within {
+    background: linear-gradient(180deg, #f9f6eff0, #f3eee4f0);
+    box-shadow: 40px 0 90px -50px #101b3540;
+  }
+  [data-theme="light"] .rail::after {
+    background: linear-gradient(transparent, #1e3a6e66, transparent);
+  }
+  [data-theme="light"] .rail-link:not([aria-current="page"]):hover,
+  [data-theme="light"] .rail-contact:hover {
+    background: #1e3a6e09;
+  }
+}
+@media (max-width: 899px) {
+  [data-theme="light"] .rail {
+    background: #f8f4ebdc;
+    box-shadow:
+      0 18px 50px -24px #101b3566,
+      inset 0 1px 0 #ffffff;
+  }
+}
+[data-theme="light"] .rail-link[aria-current="page"] {
+  background: #1e3a6e0f;
+  box-shadow: inset 0 0 0 1px #101b351f;
+}
+[data-theme="light"] .rail-indicator {
+  background: linear-gradient(135deg, #fffdf9, #fbf7efb0);
+  box-shadow:
+    inset 0 0 0 1px #101b351c,
+    inset 0 1px 0 #ffffff,
+    0 12px 26px -16px #101b3559;
+}
+[data-theme="light"] .rail-indicator::before {
+  box-shadow: 0 0 10px #1e3a6e66;
+}
+[data-theme="light"] .rail-link[aria-current="page"] .rail-icon svg {
+  filter: none;
+}
+[data-theme="light"] .rail-mark:hover .monogram {
+  text-shadow: 0 0 20px #1e3a6e33;
+}
+[data-theme="light"] :is(.rail-link, .rail-mark, .rail .lang-switch):focus-visible {
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 0 5px #1e3a6e1f;
+}
+
+/* ───────── Plates and thumbnails: the moon keeps its night ───────── */
+[data-theme="light"] .project-plate::before {
+  background: radial-gradient(closest-side, #1e3a6e1c, transparent);
+}
+[data-theme="light"] :is(.plate-frame, .journal-thumb, .writing-thumb) {
+  border-color: #101b3533;
+  box-shadow:
+    inset 0 1px 0 #ffffff1a,
+    0 0 0 5px #1e3a6e08,
+    0 22px 40px -24px #101b3570;
+}
+@media (hover: hover) {
+  [data-theme="light"] .nocturne .project:hover .plate-frame,
+  [data-theme="light"] .writing-entry:hover .writing-thumb,
+  [data-theme="light"] .nocturne .journal-entry:hover .journal-thumb {
+    border-color: #1e3a6e66;
+    box-shadow:
+      0 0 0 5px #1e3a6e0f,
+      0 28px 50px -22px #101b3577;
+  }
+  [data-theme="light"] .writing-entry:hover > .writing-number::after {
+    opacity: 1;
+  }
+}
+[data-theme="light"] .writing-entry > .writing-number::after {
+  background:
+    linear-gradient(105deg, transparent 35%, #1e3a6e0c 50%, transparent 65%) 120% 0 / 250% 100% no-repeat,
+    linear-gradient(135deg, #fffdf8d9, #faf6ee66);
+  box-shadow: 0 24px 50px -36px #101b3540;
+}
+[data-theme="light"] .featured-cover {
+  border-color: #101b3533;
+  box-shadow:
+    0 0 0 6px #1e3a6e08,
+    0 40px 80px -44px #101b3570;
+}
+[data-theme="light"] .framed-mat {
+  border-color: #101b3533;
+  background: linear-gradient(150deg, #fffdf8, #f2ecdf);
+  box-shadow: 0 44px 80px -48px #101b3570;
+}
+[data-theme="light"] .framed-window::before {
+  opacity: 0.4;
+}
+[data-theme="light"] .framed-window::after {
+  background: linear-gradient(180deg, transparent 70%, #1e3a6e4d);
+}
+
+/* ───────── Correspondence: ivory stationery, navy ink, a navy seal ───────── */
+[data-theme="light"] .constellation path {
+  stroke: #1e3a6e2e;
+}
+[data-theme="light"] .constellation circle {
+  fill: #1e3a6e;
+}
+[data-theme="light"] .letter {
+  border-color: #101b351f;
+  background:
+    radial-gradient(120% 70% at 50% 0%, #ffffff, transparent 70%),
+    linear-gradient(170deg, #fcfaf5, #f4eee2);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 0 8px #1e3a6e07,
+    0 60px 120px -60px #101b3566;
+}
+[data-theme="light"] .envelope:hover .letter {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 0 8px #1e3a6e0b,
+    0 70px 130px -60px #101b3577;
+}
+[data-theme="light"] .letter::before {
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+}
+[data-theme="light"] .letter::after {
+  border-color: #1e3a6e17;
+}
+[data-theme="light"] .letter-shine {
+  background: radial-gradient(420px circle at var(--mx) var(--my), #ffffffcc, transparent 60%);
+}
+[data-theme="light"] .letter-head {
+  border-bottom-color: #101b351a;
+}
+[data-theme="light"] .envelope-flap {
+  background: linear-gradient(0deg, #e6dcc8, #efe8da 80%);
+}
+[data-theme="light"] .envelope-flap::after {
+  background: linear-gradient(0deg, #1e3a6e14, transparent 60%);
+}
+[data-theme="light"] .seal {
+  border-color: #1e3a6e55;
+  box-shadow:
+    0 0 0 6px #f8f4ec,
+    0 0 0 7px #1e3a6e2e,
+    0 14px 30px -12px #101b3577;
+}
+[data-theme="light"] .envelope:hover .seal {
+  box-shadow:
+    0 0 0 6px #f8f4ec,
+    0 0 0 7px #1e3a6e55,
+    0 18px 34px -12px #101b3588;
+}
+[data-theme="light"] .stamp {
+  background: #fffefb;
+  filter: drop-shadow(0 10px 14px #101b3533);
+}
+[data-theme="light"] .stamp-face {
+  background: #f6f0e2;
+  border-color: #1e3a6e33;
+}
+@media (hover: hover) {
+  [data-theme="light"] .stamp:hover {
+    filter: drop-shadow(0 18px 22px #101b3544);
+  }
+}
+
+/* ───────── The switch ───────── */
+.theme-toggle {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.theme-glyph .theme-disc {
+  fill: currentColor;
+  stroke: none;
+  transform-origin: 12px 12px;
+  transition: transform 760ms var(--ease-spring);
+}
+.theme-glyph .theme-bite {
+  transition: transform 760ms var(--ease-glide);
+}
+.theme-glyph .theme-rays {
+  transform-origin: 12px 12px;
+  opacity: 0;
+  transform: scale(0.5) rotate(-50deg);
+  transition:
+    opacity 500ms var(--ease-glide),
+    transform 900ms var(--ease-spring);
+}
+[data-theme="light"] .theme-glyph .theme-bite {
+  transform: translate(8px, -8px);
+}
+[data-theme="light"] .theme-glyph .theme-disc {
+  transform: scale(0.68);
+}
+[data-theme="light"] .theme-glyph .theme-rays {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+.theme-name-dark,
+[data-theme="light"] .theme-name-light {
+  display: none;
+}
+[data-theme="light"] .theme-name-dark {
+  display: inline;
+}
+@media (min-width: 900px) {
+  .theme-toggle {
+    height: 46px;
+    gap: 16px;
+    padding: 0 17px;
+    font-size: calc(11px * var(--type-scale));
+  }
+  .theme-toggle:hover {
+    background: #bcc4da09;
+  }
+}
+@media (max-width: 899px) {
+  .rail-tools {
+    gap: 2px;
+  }
+  .theme-toggle {
+    width: 48px;
+    height: 54px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 21px;
+  }
+  .theme-toggle .rail-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* The new palette opens as a circle from the switch, slowly. */
+html.theme-shift [data-astro-transition-scope] {
+  view-transition-name: none !important;
+}
+html.theme-shift::view-transition-old(root) {
+  animation: none;
+}
+html.theme-shift::view-transition-new(root) {
+  animation: theme-reveal 1.2s var(--ease-glide, cubic-bezier(0.32, 0.72, 0, 1)) both;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+}
+
+/* ───────── Skills hall: a framed navy plate on the cream page ───────── */
+[data-theme="light"] .hall .hall-stage {
+  margin-inline: clamp(10px, 1.6vw, 24px);
+  border: 1px solid #101b3526;
+  border-radius: 30px;
+  box-shadow:
+    0 0 0 6px #1e3a6e08,
+    0 50px 90px -60px #101b3599;
+}
+[data-theme="light"] .hall.is-3d .hall-stage {
+  top: 12px;
+  height: calc(100vh - 24px);
+  margin-block: 12px;
+}
+[data-theme="light"] .hall.is-candles .hall-stage {
+  border-radius: 24px;
+}
+/* The skip crossfade passes over cream, not night. */
+html[data-theme="light"].skip-shift::view-transition {
+  background: #f3eee3;
+}
+[data-theme="light"] .essay-moon .moon-index {
+  border-left-color: #101b3524;
+}
+/* Halos are lighter on paper: a breath of ink, not a grey haze. */
+[data-theme="light"] .project-glyph stop:first-child {
+  stop-opacity: 0.07;
+}
+[data-theme="light"] .illustration-plate svg [id$="-glow"] stop:first-child {
+  stop-opacity: 0.1;
+}

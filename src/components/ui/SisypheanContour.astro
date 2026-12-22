@@ -1,0 +1,26 @@
+---
+/** The Sisyphus mountain, redrawn as quiet topographic contour lines. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+// Nested ridgelines: each contour is the summit profile scaled toward the base.
+const contours = Array.from({ length: 9 }, (_, i) => {
+  const k = 1 - i * 0.1;
+  const y = (v: number) => (600 - (600 - v) * k).toFixed(1);
+  return `M0 600 C 220 ${y(520)}, 380 ${y(340)}, 560 ${y(300)} S 860 ${y(110)}, 980 ${y(90)} S 1220 ${y(380)}, 1440 600`;
+});
+---
+
+<svg
+  viewBox="0 0 1440 600"
+  preserveAspectRatio="xMidYMax slice"
+  class:list={['pointer-events-none text-ink', className]}
+  aria-hidden="true"
+>
+  <g fill="none" stroke="currentColor" stroke-width="0.7">
+    {contours.map((d, i) => <path d={d} opacity={0.16 - i * 0.012} />)}
+  </g>
+  <circle cx="968" cy="86" r="7" class="fill-accent" opacity="0.55" />
+</svg>

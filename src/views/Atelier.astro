@@ -1,0 +1,117 @@
+---
+import { getCollection, render } from 'astro:content';
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ChapterNav from '../components/nav/ChapterNav.astro';
+import SisypheanContour from '../components/ui/SisypheanContour.astro';
+import GuitarCollage from '../components/folio/GuitarCollage.astro';
+import type { Lang } from '../i18n/ui';
+import { homePath, routeAlternates, useTranslations } from '../i18n/utils';
+import { quotes } from '../data/aristotle';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const essays = await Promise.all(
+  (await getCollection('atelier', ({ data }) => data.lang === lang))
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+);
+const aristotle = lang === 'es' ? 'Aristóteles' : 'Aristotle';
+---
+
+<MainLayout
+  lang={lang}
+  current="atelier"
+  title={t('nav.atelier')}
+  description={t('atelier.intro')}
+  alternates={routeAlternates('atelier')}
+  rail={[
+    ...essays.map(({ entry }) => ({ id: `essay-${entry.data.order}`, label: entry.data.title })),
+    { id: 'florilegium', label: t('atelier.florilegium') },
+  ]}
+>
+  <PageHeader
+    numeral="IV"
+    eyebrow={t('atelier.eyebrow')}
+    title={t('atelier.title')}
+    intro={t('atelier.intro')}
+    breadcrumbLabel={t('breadcrumb.label')}
+    crumbs={[{ label: t('nav.home'), href: homePath(lang) }, { label: t('nav.atelier') }]}
+  >
+    <figure class="mt-14 max-w-3xl border-l border-accent pl-6">
+      <blockquote class="font-display text-[clamp(1.5rem,3vw,2.25rem)] leading-snug text-ink italic">“{t('atelier.quote')}”</blockquote>
+      <figcaption class="eyebrow mt-4">— {t('atelier.cite')}</figcaption>
+    </figure>
+  </PageHeader>
+
+  <!-- Essays: one per row, numeral drifting beside the text -->
+  <div>
+    {
+      essays.map(({ entry, Content }, i) => (
+        <article
+          id={`essay-${entry.data.order}`}
+          aria-labelledby={`essay-${entry.data.order}-title`}
+          class:list={['relative overflow-hidden border-b border-rule', i % 2 === 1 && 'bg-sunken']}
+        >
+          <div class="mx-auto grid max-w-6xl gap-10 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:py-32">
+            <div class="lg:col-span-4">
+              <span
+                class="parallax block font-display text-[clamp(5rem,12vw,9rem)] leading-none text-accent italic"
+                style="--px-from:20%;--px-to:-20%"
+                aria-hidden="true"
+              >
+                {entry.data.numeral}
+              </span>
+              <p class="eyebrow mt-6">{entry.data.theme}</p>
+              {entry.data.order === 2 && (
+                <GuitarCollage class="mt-12" alt={t('fig.guitar.alt')} fig="II" caption={t('fig.guitar')} place={t('fig.guitar.place')} />
+              )}
+            </div>
+            <div class="reveal lg:col-span-7 lg:col-start-6">
+              <h2 id={`essay-${entry.data.order}-title`} class="text-4xl text-ink sm:text-5xl">
+                {entry.data.title}
+              </h2>
+              <div class="prose-atelier mt-8 text-[1.125rem]! leading-[1.85]!">
+                <Content />
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- Florilegium: attested lines from Aristotle -->
+  <section id="florilegium" aria-labelledby="florilegium-title" class="relative overflow-hidden">
+    <SisypheanContour class="absolute inset-x-0 bottom-0 -z-10 h-[60%] w-full" />
+    <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+      <div class="grid gap-6 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <p class="eyebrow flex items-center gap-4"><span class="h-px w-8 bg-accent" aria-hidden="true"></span>{aristotle}</p>
+          <h2 id="florilegium-title" class="mt-5 text-4xl text-ink sm:text-5xl">{t('atelier.florilegium')}</h2>
+        </div>
+        <p class="max-w-xl self-end text-[1.0625rem] text-muted lg:col-span-7">{t('atelier.florilegium.intro')}</p>
+      </div>
+      <ol class="mt-16 grid gap-px overflow-hidden border border-rule bg-rule md:grid-cols-2">
+        {
+          quotes.map((q, i) => (
+            <li class="reveal flex flex-col bg-surface p-8 lg:p-10" style={`--reveal-delay:${(i % 2) * 90}ms`}>
+              <figure class="flex h-full flex-col">
+                <blockquote class="font-display text-2xl leading-snug text-ink italic">“{q.text[lang]}”</blockquote>
+                <figcaption class="mt-auto pt-8">
+                  <span class="eyebrow block text-accent!">{q.source[lang]}</span>
+                  <span class="mt-3 block text-[0.875rem] text-muted">{q.gloss[lang]}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <ChapterNav lang={lang} current="atelier" />
+</MainLayout>

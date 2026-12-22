@@ -1,0 +1,7 @@
+---
+interface Props { title: string; kind?: 'observation'|'question'|'principle'; label?: string; }
+const {title,kind='observation',label}=Astro.props;
+const labels={observation:'NOTA AL MARGEN',question:'UNA PREGUNTA ABIERTA',principle:'UN PRINCIPIO DEL OFICIO'};
+const symbols={observation:'✧',question:'?',principle:'φ'};
+---
+<aside class:list={['blog-note',`note-${kind}`]} data-blog-block="note" data-spotlight><div class="note-emblem" aria-hidden="true"><span>{symbols[kind]}</span><i></i></div><div class="note-copy"><p class="blog-micro">{label??labels[kind]}</p><h3>{title}</h3><div><slot/></div></div><span class="note-corner" aria-hidden="true">+</span></aside>

@@ -1,0 +1,157 @@
+---
+import LangSwitch from './LangSwitch.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import type { Lang } from '../i18n/ui';
+import { homePath, routePath, useTranslations, type RouteKey } from '../i18n/utils';
+import { pageChapters } from '../data/chapters';
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+  current?: RouteKey;
+}
+
+const { lang, alternates, current } = Astro.props;
+const t = useTranslations(lang);
+const links = pageChapters.map((c) => ({ ...c, href: routePath(c.key, lang), label: t(c.title) }));
+---
+
+<header class="glass sticky top-0 z-40 border-b">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+    <a
+      href={homePath(lang)}
+      class="flex items-baseline gap-2 font-display text-lg text-ink transition-opacity duration-500 hover:opacity-80"
+      aria-current={current === 'home' ? 'page' : undefined}
+    >
+      <span class="italic">J. D. Guarnizo</span>
+      <span class="hidden font-mono text-[0.625rem] tracking-[0.2em] text-faint sm:inline">/ ARCHITECT</span>
+    </a>
+
+    <nav aria-label={t('nav.label')} class="hidden lg:block">
+      <ul class="flex items-center gap-7">
+        {
+          links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                aria-current={current === l.key ? 'page' : undefined}
+                class="group relative flex items-baseline gap-1.5 py-2 text-[0.8125rem] text-muted transition-colors duration-500 hover:text-ink aria-[current=page]:text-ink"
+              >
+                <span class="font-mono text-[0.5625rem] text-faint transition-colors duration-500 group-aria-[current=page]:text-accent">
+                  {l.numeral}
+                </span>
+                {l.label}
+                <span class="absolute inset-x-0 -bottom-[1px] h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-(--ease-heavy) group-hover:scale-x-100 group-aria-[current=page]:scale-x-100" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3 sm:gap-4">
+      <a
+        href="#contact"
+        class="hidden border border-rule-strong px-4 py-2 text-[0.75rem] text-ink transition-colors duration-500 hover:border-accent xl:inline-block"
+        >{t('nav.contact')}</a
+      >
+      <LangSwitch lang={lang} alternates={alternates} />
+      <span class="h-4 w-px bg-rule" aria-hidden="true"></span>
+      <ThemeToggle label={t('theme.toggle')} />
+      <button
+        type="button"
+        popovertarget="site-menu"
+        class="grid size-9 place-items-center rounded-full border border-rule text-ink lg:hidden"
+        aria-label={t('nav.menu')}
+      >
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+          <path d="M4 8h16M4 16h10" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="reading-progress absolute inset-x-0 -bottom-px h-px bg-accent" aria-hidden="true"></div>
+</header>
+
+<!-- Mobile index: native popover, no JavaScript (Esc and outside-click close it). -->
+<div id="site-menu" popover class="site-menu">
+  <div class="flex h-16 items-center justify-between border-b border-rule px-5 sm:px-8">
+    <span class="eyebrow">{t('nav.home')}</span>
+    <button
+      type="button"
+      popovertarget="site-menu"
+      popovertargetaction="hide"
+      class="font-mono text-[0.6875rem] tracking-[0.2em] text-muted uppercase hover:text-ink"
+    >
+      {t('nav.close')} ✕
+    </button>
+  </div>
+  <nav aria-label={t('nav.label')} class="px-5 py-8 sm:px-8">
+    <ol class="divide-y divide-rule border-y border-rule">
+      <li>
+        <a href={homePath(lang)} class="flex items-baseline gap-5 py-5">
+          <span class="w-8 font-mono text-[0.6875rem] text-accent">0</span>
+          <span class="font-display text-3xl text-ink">{t('nav.home')}</span>
+        </a>
+      </li>
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} class="flex items-baseline gap-5 py-5" aria-current={current === l.key ? 'page' : undefined}>
+              <span class="w-8 font-mono text-[0.6875rem] text-accent">{l.numeral}</span>
+              <span class="font-display text-3xl text-ink">{l.label}</span>
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href="#contact" class="flex items-baseline gap-5 py-5">
+          <span class="w-8 font-mono text-[0.6875rem] text-accent">VI</span>
+          <span class="font-display text-3xl text-ink">{t('nav.contact')}</span>
+        </a>
+      </li>
+    </ol>
+  </nav>
+</div>
+
+<style>
+  .site-menu {
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--fg);
+    background:
+      radial-gradient(40rem 30rem at 100% 0%, var(--veil-a), transparent 60%),
+      var(--bg);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 500ms var(--ease-heavy),
+      transform 500ms var(--ease-heavy),
+      overlay 500ms allow-discrete,
+      display 500ms allow-discrete;
+  }
+  .site-menu:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .site-menu:popover-open {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+</style>
+
+<script>
+  // Close the menu after following an in-page link.
+  const menu = document.getElementById('site-menu');
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) menu.hidePopover?.();
+  });
+</script>

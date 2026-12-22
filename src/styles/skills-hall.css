@@ -1,0 +1,785 @@
+/*
+ * The skills hall: a navy stone corridor lit by torches.
+ * Modes (set by experience.ts):
+ *   default      a lit gallery (no JS, reduced motion)
+ *   .is-3d       desktop: walk the corridor while scrolling
+ *   .is-list     desktop: the visitor chose the plain list
+ *   .is-candles  small screens: a column of candles that kindle in view
+ * Flames only animate while the hall is on screen (.awake), and nothing
+ * animates a filter or a large shadow.
+ */
+.hall {
+  --gold: #e8c483;
+  position: relative;
+  color-scheme: dark;
+}
+.hall-stage {
+  --bg: #0b111c;
+  --fg: #eeeae1;
+  --muted: #a7adba;
+  --accent: #bcc4da;
+  --line: #ffffff24;
+  --fg-faint: #8f97a8;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 110px 6.5% 120px;
+  color: var(--fg);
+  background:
+    radial-gradient(70% 50% at 50% 100%, #e8c4830d, transparent 70%),
+    linear-gradient(180deg, #0a101b, #070b13);
+  border-block: 1px solid #ffffff14;
+}
+.hall-after {
+  display: block;
+  height: 0;
+  outline: none;
+}
+.hall-hud {
+  position: relative;
+  z-index: 3;
+  max-width: 540px;
+}
+.hall-hud .eyebrow {
+  color: var(--gold);
+}
+.hall-hud h2 {
+  margin-top: 18px;
+  color: var(--fg);
+}
+.hall-hud h2 em {
+  color: var(--gold);
+  font-style: italic;
+}
+.hall-intro {
+  margin-top: 22px;
+  max-width: 400px;
+  color: var(--muted);
+  font-size: calc(13.5px * var(--type-scale));
+}
+.hall-meter,
+.hall-coda,
+.hall-caption,
+.hall-plane,
+.hall-door,
+.torch .flame-wrap {
+  display: none;
+}
+
+/* ───────── Controls: list view and skip ───────── */
+.hall-controls {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 34px;
+}
+.hall-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #e8c48340;
+  border-radius: 999px;
+  background: #0b111cb3;
+  color: #e9e3d4;
+  font-family: "JetBrains Mono Variable", monospace;
+  font-size: calc(8.5px * var(--type-scale));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 500ms,
+    background 500ms,
+    color 500ms,
+    transform 400ms var(--ease-spring);
+}
+.hall-btn:hover {
+  border-color: #e8c48399;
+  background: #e8c48314;
+  color: #fff6e3;
+}
+.hall-btn:active {
+  transform: scale(0.96);
+}
+.hall-btn:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+/* The list toggle only makes sense where the corridor exists. */
+.hall:not(.is-3d):not(.is-list) .hall-btn-list {
+  display: none;
+}
+
+/* ───────── Gallery / list (default and .is-list) ───────── */
+.hall-world {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+  margin-top: 56px;
+}
+.hall-gate {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-top: 30px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e8c48326;
+}
+.gate-numeral {
+  font-family: "Newsreader Variable", serif;
+  font-style: italic;
+  font-size: calc(28px * var(--type-scale));
+  color: var(--gold);
+}
+.hall-gate h3 {
+  font-size: calc(28px * var(--type-scale));
+  color: var(--fg);
+}
+.stele {
+  position: relative;
+  isolation: isolate;
+}
+.torch {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  height: 70px;
+}
+.sconce {
+  position: relative;
+  width: 34px;
+  height: 10px;
+  border-radius: 2px 2px 18px 18px;
+  background: linear-gradient(180deg, #8a7a5c, #2e2a24);
+}
+.sconce::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 22px;
+  translate: -50% 0;
+  background: linear-gradient(#5b5140, #1a1814);
+}
+.sconce::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 6px;
+  height: 4px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #f1a64e;
+  box-shadow: 0 0 8px #f1a64e;
+  opacity: 0.5;
+  transition: opacity 600ms;
+}
+.stele-face {
+  margin-top: 28px;
+  padding: 24px 20px 22px;
+  border: 1px solid #ffffff14;
+  border-radius: 10px 10px 3px 3px;
+  text-align: center;
+  background: linear-gradient(170deg, #1a2334, #101724);
+  box-shadow: inset 0 1px 0 #ffffff0d;
+  transition:
+    border-color 1.2s,
+    box-shadow 1.4s;
+}
+.stele-numeral {
+  font-family: "JetBrains Mono Variable", monospace;
+  font-size: calc(8px * var(--type-scale));
+  letter-spacing: 0.22em;
+  color: #8a90a0;
+  transition: color 1s;
+}
+.stele h4 {
+  margin: 12px 0 0;
+  font-family: "Newsreader Variable", serif;
+  font-weight: 400;
+  font-size: calc(24px * var(--type-scale));
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #a9afbd;
+  transition:
+    color 1.2s,
+    text-shadow 1.4s;
+}
+.stele-face p {
+  margin-top: 12px;
+  font-size: calc(12.5px * var(--type-scale));
+  line-height: 1.6;
+  color: #9097a6;
+  transition: color 1.2s;
+}
+/* Lit: the carving warms and the stone catches the light. */
+.stele.lit .sconce::before,
+.hall:not(.is-3d):not(.is-candles) .sconce::before {
+  opacity: 1;
+}
+.stele.lit .stele-face,
+.hall:not(.is-3d):not(.is-candles) .stele-face {
+  border-color: #e8c48340;
+  box-shadow:
+    inset 0 1px 0 #ffffff12,
+    inset 0 60px 70px -50px #e8c4832b;
+}
+.stele.lit .stele-numeral,
+.hall:not(.is-3d):not(.is-candles) .stele-numeral {
+  color: var(--gold);
+}
+.stele.lit h4,
+.hall:not(.is-3d):not(.is-candles) .stele h4 {
+  color: #fbf3e2;
+  text-shadow: 0 0 18px #e8c48340;
+}
+.stele.lit .stele-face p,
+.hall:not(.is-3d):not(.is-candles) .stele-face p {
+  color: #d9d2c2;
+}
+
+/* ───────── The flame (no filters: gradients only) ───────── */
+.flame-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 22px;
+  height: 46px;
+  margin-left: -11px;
+  transform-origin: 50% 100%;
+  transform: scale(0.1, 0);
+  opacity: 0;
+  transition:
+    transform 1s var(--ease-spring),
+    opacity 600ms;
+}
+.flame-wrap::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 90px;
+  height: 90px;
+  margin: -45px 0 0 -45px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f0a8524d, #f0a85200 65%);
+}
+.flame,
+.flame-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 46% 46% / 64% 64% 36% 36%;
+  transform-origin: 50% 92%;
+  animation-play-state: paused;
+}
+.flame {
+  background: radial-gradient(ellipse 50% 62% at 50% 72%, #fff3d6 0 16%, #f6cd7d 36%, #dd8a3a 60%, #dd8a3a00 74%);
+  animation: flicker 2.6s ease-in-out calc(var(--k, 0) * -0.41s) infinite alternate paused;
+}
+.flame-core {
+  inset: 38% 30% 4%;
+  background: radial-gradient(ellipse at 50% 70%, #fffdf6, #fff3d600 70%);
+  animation: flicker 1.7s ease-in-out calc(var(--k, 0) * -0.29s) infinite alternate-reverse paused;
+}
+.hall.awake .stele.lit .flame,
+.hall.awake .stele.lit .flame-core {
+  animation-play-state: running;
+}
+.stele.lit .flame-wrap {
+  transform: none;
+  opacity: 1;
+}
+@keyframes flicker {
+  0% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  35% {
+    transform: scale(0.95, 1.07) skewX(-2.5deg);
+  }
+  70% {
+    transform: scale(1.04, 0.95) skewX(1.8deg);
+  }
+  100% {
+    transform: scale(0.98, 1.03) skewX(-1deg);
+  }
+}
+
+/* ───────── Small screens: a column of candles ───────── */
+.hall.is-candles .hall-stage {
+  padding: 80px 6% 90px;
+}
+.hall.is-candles .hall-world {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 34px;
+}
+.hall.is-candles .hall-gate {
+  margin-top: 26px;
+}
+.hall.is-candles .stele {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px 16px 8px;
+  border: 1px solid #ffffff12;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #161f30, #0e1521);
+  transition:
+    border-color 1s,
+    background 1s;
+}
+.hall.is-candles .stele.lit {
+  border-color: #e8c4833d;
+  background:
+    radial-gradient(120% 140% at 0% 50%, #e8c4831a, transparent 55%),
+    linear-gradient(160deg, #182234, #0f1622);
+}
+.hall.is-candles .torch {
+  height: 56px;
+}
+.hall.is-candles .torch .flame-wrap {
+  display: block;
+  width: 16px;
+  height: 32px;
+  margin-left: -8px;
+  bottom: 8px;
+}
+.hall.is-candles .sconce {
+  width: 22px;
+  height: 7px;
+}
+.hall.is-candles .sconce::after {
+  height: 14px;
+}
+.hall.is-candles .stele-face {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+}
+.hall.is-candles .stele h4 {
+  margin-top: 6px;
+  font-size: calc(21px * var(--type-scale));
+}
+.hall.is-candles .stele-face p {
+  margin-top: 6px;
+  font-size: calc(13px * var(--type-scale));
+}
+
+/* ───────── Desktop: walking the corridor ───────── */
+.hall.is-3d {
+  height: calc(100vh + var(--scroll, 2600px));
+}
+.hall.is-3d .hall-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 0;
+  border: 0;
+  background: #05080d;
+  contain: paint;
+}
+.hall.is-3d .hall-hud {
+  position: absolute;
+  top: clamp(60px, 11vh, 120px);
+  left: 6.5%;
+  opacity: calc(1 - var(--p, 0) * 5);
+  translate: 0 calc(var(--p, 0) * -60px);
+  pointer-events: none;
+}
+.hall.is-3d .hall-controls {
+  position: absolute;
+  top: clamp(28px, 5vh, 48px);
+  right: 6.5%;
+  margin: 0;
+}
+.hall.is-3d .hall-meter {
+  position: absolute;
+  z-index: 3;
+  right: 6.5%;
+  bottom: 32px;
+  display: flex;
+  gap: 26px;
+  font-family: "JetBrains Mono Variable", monospace;
+  font-size: calc(8.5px * var(--type-scale));
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9aa0ad;
+}
+.hall-meter b {
+  font-weight: 400;
+  color: var(--gold);
+}
+/* A crisp, screen-space subtitle for the torch you are walking toward. */
+.hall.is-3d .hall-caption {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 9vh;
+  display: block;
+  width: min(88%, 560px);
+  translate: -50% 0;
+  padding: 20px 28px 22px;
+  border: 1px solid #e8c48330;
+  border-radius: 20px;
+  background: #070b13d9;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 500ms var(--ease-water),
+    transform 700ms var(--ease-water);
+  pointer-events: none;
+}
+.hall.is-3d .hall-caption.is-shown {
+  opacity: calc(1 - clamp(0, (var(--p, 0) - 0.8) * 10, 1));
+  transform: none;
+}
+.caption-numeral {
+  font-family: "JetBrains Mono Variable", monospace;
+  font-size: calc(8px * var(--type-scale));
+  letter-spacing: 0.24em;
+  color: var(--gold);
+}
+.caption-name {
+  margin-top: 6px;
+  font-family: "Newsreader Variable", serif;
+  font-size: calc(30px * var(--type-scale));
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fbf3e2;
+}
+.caption-note {
+  margin-top: 8px;
+  font-size: calc(14px * var(--type-scale));
+  line-height: 1.55;
+  color: #d9d2c2;
+}
+.hall.is-3d .hall-coda {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 14vh;
+  display: block;
+  width: min(90%, 620px);
+  translate: -50% 0;
+  margin: 0;
+  text-align: center;
+  font-family: "Newsreader Variable", serif;
+  font-size: calc(clamp(24px, 3vw, 38px) * var(--type-scale));
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  opacity: clamp(0, calc((var(--p, 0) - 0.86) * 9), 1);
+  pointer-events: none;
+}
+.hall-coda em {
+  color: var(--gold);
+}
+.hall.is-3d .hall-view {
+  position: absolute;
+  inset: 0;
+  perspective: 760px;
+  perspective-origin: 50% 40%;
+  overflow: hidden;
+}
+.hall.is-3d .hall-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 40%, transparent 30%, #05080d99 80%),
+    linear-gradient(180deg, #05080d 0%, transparent 18%, transparent 82%, #05080d 100%);
+}
+.hall.is-3d .hall-world {
+  --W: min(1080px, 94vw);
+  --H: 660px;
+  --sw: clamp(170px, 18vw, 240px);
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--travel, 0) * 1px));
+  will-change: transform;
+}
+.hall.is-3d .hall-world > * {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.hall.is-3d .hall-plane {
+  display: block;
+}
+.hall.is-3d .hall-floor,
+.hall.is-3d .hall-ceiling {
+  left: calc(var(--W) / -2);
+  width: var(--W);
+  height: calc(var(--depth) * 1px + 400px);
+  transform-origin: 50% 0;
+  transform: translateZ(400px) rotateX(-90deg);
+}
+.hall.is-3d .hall-floor {
+  top: calc(var(--H) / 2);
+  background:
+    repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 180px),
+    linear-gradient(180deg, #121b2b, #080c14 40%, #030509 85%);
+}
+.hall.is-3d .hall-ceiling {
+  top: calc(var(--H) / -2);
+  background: linear-gradient(180deg, #0b111c, #04060a 60%);
+}
+.hall.is-3d .hall-wall {
+  top: calc(var(--H) / -2);
+  width: calc(var(--depth) * 1px + 400px);
+  height: var(--H);
+  transform-origin: 0 50%;
+  background:
+    repeating-linear-gradient(90deg, #ffffff07 0 1px, transparent 1px 240px),
+    repeating-linear-gradient(0deg, #ffffff05 0 1px, transparent 1px 82px),
+    linear-gradient(90deg, #142035, #0a111d 30%, #04070c 80%);
+}
+.hall.is-3d .hall-wall-left {
+  left: calc(var(--W) / -2);
+  transform: translateZ(400px) rotateY(90deg);
+}
+.hall.is-3d .hall-wall-right {
+  left: calc(var(--W) / 2);
+  transform: translateZ(400px) rotateY(90deg);
+}
+/* Each object fades with distance: d = how far ahead of the visitor it is. */
+.hall.is-3d :is(.stele, .hall-gate, .hall-door) {
+  --d: calc(var(--z) - var(--travel, 0));
+  opacity: clamp(0, min(calc(1 - (var(--d) - 900) / 2800), calc((var(--d) + 260) / 320)), 1);
+}
+.hall.is-3d .stele {
+  left: calc(var(--sw) / -2);
+  top: calc(var(--H) / 2 - 350px);
+  width: var(--sw);
+  transform: translate3d(
+    calc(var(--side) * (var(--W) / 2 - var(--sw) / 2 - 26px)),
+    0,
+    calc(var(--z) * -1px)
+  );
+}
+.hall.is-3d .stele .torch {
+  height: 110px;
+}
+.hall.is-3d .torch .flame-wrap {
+  display: block;
+}
+.hall.is-3d .stele .stele-face {
+  height: 210px;
+}
+/* The pool of light each torch throws: a static gradient, faded in once. */
+.hall.is-3d .stele::before,
+.hall.is-3d .stele::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-water);
+}
+.hall.is-3d .stele::before {
+  top: -150px;
+  width: 520px;
+  height: 520px;
+  margin-left: -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f0b6622b 0, #e8c48312 32%, transparent 64%);
+}
+.hall.is-3d .stele::after {
+  bottom: -30px;
+  width: 380px;
+  height: 70px;
+  margin-left: -190px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #e8c48322, transparent 70%);
+}
+.hall.is-3d .stele.lit::before,
+.hall.is-3d .stele.lit::after {
+  opacity: 1;
+}
+.hall.is-3d .hall-gate {
+  left: calc((var(--W) - 70px) / -2);
+  top: calc(var(--H) / -2 + 34px);
+  width: calc(var(--W) - 70px);
+  height: calc(var(--H) - 34px);
+  margin: 0;
+  padding: 46px 0 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e8c4831c;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  transform: translateZ(calc(var(--z) * -1px));
+  transition: border-color 1.6s;
+}
+.hall.is-3d .hall-gate.lit {
+  border-color: #e8c48344;
+}
+.hall.is-3d .gate-numeral {
+  font-size: calc(34px * var(--type-scale));
+}
+.hall.is-3d .hall-gate h3 {
+  font-size: calc(32px * var(--type-scale));
+  color: #ddd6c6;
+}
+.hall.is-3d .hall-door {
+  display: block;
+  left: -130px;
+  top: calc(var(--H) / 2 - 430px);
+  width: 260px;
+  height: 430px;
+  border-radius: 130px 130px 0 0;
+  border: 1px solid #e8c48355;
+  border-bottom: 0;
+  transform: translateZ(calc(var(--z) * -1px));
+  overflow: hidden;
+}
+.door-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 70% at 50% 85%, #fff4dc, #f3d29a 30%, #b9874266 60%, transparent 85%);
+  opacity: clamp(0.2, calc((var(--p, 0) - 0.55) * 2.4), 1);
+}
+
+/* ───────── Notes: every torch is a key in D-flat major ───────── */
+.stele-chime {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  cursor: pointer;
+}
+.stele-chime:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .stele:hover .stele-face {
+    border-color: #e8c48366;
+  }
+}
+/* Touched: the flame leaps, the carving brightens for a breath. */
+.stele.chimed .flame-wrap {
+  animation: flare 900ms var(--ease-water);
+}
+.stele.chimed h4 {
+  animation: carve-glow 1.4s var(--ease-water);
+}
+@keyframes flare {
+  30% {
+    transform: scale(1.35, 1.6);
+  }
+}
+@keyframes carve-glow {
+  30% {
+    color: #fffaf0;
+    text-shadow: 0 0 26px #e8c483aa;
+  }
+}
+.note-glyph {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  font-family: "Newsreader Variable", serif;
+  font-style: italic;
+  font-size: calc(15px * var(--type-scale));
+  color: var(--gold, #e8c483);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: note-rise 1.6s var(--ease-water) forwards;
+}
+@keyframes note-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .note-glyph {
+    display: none;
+  }
+}
+/* Arches, planes and the door are scenery: clicks pass through to the torches. */
+.hall.is-3d :is(.hall-gate, .hall-door, .hall-plane) {
+  pointer-events: none;
+}
+
+/* Skip: the corridor dissolves, the next section rises softly into place. */
+html.skip-shift [data-astro-transition-scope] {
+  view-transition-name: none !important;
+}
+/* Fixed chrome (rail, player, cursor) stays perfectly still during the skip. */
+html.skip-shift .rail[data-astro-transition-scope] {
+  view-transition-name: skip-rail !important;
+}
+html.skip-shift .sound-player[data-astro-transition-scope] {
+  view-transition-name: skip-player !important;
+}
+html.skip-shift .cursor-ring {
+  view-transition-name: skip-cursor;
+}
+html.skip-shift::view-transition-group(skip-rail),
+html.skip-shift::view-transition-group(skip-player),
+html.skip-shift::view-transition-group(skip-cursor),
+html.skip-shift::view-transition-new(skip-rail),
+html.skip-shift::view-transition-new(skip-player),
+html.skip-shift::view-transition-new(skip-cursor) {
+  animation: none;
+}
+html.skip-shift::view-transition-old(skip-rail),
+html.skip-shift::view-transition-old(skip-player),
+html.skip-shift::view-transition-old(skip-cursor) {
+  display: none;
+}
+/* A true crossfade on the hall's own night: never an empty frame. */
+html.skip-shift::view-transition {
+  background: #070b13;
+}
+html.skip-shift::view-transition-old(root) {
+  animation: skip-out 900ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+html.skip-shift::view-transition-new(root) {
+  animation: skip-in 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes skip-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+    filter: blur(6px);
+  }
+}
+@keyframes skip-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}

@@ -1,0 +1,70 @@
+---
+/**
+ * A full-bleed photographic plate: the image drifts slower than the page,
+ * sunk into navy by a velvet veil. Content sits on top.
+ */
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  plate?: string;
+  caption?: string;
+  position?: string;
+  class?: string;
+  id?: string;
+  labelledby?: string;
+  /** How strongly the photograph is sunk into the page colour. */
+  veil?: 'soft' | 'deep';
+  /** Load eagerly when the plate is the first thing on the page. */
+  eager?: boolean;
+}
+const { src, alt, plate, caption, position = '50% 50%', class: className, id, labelledby, veil = 'deep', eager = false } = Astro.props;
+---
+
+<!-- Plates are photographs: they stay in the dark palette in both themes. -->
+<section id={id} data-theme="dark" data-spotlight aria-labelledby={labelledby} class:list={['plate group relative isolate overflow-hidden border-y border-rule bg-navy-950 text-alabaster', className]}>
+  <div class="unveil absolute inset-0 -z-20">
+    <div class="parallax absolute inset-x-0 -inset-y-[18%]" style="--px-from:-9%;--px-to:9%">
+      <div class="h-full w-full transition-transform duration-[2400ms] ease-(--ease-heavy) group-hover:scale-[1.035]">
+      <Picture
+        src={src}
+        alt={alt}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[800, 1400, 2000, 2400]}
+        sizes="100vw"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        class="unveil-img h-full w-full object-cover"
+        style={`object-position:${position}`}
+      />
+      </div>
+    </div>
+  </div>
+  <div
+    class:list={['absolute inset-0 -z-10', veil === 'deep' ? 'plate-veil-deep' : 'plate-veil-soft']}
+    aria-hidden="true"
+  >
+  </div>
+  <slot />
+  {
+    (plate || caption) && (
+      <p class="fig-caption absolute right-5 bottom-5 left-5 flex justify-between gap-6 text-alabaster/70 sm:right-8 sm:left-8">
+        <span>{plate && <span class="text-lavender">Plate {plate}</span>}{plate && caption && ' — '}{caption}</span>
+      </p>
+    )
+  }
+</section>
+
+<style>
+  .plate-veil-deep {
+    background:
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-navy-950) 55%, transparent), transparent 35%, transparent 55%, color-mix(in oklab, var(--color-navy-950) 92%, transparent)),
+      linear-gradient(to right, color-mix(in oklab, var(--color-navy-950) 88%, transparent), color-mix(in oklab, var(--color-navy-950) 25%, transparent) 70%);
+  }
+  .plate-veil-soft {
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--color-navy-950) 25%, transparent), color-mix(in oklab, var(--color-navy-950) 80%, transparent));
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ArchitectureSection from '../components/sections/Architecture.astro';
+import Plate from '../components/folio/Plate.astro';
+import Button from '../components/ui/Button.astro';
+import lajasWide from '../assets/deco/cathedral-wide.jpg';
+import { quote } from '../data/aristotle';
+import ChapterNav from '../components/nav/ChapterNav.astro';
+import type { Lang } from '../i18n/ui';
+import { homePath, routeAlternates, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const q = quote('whole-and-parts');
+const principles = (['p1', 'p2', 'p3', 'p4'] as const).map((p) => ({
+  title: t(`arch.${p}.title`),
+  body: t(`arch.${p}.body`),
+}));
+---
+
+<MainLayout
+  lang={lang}
+  current="architecture"
+  title={t('nav.architecture')}
+  description={t('arch.intro')}
+  alternates={routeAlternates('architecture')}
+  rail={[
+    { id: 'architecture', label: t('arch.tab.map') },
+    { id: 'principles', label: t('arch.principles') },
+  ]}
+>
+  <PageHeader
+    numeral="II"
+    eyebrow={t('arch.eyebrow')}
+    title={t('arch.title')}
+    intro={t('arch.intro')}
+    breadcrumbLabel={t('breadcrumb.label')}
+    crumbs={[{ label: t('nav.home'), href: homePath(lang) }, { label: t('nav.architecture') }]}
+  />
+  <Plate src={lajasWide} alt={t('fig.lajas.alt')} plate="II" caption={`${t('fig.lajas')} · ${t('fig.lajas.place')}`} position="70% 40%" labelledby="plate-title" eager>
+    <div class="reveal mx-auto max-w-6xl px-5 pt-36 pb-40 sm:px-8 lg:pt-48 lg:pb-52">
+      <p class="eyebrow text-alabaster/75!">{lang === 'es' ? 'Aristóteles' : 'Aristotle'} · {q.source[lang]}</p>
+      <p id="plate-title" class="mt-6 max-w-2xl font-display text-[clamp(2rem,5vw,3.75rem)] leading-[1.08] text-alabaster italic">“{q.text[lang]}”</p>
+      <p class="mt-6 max-w-md text-[1rem] text-alabaster/80">{t('fig.lajas.plate')}</p>
+      <div class="mt-10"><Button href="#principles" arrow="↓">{t('arch.plate.cta')}</Button></div>
+    </div>
+  </Plate>
+
+  <ArchitectureSection lang={lang} header={false} />
+
+  <section id="principles" aria-labelledby="principles-title" class="border-t border-rule">
+    <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+      <h2 id="principles-title" class="eyebrow">{t('arch.principles')}</h2>
+      <ol class="mt-10 grid gap-px overflow-hidden border border-rule bg-rule md:grid-cols-2">
+        {
+          principles.map((p, i) => (
+            <li class="reveal bg-surface p-8 lg:p-10" style={`--reveal-delay:${(i % 2) * 90}ms`}>
+              <span class="font-mono text-[0.6875rem] tracking-[0.16em] text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-4 text-2xl text-ink">{p.title}</h3>
+              <p class="mt-3 text-[0.9375rem] text-muted">{p.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <ChapterNav lang={lang} current="architecture" />
+</MainLayout>

@@ -1,0 +1,40 @@
+---
+import { languages, type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+  /** Render as a <nav> landmark (only one per page should be). */
+  landmark?: boolean;
+}
+
+const { lang, alternates, landmark = true } = Astro.props;
+const Wrapper = landmark ? 'nav' : 'div';
+const t = useTranslations(lang);
+---
+
+<Wrapper aria-label={landmark ? t('lang.label') : undefined}>
+  <ul class="flex items-center gap-1 font-mono text-[0.6875rem] tracking-[0.18em]">
+    {
+      (Object.keys(languages) as Lang[]).map((l, i) => (
+        <li class="flex items-center gap-1">
+          {i > 0 && <span class="text-faint" aria-hidden="true">/</span>}
+          <a
+            href={alternates[l]}
+            hreflang={l}
+            lang={l}
+            aria-current={l === lang ? 'true' : undefined}
+            title={languages[l]}
+            class:list={[
+              'px-1 py-2 uppercase transition-colors duration-500',
+              l === lang ? 'text-ink' : 'text-faint hover:text-ink',
+            ]}
+          >
+            {l}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Wrapper>

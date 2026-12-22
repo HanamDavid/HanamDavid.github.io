@@ -1,0 +1,31 @@
+---
+import LangSwitch from './LangSwitch.astro';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+}
+
+const { lang, alternates } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-rule">
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-[0.8125rem] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8"
+  >
+    <p>
+      © {year} {site.name}. {t('footer.rights')}
+      <span class="mt-1 block font-mono text-[0.6875rem] tracking-[0.12em] text-faint">{t('footer.built')}</span>
+    </p>
+    <div class="flex items-center gap-6">
+      <a href={site.github} class="link-quiet" rel="me noopener">GitHub</a>
+      <a href={site.linkedin} class="link-quiet" rel="me noopener">LinkedIn</a>
+      <LangSwitch lang={lang} alternates={alternates} landmark={false} />
+    </div>
+  </div>
+</footer>

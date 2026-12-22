@@ -1,1 +1,59 @@
-public
+# --- Astro Core ---
+node_modules/
+dist/
+.astro/
+
+# --- Environment & Secrets ---
+.env
+.env.local
+.env.production
+.env.*.local
+*.sublime-project
+*.sublime-workspace
+
+# --- Build Logs & Cache ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+
+# --- OS Specific (Linux/Arch) ---
+.DS_Store
+.fuse_hidden
+.directory
+.Trash-*
+.nfs*
+
+# --- Editor Specific (Neovim/Vim) ---
+# Ignora archivos de swap, backup y undo de Neovim
+*.swp
+*.swo
+*~
+.netrwhist
+undo/
+.shada
+
+# --- Astro 5 Specific ---
+# Astro genera tipos automáticamente para el Content Layer aquí
+# No deben subirse al repo ya que se generan al hacer npm run dev/build
+.astro/types.d.ts
+
+# --- Tooling Residuals ---
+# Por si acaso quedaron rastros de Hugo u otros SSG
+.hugo_build.lock
+resources/
+
+# --- Design sources (Canva exports with embedded bitmaps, ~31 MB) ---
+# The site uses optimized crops in src/assets/ instead.
+/Personal.svg
+/Catedral.svg
+/Golden_Hour.svg
+/guitar_improv.svg
+
+# mimirs index
+.mimirs/
+
+# Local-only archives
+/temp/
+/Clair de Lune (Studio Version).mp3

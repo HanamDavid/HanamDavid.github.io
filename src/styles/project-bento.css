@@ -264,6 +264,20 @@
 :is(.bento-soter-katholikos, .bento-aim) .bento-copy h3 {
   font-size: calc(32px * var(--type-scale));
 }
+/* A project's own photograph takes the place of its glyph. */
+.bento-card .bento-art.has-photo {
+  min-height: 230px;
+  margin: 20px 0 14px;
+}
+.project-bento[data-filter="all"] :is(.bento-soter-katholikos, .bento-aim) .bento-art.has-photo {
+  align-self: stretch;
+}
+.bento-art .bento-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  aspect-ratio: auto;
+}
 .bento-bottom-note {
   font-family: var(--font-mono);
   font-size: calc(7px * var(--type-scale));
@@ -342,6 +356,10 @@
   .bento-card:hover .project-glyph {
     scale: 1.04;
     filter: brightness(1.16);
+  }
+  .bento-card:hover .bento-photo img {
+    transform: scale(1.05);
+    filter: saturate(0.95) contrast(1.02) brightness(1);
   }
   .bento-card:hover .orbit-one {
     rotate: 12deg;
@@ -428,6 +446,9 @@
     grid-column: auto;
     display: flex;
     min-height: 460px;
+  }
+  .project-bento[data-filter="all"] :is(.bento-soter-katholikos, .bento-aim) .bento-copy {
+    align-self: stretch;
   }
   .project-bento[data-filter="all"] .bento-aim {
     grid-column: 1 / -1;

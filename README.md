@@ -95,7 +95,7 @@ enlaces y bloques de código con su lenguaje.
 
 El nombre del archivo define la URL: `/es/blog/mi-nuevo-articulo/`. Se añade automáticamente al cuaderno, al RSS y, según su fecha, a la selección de portada. Los artículos se ordenan del más reciente al más antiguo. `draft: true` los excluye del sitio y del RSS.
 
-**Imagen del artículo o proyecto.** Cada ensayo (`src/content/blog`) y cada proyecto (`src/content/works`) puede llevar su propia imagen. Aparece enmarcada junto al título (`src/components/ui/FramedCover.astro`) y en las miniaturas de la portada y del cuaderno. Guarda la imagen en `src/assets/covers/` (WebP o JPG, unos 2000 px como máximo) y añade al frontmatter:
+**Imagen del artículo o proyecto.** Cada ensayo (`src/content/blog`) y cada proyecto (`src/content/works`) puede llevar su propia imagen. Aparece enmarcada junto al título (`src/components/ui/FramedCover.astro`), en las tarjetas de Proyectos y en las miniaturas de la portada y del cuaderno. Guarda la imagen en `src/assets/covers/` (WebP o JPG, unos 2000 px como máximo) y añade al frontmatter:
 
 ```yaml
 cover: ../../../assets/covers/greek-theatre.webp

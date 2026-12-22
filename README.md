@@ -94,6 +94,15 @@ enlaces y bloques de código con su lenguaje.
 
 El nombre del archivo define la URL: `/es/blog/mi-nuevo-articulo/`. Se añade automáticamente al cuaderno, al RSS y, según su fecha, a la selección de portada. Los artículos se ordenan del más reciente al más antiguo. `draft: true` los excluye del sitio y del RSS.
 
+**Imagen del artículo o proyecto.** Cada ensayo (`src/content/blog`) y cada proyecto (`src/content/works`) puede llevar su propia imagen en la miniatura redondeada del cuaderno, la placa de *Proyectos seleccionados* y, en los ensayos, la portada bajo el título. Coloca la imagen en `src/assets/` y añade al frontmatter una ruta relativa al `.md`:
+
+```yaml
+cover: ../../../assets/deco/golden-hour.jpg
+coverAlt: Luz dorada sobre la ciudad
+```
+
+Sin `cover`, se usa la luna (`src/assets/photos/moon.webp`) y la portada del ensayo no se muestra. Astro optimiza el tamaño y el formato al compilar.
+
 Para traducirlo, crear `src/content/blog/en/mi-nuevo-articulo.md`, conservar el mismo nombre y usar `lang: en`. El cuerpo y los metadatos deben estar traducidos. La versión inglesa se publica en `/blog/mi-nuevo-articulo/`.
 
 ## Añadir un proyecto
@@ -233,6 +242,10 @@ Atributos reutilizables:
 Las ondas usan canvas y no bloquean clics. El ciclo de animación se detiene cuando los efectos se disipan. Los listeners, observadores y ciclos se limpian al cambiar de página. Mantener esa limpieza al añadir interacciones.
 
 Respetar `prefers-reduced-motion`: sin parallax, ondas, estelas ni cursor personalizado. En pantallas táctiles se conserva el cursor nativo. La información debe seguir visible sin JavaScript.
+
+## Modo claro y oscuro
+
+El sitio sigue la preferencia del navegador (`prefers-color-scheme`) hasta que el visitante usa el botón luna/sol del rail; su elección se guarda en `localStorage` (`theme`) y se mantiene al navegar. El modo claro es crema con tinta azul marino y vive en `src/styles/nocturne-light.css`: las variables al inicio definen la paleta. Diagramas, tarjetas de proyecto, ilustraciones y código se conservan como placas azul marino (lista `:is(...)` en la sección *Night plates*); para añadir otro bloque nocturno, agrega su clase ahí.
 
 ## Verificar y publicar
 

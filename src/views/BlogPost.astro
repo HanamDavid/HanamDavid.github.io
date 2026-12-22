@@ -4,15 +4,25 @@ import '../styles/blog-blocks.css';
 import NocturneLayout from '../layouts/NocturneLayout.astro';
 import type { Lang } from '../i18n/ui';
 import type { Post } from '../lib/blog';
+import { Image } from 'astro:assets';
 import { formatDate, readingMinutes, routePath, slugOf } from '../i18n/utils';
 interface Props { post: Post; prev?: Post; next?: Post; available: Lang[]; }
 const {post,prev,next,available}=Astro.props;
 const lang=post.data.lang;
 const es=lang==='es';
-const {Content}=await render(post);
+const {Content, headings}=await render(post);
+const sections=headings.filter(h=>h.depth===2);
+const readOn=es?'Modo lectura':'Reading mode';
+const readOff=es?'Salir de lectura':'Exit reading';
+const bookIcon='<svg viewBox="0 0 24 24"><path d="M4 5.5c2.8-.9 5.4-.6 8 1.1 2.6-1.7 5.2-2 8-1.1v13c-2.8-.9-5.4-.6-8 1.1-2.6-1.7-5.2-2-8-1.1Z"/><path d="M12 6.6v13"/></svg>';
 const alternates=Object.fromEntries((['en','es'] as Lang[]).map(l=>[l,routePath('blog',l,available.includes(l)?slugOf(post.id):undefined)])) as Record<Lang,string>;
 ---
 <NocturneLayout lang={lang} current="blog" title={post.data.title} description={post.data.description} type="article" alternates={alternates}>
-<article class="essay"><header class="essay-header"><a class="text-link" href={routePath('blog',lang)}>← {es?'El cuaderno':'The journal'}</a><p class="eyebrow reveal">{formatDate(post.data.date,lang)} · {readingMinutes(post.body)} {es?'MIN DE LECTURA':'MIN READ'}</p><h1 class="reveal">{post.data.title}</h1><p class="essay-deck reveal">{post.data.description}</p><ul class="tags">{post.data.tags.map(tag=><li>#{tag}</li>)}</ul></header><div class="essay-body prose-atelier"><Content /></div></article>
+<article class="essay"><header class="essay-header"><div class="essay-tools"><a class="text-link" href={routePath('blog',lang)}>← {es?'El cuaderno':'The journal'}</a><button type="button" class="reading-toggle" data-reading-toggle aria-pressed="false" data-label-on={readOn} data-label-off={readOff}><span class="reading-icon" aria-hidden="true" set:html={bookIcon}></span><span class="reading-label">{readOn}</span></button></div><p class="eyebrow reveal">{formatDate(post.data.date,lang)} · {readingMinutes(post.body)} {es?'MIN DE LECTURA':'MIN READ'}</p><h1 class="reveal">{post.data.title}</h1><p class="essay-deck reveal">{post.data.description}</p><ul class="tags">{post.data.tags.map(tag=><li>#{tag}</li>)}</ul></header>{post.data.cover && <figure class="essay-cover reveal"><Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[640,1024,1440]} sizes="(max-width: 900px) 92vw, 860px" format="webp"/></figure>}<div class="essay-body prose-atelier"><Content /></div></article>
+<aside class="essay-moon" data-essay-moon aria-label={es?'Progreso e índice del ensayo':'Essay progress and contents'}>
+<svg class="moon-phase" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="moon-silver" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#f4f1e6"/><stop offset=".55" stop-color="#c3cddd"/><stop offset="1" stop-color="#6d7e98"/></radialGradient><clipPath id="moon-lit-clip"><path data-moon-lit d="M32 4A28 28 0 0 1 32 60A28 28 0 0 0 32 4Z"/></clipPath></defs><circle class="moon-halo" cx="32" cy="32" r="31"/><circle class="moon-night" cx="32" cy="32" r="28"/><g clip-path="url(#moon-lit-clip)"><circle cx="32" cy="32" r="28" fill="url(#moon-silver)"/><circle cx="25" cy="24" r="5" class="moon-crater"/><circle cx="40" cy="38" r="3.4" class="moon-crater"/><circle cx="30" cy="44" r="2.2" class="moon-crater"/><circle cx="43" cy="22" r="1.8" class="moon-crater"/></g></svg>
+{sections.length>0 && <ol class="moon-index">{sections.map(h=><li><a href={`#${h.slug}`} data-moon-link={h.slug}>{h.text}</a></li>)}</ol>}
+<button type="button" class="reading-toggle reading-toggle-aside" data-reading-toggle aria-pressed="false" data-label-on={readOn} data-label-off={readOff}><span class="reading-icon" aria-hidden="true" set:html={bookIcon}></span><span class="reading-label">{readOn}</span></button>
+</aside>
 <nav class="page-pager section" aria-label={es?'Otros ensayos':'Other essays'}><a href={prev?routePath('blog',lang,slugOf(prev.id)):routePath('blog',lang)}><span class="eyebrow">← {es?'SEGUIR LEYENDO':'KEEP READING'}</span><span>{prev?.data.title??(es?'Volver al cuaderno':'Back to the journal')}</span></a>{next && <a href={routePath('blog',lang,slugOf(next.id))}><span class="eyebrow">{es?'SIGUIENTE ENSAYO':'NEXT ESSAY'} →</span><span>{next.data.title}</span></a>}</nav>
 </NocturneLayout>

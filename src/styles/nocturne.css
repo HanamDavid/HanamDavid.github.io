@@ -16,38 +16,6 @@
 .nocturne main {
   z-index: 1;
 }
-.nocturne .masthead {
-  z-index: 5;
-}
-.nocturne .masthead nav a {
-  position: relative;
-  padding: 10px 0;
-  color: var(--muted);
-}
-.nocturne .masthead nav a::after {
-  content: "";
-  position: absolute;
-  bottom: 1px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 800ms var(--ease-water);
-}
-.nocturne .masthead nav a:hover::after,
-.nocturne .masthead nav [aria-current="page"]::after {
-  transform: scaleX(1);
-}
-.nocturne .masthead nav [aria-current="page"] {
-  color: var(--fg);
-}
-.nocturne .masthead-tools {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
 .nocturne .lang-switch {
   display: inline-flex;
   align-items: center;
@@ -1320,15 +1288,6 @@
   }
 }
 @media (max-width: 700px) {
-  .nocturne .masthead nav {
-    gap: 19px;
-  }
-  .nocturne .masthead-tools {
-    gap: 14px;
-  }
-  .nocturne .lang-switch {
-    padding: 6px 10px;
-  }
   .nocturne .hero-art {
     width: 85%;
     padding-top: 10px;
@@ -1648,12 +1607,6 @@
   }
   .node-title {
     font-size: calc(15px * var(--type-scale));
-  }
-  .nocturne .header-contact {
-    font-size: calc(10px * var(--type-scale));
-  }
-  .nocturne .wordmark .monogram {
-    font-size: calc(38px * var(--type-scale));
   }
 }
 @media (prefers-reduced-motion: reduce) {

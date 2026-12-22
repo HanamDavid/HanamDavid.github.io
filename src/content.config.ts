@@ -30,6 +30,9 @@ const works = defineCollection({
     outcomes: z.array(z.string()),
     cover: image().optional(),
     coverAlt: z.string().optional(),
+    coverCaption: z.string().optional(),
+    /** Point of the image that every crop keeps in view, as a CSS object-position. */
+    coverFocus: z.string().optional(),
     diagram: z.enum(['hexagonal', 'pipeline', 'corpus']).optional(),
     snippets: z
       .array(z.object({ label: z.string(), file: z.string(), lang: z.string(), code: z.string() }))
@@ -60,6 +63,9 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     cover: image().optional(),
     coverAlt: z.string().optional(),
+    coverCaption: z.string().optional(),
+    /** Point of the image that every crop keeps in view, as a CSS object-position. */
+    coverFocus: z.string().optional(),
   }),
 });
 

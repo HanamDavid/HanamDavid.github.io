@@ -4,6 +4,10 @@ description: 'Reading hexagonal architecture through Aristotle: material, formal
 lang: en
 date: 2026-10-05
 tags: [architecture, philosophy, hexagonal]
+cover: ../../../assets/covers/aristotle.webp
+coverAlt: "Marble bust of Aristotle with a draped cloak of veined stone."
+coverCaption: "Aristotle, marble bust"
+coverFocus: "50% 22%"
 ---
 
 Aristotle thought that to *understand* a thing you must be able to answer four different questions about it. He called the answers its four causes (*aitiai*, Physics II.3). They turn out to be an unusually good checklist for designing a service.

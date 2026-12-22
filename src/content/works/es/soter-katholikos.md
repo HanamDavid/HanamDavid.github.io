@@ -42,6 +42,10 @@ snippets:
       sources: []         # ediciones críticas y traducciones
       draft: true
       ---
+cover: ../../../assets/covers/theotokos-mosaic.webp
+coverAlt: "Mosaico bizantino dorado de la Virgen con el Niño en un trono entre dos emperadores, bajo un arco."
+coverCaption: "Mosaico de la Theotokos, Santa Sofía"
+coverFocus: "50% 60%"
 ---
 
 ## Por qué existe

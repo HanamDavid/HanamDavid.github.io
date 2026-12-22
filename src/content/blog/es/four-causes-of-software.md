@@ -4,6 +4,10 @@ description: 'Leer la arquitectura hexagonal con Aristóteles: causa material, f
 lang: es
 date: 2026-10-05
 tags: [arquitectura, filosofía, hexagonal]
+cover: ../../../assets/covers/aristotle.webp
+coverAlt: "Busto de mármol de Aristóteles con un manto de piedra veteada."
+coverCaption: "Aristóteles, busto de mármol"
+coverFocus: "50% 22%"
 ---
 
 Aristóteles pensaba que para *entender* algo hay que poder responder cuatro preguntas distintas sobre ello. Llamó a esas respuestas sus cuatro causas (*aitiai*, Física II.3). Resultan ser una lista de chequeo inusualmente buena para diseñar un servicio.

@@ -433,8 +433,16 @@ html[data-theme="light"].cursor-view .cursor-label {
     0 0 0 6px #1e3a6e08,
     0 40px 80px -44px #101b3570;
 }
-[data-theme="light"] .essay-cover {
-  box-shadow: 0 0 0 6px #1e3a6e08;
+[data-theme="light"] .framed-mat {
+  border-color: #101b3533;
+  background: linear-gradient(150deg, #fffdf8, #f2ecdf);
+  box-shadow: 0 44px 80px -48px #101b3570;
+}
+[data-theme="light"] .framed-window::before {
+  opacity: 0.4;
+}
+[data-theme="light"] .framed-window::after {
+  background: linear-gradient(180deg, transparent 70%, #1e3a6e4d);
 }
 
 /* ───────── Correspondence: ivory stationery, navy ink, a navy seal ───────── */

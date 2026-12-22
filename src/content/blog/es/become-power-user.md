@@ -4,6 +4,10 @@ description: 'No es un conjunto de trucos sino una actitud: ir por debajo de la 
 lang: es
 date: 2025-03-15
 tags: [productividad, linux, mentalidad]
+cover: ../../../assets/covers/allegory-of-painting.webp
+coverAlt: "Pintura barroca de una mujer con vestido verde que se inclina y alza el pincel hacia el lienzo."
+coverCaption: "Artemisia Gentileschi, Autorretrato como alegoría de la pintura"
+coverFocus: "60% 25%"
 ---
 
 Si te gustan los computadores y las buenas series, seguramente has visto algo como *Serial Experiments Lain* o *Mr. Robot*. Lo que me atrae de esos personajes no es el hacking. Es que conocen sus herramientas **a fondo**. No se quedan en la superficie; bajan hasta el fondo de las cosas que aman.

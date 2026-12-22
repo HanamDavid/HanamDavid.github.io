@@ -23,6 +23,10 @@ outcomes:
   - Un tutor conversacional funcional para economía introductoria.
   - Una separación limpia entre interfaz, orquestación y proveedor del modelo.
   - Código abierto bajo licencia MIT.
+cover: ../../../assets/covers/old-coins.webp
+coverAlt: "Monedas antiguas ordenadas en filas bajo una luz cálida y tenue."
+coverCaption: "Cada moneda cuenta una economía"
+coverFocus: "42% 50%"
 ---
 
 ## Aprender preguntando

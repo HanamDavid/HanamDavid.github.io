@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+/** The entry's own image, framed and toned, beside the title of a project or essay. */
+interface Props { src: ImageMetadata; alt?: string; caption?: string; focus?: string; }
+const {src,alt='',caption,focus='50% 50%'}=Astro.props;
+---
+<figure class="framed-cover reveal" style={`--focus:${focus}`}>
+<div class="framed-mat"><div class="framed-window"><Image src={src} alt={alt} widths={[420,640,900,1200]} sizes="(max-width: 899px) min(86vw, 440px), 360px" format="webp" loading="eager" fetchpriority="high"/></div></div>
+{caption && <figcaption><span aria-hidden="true">✦</span> {caption}</figcaption>}
+</figure>

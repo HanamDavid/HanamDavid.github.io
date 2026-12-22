@@ -94,14 +94,16 @@ enlaces y bloques de código con su lenguaje.
 
 El nombre del archivo define la URL: `/es/blog/mi-nuevo-articulo/`. Se añade automáticamente al cuaderno, al RSS y, según su fecha, a la selección de portada. Los artículos se ordenan del más reciente al más antiguo. `draft: true` los excluye del sitio y del RSS.
 
-**Imagen del artículo o proyecto.** Cada ensayo (`src/content/blog`) y cada proyecto (`src/content/works`) puede llevar su propia imagen en la miniatura redondeada del cuaderno, la placa de *Proyectos seleccionados* y, en los ensayos, la portada bajo el título. Coloca la imagen en `src/assets/` y añade al frontmatter una ruta relativa al `.md`:
+**Imagen del artículo o proyecto.** Cada ensayo (`src/content/blog`) y cada proyecto (`src/content/works`) puede llevar su propia imagen. Aparece enmarcada junto al título (`src/components/ui/FramedCover.astro`) y en las miniaturas de la portada y del cuaderno. Guarda la imagen en `src/assets/covers/` (WebP o JPG, unos 2000 px como máximo) y añade al frontmatter:
 
 ```yaml
-cover: ../../../assets/deco/golden-hour.jpg
-coverAlt: Luz dorada sobre la ciudad
+cover: ../../../assets/covers/greek-theatre.webp
+coverAlt: "Descripción de la imagen para quien no puede verla."
+coverCaption: "Texto breve bajo el marco"
+coverFocus: "50% 45%"
 ```
 
-Sin `cover`, se usa la luna (`src/assets/photos/moon.webp`) y la portada del ensayo no se muestra. Astro optimiza el tamaño y el formato al compilar.
+`coverFocus` es el punto que se conserva al recortar (horizontal y vertical); por defecto, el centro. Solo `cover` es necesario. Sin él, las miniaturas usan la luna (`src/assets/photos/moon.webp`) y el título no lleva imagen. Los logos de los sellos de contacto están en `src/assets/marks/`. Astro optimiza el tamaño y el formato al compilar.
 
 Para traducirlo, crear `src/content/blog/en/mi-nuevo-articulo.md`, conservar el mismo nombre y usar `lang: en`. El cuerpo y los metadatos deben estar traducidos. La versión inglesa se publica en `/blog/mi-nuevo-articulo/`.
 

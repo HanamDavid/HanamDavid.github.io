@@ -4,6 +4,10 @@ description: 'Not a set of tricks but an attitude: going below the surface of th
 lang: en
 date: 2025-03-15
 tags: [productivity, linux, mindset]
+cover: ../../../assets/covers/allegory-of-painting.webp
+coverAlt: "Baroque painting of a woman in a green dress, leaning in as she raises her brush to the canvas."
+coverCaption: "Artemisia Gentileschi, Self-Portrait as the Allegory of Painting"
+coverFocus: "60% 25%"
 ---
 
 If you love computers and good shows, you have probably seen something like *Serial Experiments Lain* or *Mr. Robot*. What I find compelling about those characters is not the hacking. It is that they know their tools **deeply**. They don't stay on the surface; they go all the way down into the things they love.

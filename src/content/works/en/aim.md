@@ -23,6 +23,10 @@ outcomes:
   - A working conversational tutor for introductory economics.
   - A clean separation between interface, orchestration and model provider.
   - An open-source codebase under the MIT license.
+cover: ../../../assets/covers/old-coins.webp
+coverAlt: "Old coins arranged in rows under warm, low light."
+coverCaption: "Every coin tells an economy"
+coverFocus: "42% 50%"
 ---
 
 ## Learning by asking

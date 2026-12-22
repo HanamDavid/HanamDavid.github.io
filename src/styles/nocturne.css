@@ -773,7 +773,7 @@
   max-width: 950px;
   margin-top: 25px;
 }
-.case-hero > .eyebrow {
+.case-hero .hero-text > .eyebrow {
   position: relative;
 }
 .case-number {
@@ -1485,7 +1485,7 @@
   .case-hero h1 {
     font-size: calc(43px * var(--type-scale));
   }
-  .case-hero > .eyebrow {
+  .case-hero .hero-text > .eyebrow {
     font-size: calc(8px * var(--type-scale));
   }
   .case-facts {

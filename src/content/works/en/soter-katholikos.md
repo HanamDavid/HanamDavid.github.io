@@ -42,6 +42,10 @@ snippets:
       sources: []         # critical editions and translations
       draft: true
       ---
+cover: ../../../assets/covers/theotokos-mosaic.webp
+coverAlt: "Byzantine gold mosaic of the Virgin and Child enthroned between two emperors, beneath an arch."
+coverCaption: "Mosaic of the Theotokos, Hagia Sophia"
+coverFocus: "50% 60%"
 ---
 
 ## Why it exists

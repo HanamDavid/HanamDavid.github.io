@@ -422,7 +422,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: calc(35% + var(--i, 0) * 12%) calc(30% + var(--i, 0) * 9%);
+  object-position: var(--focus, calc(35% + var(--i, 0) * 12%) calc(30% + var(--i, 0) * 9%));
   filter: saturate(0.6) brightness(0.8) hue-rotate(calc(var(--i, 0) * 7deg));
   transform: scale(1.16);
   transition:
@@ -506,6 +506,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--focus, 50% 50%);
   filter: saturate(0.65) brightness(0.82);
   transform: scale(1.12);
   transition:
@@ -543,6 +544,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--focus, 50% 50%);
   filter: saturate(0.7) brightness(0.82);
   transform: scale(1.06);
   transition:
@@ -653,7 +655,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: calc(40% + var(--i, 0) * 15%) 35%;
+  object-position: var(--focus, calc(40% + var(--i, 0) * 15%) 35%);
   filter: saturate(0.65) brightness(0.8);
   transform: scale(1.12);
   transition:
@@ -722,18 +724,118 @@
   }
 }
 
-.essay-cover {
-  max-width: 860px;
-  margin: 10px auto 60px;
-  overflow: hidden;
-  border-radius: 28px;
-  border: 1px solid var(--rule-strong);
-  box-shadow: 0 0 0 6px #bcc4da07;
+/* An entry's own photograph is small here: let it breathe a little brighter than the moon. */
+:is(.plate-frame, .journal-thumb, .writing-thumb, .featured-cover)[style*="--focus"] img {
+  filter: saturate(0.8) brightness(1.02);
 }
-.essay-cover img {
+.plate-frame[style*="--focus"]::before {
+  opacity: 0.45;
+}
+
+/* ─────────────────── The framed cover beside a title ─────────────────── */
+.framed-cover {
+  margin: 0;
+  width: 100%;
+}
+.framed-mat {
+  position: relative;
+  padding: 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 32px;
+  background: linear-gradient(150deg, #bcc4da14, #bcc4da05);
+  box-shadow: 0 44px 80px -44px #000;
+}
+.framed-window {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 21px;
+  background: #0e1626;
+  isolation: isolate;
+}
+.framed-window img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus);
+  filter: saturate(0.72) contrast(1.04) brightness(0.94);
+  transform: scale(1.02);
+  transition:
+    transform 2.4s var(--ease-water),
+    filter 1.6s;
+}
+/* Moonlight over the photograph: the site's navy in the shadows, silver in the lights. */
+.framed-window::before,
+.framed-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.framed-window::before {
+  background: linear-gradient(165deg, #a9c0e6, #2b4270 60%, #101c36);
+  mix-blend-mode: soft-light;
+  opacity: 0.6;
+  transition: opacity 1.6s;
+}
+.framed-window::after {
+  background: linear-gradient(180deg, transparent 62%, #0a122299);
+  box-shadow: inset 0 0 0 1px #dce7fa1f;
+}
+.framed-cover figcaption {
+  margin-top: 16px;
+  text-align: center;
+  font-family: "JetBrains Mono Variable", monospace;
+  font-size: calc(8px * var(--type-scale));
+  line-height: 1.8;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.framed-cover figcaption span {
+  color: var(--accent);
+  margin-right: 4px;
+}
+@media (hover: hover) {
+  .framed-cover:hover img {
+    transform: scale(1.05);
+    filter: saturate(0.95) contrast(1.02) brightness(1);
+  }
+  .framed-cover:hover .framed-window::before {
+    opacity: 0.25;
+  }
+}
+.essay-header.with-cover > .essay-tools {
+  margin-bottom: 40px;
+}
+@media (max-width: 899px) {
+  .with-cover > .framed-cover {
+    max-width: 440px;
+    margin: 45px auto 0;
+  }
+}
+@media (min-width: 900px) {
+  .with-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 360px);
+    column-gap: 60px;
+    align-items: center;
+  }
+  .with-cover > :is(.text-link, .essay-tools) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .with-cover > .essay-tools {
+    justify-self: stretch;
+  }
+  .essay-header.with-cover {
+    max-width: 1080px;
+  }
+  .with-cover h1 {
+    font-size: calc(clamp(42px, 4.4vw, 64px) * var(--type-scale));
+  }
 }
 
 /* ─────────────────── Correspondence: the letter ─────────────────── */
@@ -986,8 +1088,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: calc(55% + var(--i) * 20%) 35%;
-  filter: saturate(0.5) contrast(1.05);
+  filter: saturate(0.6) brightness(0.88);
   transition: transform 1.6s var(--ease-water);
 }
 .stamp-value {

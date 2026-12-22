@@ -9,7 +9,7 @@ export function coverFor(entry: { data: { cover?: ImageMetadata } }): ImageMetad
   return entry.data.cover ?? moon;
 }
 
-/** True when the entry chose its own image rather than the default moon. */
-export function hasOwnCover(entry: { data: { cover?: ImageMetadata } }): boolean {
-  return Boolean(entry.data.cover);
+/** Keeps the subject in view inside the small crops. The moon uses each frame's own position. */
+export function coverStyle(entry: { data: { cover?: ImageMetadata; coverFocus?: string } }): string | undefined {
+  return entry.data.cover ? `--focus:${entry.data.coverFocus ?? '50% 50%'}` : undefined;
 }

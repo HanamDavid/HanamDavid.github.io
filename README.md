@@ -55,7 +55,8 @@ El audio continúa al navegar entre páginas gracias a las transiciones de Astro
 | Índice de proyectos / estudio individual                    | `src/views/WorkIndex.astro` / `src/layouts/WorkLayout.astro` |
 | Retrospectivas y contenido de diagramas                     | `src/data/project-analysis.ts`                               |
 | Renderizado e interacción de diagramas                      | `src/components/nocturne/SystemDiagram.astro`                |
-| Gráfico de AFDA y resultados                                | `src/components/nocturne/ProjectEvidence.astro`              |
+| Experiencia laboral (portada y Sobre mí)                    | `src/data/experience.ts`                                     |
+| Lista de resultados de cada estudio                         | `src/components/nocturne/ProjectEvidence.astro`              |
 | Nombre y enlaces a GitHub y LinkedIn                        | `src/data/site.ts`                                           |
 | Citas con obra y referencia Bekker                          | `src/data/aristotle.ts`                                      |
 | Reglas del contenido obligatorio                            | `src/content.config.ts`                                      |
@@ -180,7 +181,7 @@ snippets:
 
 Se renderizan con resaltado de sintaxis y se pueden desplegar dentro del estudio.
 
-`ProjectEvidence.astro` contiene el gráfico de AFDA. Para añadir una gráfica a otro proyecto, incorporar su caso usando datos documentados y una descripción legible. Conservar las unidades, la fuente y los límites de la medición. No sustituir datos faltantes por cifras ilustrativas que parezcan resultados reales.
+`ProjectEvidence.astro` muestra los resultados. Para añadir una gráfica a un proyecto, incorporar su caso usando datos documentados y una descripción legible. Conservar las unidades, la fuente y los límites de la medición. No sustituir datos faltantes por cifras ilustrativas que parezcan resultados reales.
 
 Para traducir el proyecto, crear el mismo archivo en `src/content/works/en/` con `lang: en`. El análisis y los diagramas ya contienen ambos idiomas en la entrada compartida.
 

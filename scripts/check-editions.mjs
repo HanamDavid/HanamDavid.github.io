@@ -27,9 +27,8 @@ for (const route of ["", "es", "blog", "es/blog", "work", "es/trabajo"]) {
   assert.match(html, /rel="canonical"/);
 }
 for (const slug of [
-  "microservices-platform",
+  "tint",
   "soter-katholikos",
-  "afda",
   "aim",
 ]) {
   const html = await read("es/trabajo/" + slug);
@@ -37,8 +36,15 @@ for (const slug of [
     assert.ok(html.includes(`id="${section}"`), `${slug}: ${section}`);
   assert.match(html, /data-architecture/);
 }
+for (const html of [home, homeEs]) {
+  assert.match(html, /Sinapsis/);
+  for (const slug of ["tint", "soter-katholikos", "aim"])
+    assert.ok(html.includes(`/${slug}/"`), `Home: ${slug}`);
+}
+for (const slug of ["afda", "microservices-platform"])
+  await assert.rejects(access(`dist/work/${slug}`), `${slug} was retired`);
 await access("dist/audio/clair-de-lune.mp3");
 await access("temp/original/src/views/Home.astro");
 console.log(
-  "Diseño oficial, tres secciones, cuatro estudios, citas, collage, diagramas y audio: OK",
+  "Diseño oficial, tres secciones, experiencia, tres estudios, citas, collage, diagramas y audio: OK",
 );

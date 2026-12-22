@@ -100,7 +100,7 @@
   grid-row: span 2;
   min-height: 755px;
 }
-.project-bento[data-filter="all"] .bento-soter-katholikos {
+.project-bento[data-filter="all"] :is(.bento-soter-katholikos, .bento-aim) {
   grid-column: span 2;
   min-height: 350px;
 }
@@ -243,25 +243,25 @@
 .bento-featured .bento-description {
   font-size: calc(12px * var(--type-scale));
 }
-.project-bento[data-filter="all"] .bento-soter-katholikos {
+.project-bento[data-filter="all"] :is(.bento-soter-katholikos, .bento-aim) {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0 18px;
 }
-.bento-soter-katholikos .bento-card-top {
+:is(.bento-soter-katholikos, .bento-aim) .bento-card-top {
   grid-column: 1/-1;
 }
-.project-bento[data-filter="all"] .bento-soter-katholikos .bento-art {
+.project-bento[data-filter="all"] :is(.bento-soter-katholikos, .bento-aim) .bento-art {
   grid-row: 2;
   grid-column: 2;
   align-self: center;
 }
-.project-bento[data-filter="all"] .bento-soter-katholikos .bento-copy {
+.project-bento[data-filter="all"] :is(.bento-soter-katholikos, .bento-aim) .bento-copy {
   grid-row: 2;
   grid-column: 1;
   align-self: center;
 }
-.bento-soter-katholikos .bento-copy h3 {
+:is(.bento-soter-katholikos, .bento-aim) .bento-copy h3 {
   font-size: calc(32px * var(--type-scale));
 }
 .bento-bottom-note {
@@ -424,10 +424,14 @@
     grid-row: auto;
     min-height: 460px;
   }
-  .project-bento[data-filter="all"] .bento-soter-katholikos {
+  .project-bento[data-filter="all"] :is(.bento-soter-katholikos, .bento-aim) {
     grid-column: auto;
     display: flex;
     min-height: 460px;
+  }
+  .project-bento[data-filter="all"] .bento-aim {
+    grid-column: 1 / -1;
+    min-height: 400px;
   }
   .bento-featured .bento-art {
     min-height: 160px;
@@ -437,7 +441,7 @@
     width: 100%;
   }
   .bento-featured .bento-copy h3,
-  .bento-soter-katholikos .bento-copy h3 {
+  :is(.bento-soter-katholikos, .bento-aim) .bento-copy h3 {
     font-size: calc(30px * var(--type-scale));
   }
   .bento-featured .bento-description {
@@ -495,7 +499,7 @@
   }
   .bento-card,
   .project-bento[data-filter="all"] .bento-featured,
-  .project-bento[data-filter="all"] .bento-soter-katholikos,
+  .project-bento[data-filter="all"] :is(.bento-soter-katholikos, .bento-aim),
   .project-bento:not([data-filter="all"]) .bento-card {
     min-height: 390px;
     padding: 22px;
@@ -509,7 +513,7 @@
   }
   .bento-copy h3,
   .bento-featured .bento-copy h3,
-  .bento-soter-katholikos .bento-copy h3,
+  :is(.bento-soter-katholikos, .bento-aim) .bento-copy h3,
   .project-bento:not([data-filter="all"]) .bento-copy h3 {
     font-size: calc(30px * var(--type-scale));
   }

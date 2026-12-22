@@ -27,14 +27,15 @@ const t = useTranslations(lang);
             </div>
             <div class="lg:col-span-8">
               <h3 class="text-3xl text-ink">{role.title}</h3>
-              <p class="mt-2 text-[0.9375rem] text-muted italic">{role.org}</p>
+              <p class="mt-2 text-[0.9375rem] text-muted italic">{role.org} · {role.engagement}</p>
+              <p class="mt-6 text-ink">{role.summary}</p>
               <ol class="mt-8 grid gap-x-12 gap-y-5 sm:grid-cols-2">
                 {role.points.map((point, i) => (
                   <li class="flex gap-4 text-[0.9375rem] text-muted">
                     <span class="shrink-0 font-mono text-[0.6875rem] leading-[1.9rem] text-accent">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span>{point}</span>
+                    <span><strong class="block font-medium text-ink">{point.title}</strong>{point.text}</span>
                   </li>
                 ))}
               </ol>

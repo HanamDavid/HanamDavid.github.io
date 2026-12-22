@@ -29,7 +29,7 @@
  * These were drawn for the night; here they are redrawn in navy ink on ivory.
  * SVG presentation attributes are overridden by CSS, so the artwork follows.
  */
-[data-theme="light"] :is(.bento-card, .system-diagram, .illustration-plate, .code-example, .evidence-chart) {
+[data-theme="light"] :is(.bento-card, .system-diagram, .illustration-plate, .code-example) {
   border-color: #101b3521;
   box-shadow:
     0 0 0 6px #1e3a6e06,
@@ -279,15 +279,6 @@ html[data-theme="light"].cursor-view .cursor-label {
 }
 [data-theme="light"] .case-chapters {
   background: #f3eee3eb;
-}
-[data-theme="light"] .evidence-chart {
-  background: linear-gradient(135deg, #fbf8f2, transparent);
-}
-[data-theme="light"] .bar-track {
-  background: #1e3a6e12;
-}
-[data-theme="light"] .bar-track > span {
-  background: linear-gradient(90deg, #8ea3c6, #1e3a6e);
 }
 [data-theme="light"] .bento-controls button[aria-pressed="true"] {
   background: #1e3a6e10;

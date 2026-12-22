@@ -139,9 +139,8 @@
   text-shadow: 0 0 18px #ccdfff80;
 }
 .all-projects {
-  grid-column: 2;
   width: fit-content;
-  margin-top: -50px;
+  margin-top: 30px;
 }
 .nocturne .primary-link {
   position: relative;
@@ -1046,77 +1045,6 @@
   font-size: calc(13px * var(--type-scale));
   color: var(--muted);
 }
-.evidence-chart {
-  border: 1px solid var(--line);
-  padding: 28px;
-  margin: 0 0 35px;
-  background: linear-gradient(135deg, #1a294155, transparent);
-}
-.evidence-chart h3 {
-  font-size: calc(28px * var(--type-scale));
-  margin-top: 18px;
-}
-.accuracy-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin-top: 35px;
-}
-.accuracy-bars > div {
-  display: grid;
-  grid-template-columns: 95px 1fr 40px;
-  gap: 13px;
-  align-items: center;
-  font-size: calc(10px * var(--type-scale));
-  color: var(--muted);
-}
-.accuracy-bars strong {
-  font-family: var(--font-mono);
-  font-size: calc(11px * var(--type-scale));
-  font-weight: 400;
-  color: var(--fg);
-}
-.bar-track {
-  height: 6px;
-  background: #bacded0d;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.bar-track > span {
-  width: var(--bar);
-  height: 100%;
-  display: block;
-  transform-origin: left;
-  background: linear-gradient(90deg, #425877, #c3d4ee);
-  border-radius: 10px;
-}
-.chart-notes {
-  display: flex;
-  gap: 50px;
-  margin: 30px 0 20px;
-}
-.chart-notes p {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.chart-notes strong {
-  font-family: var(--font-serif);
-  font-size: calc(33px * var(--type-scale));
-  line-height: 1.1;
-  font-weight: 350;
-  color: var(--accent);
-}
-.chart-notes p > span {
-  font-family: var(--font-mono);
-  font-size: calc(8px * var(--type-scale));
-  color: var(--muted);
-}
-.evidence-note {
-  font-size: calc(10px * var(--type-scale));
-  color: var(--muted);
-  line-height: 1.9;
-}
 .retrospective article {
   position: relative;
   padding: 0 0 25px 30px;
@@ -1283,9 +1211,6 @@
     left: 20px;
     bottom: 20px;
   }
-  .all-projects {
-    margin-top: -25px;
-  }
 }
 @media (max-width: 700px) {
   .nocturne .hero-art {
@@ -1313,10 +1238,6 @@
   .nocturne .hero-copy h1 em {
     background: none;
     color: var(--accent);
-  }
-  .all-projects {
-    grid-column: 1;
-    margin-top: 0;
   }
   .aristotle {
     padding: 60px 7%;
@@ -1570,29 +1491,6 @@
   .code-example .astro-code {
     font-size: calc(10px * var(--type-scale));
     padding: 18px;
-  }
-  .evidence-chart {
-    padding: 22px;
-  }
-  .evidence-chart h3 {
-    font-size: calc(26px * var(--type-scale));
-  }
-  .accuracy-bars > div {
-    grid-template-columns: 83px 1fr 33px;
-    gap: 9px;
-    font-size: calc(9px * var(--type-scale));
-  }
-  .accuracy-bars strong {
-    font-size: calc(10px * var(--type-scale));
-  }
-  .chart-notes {
-    gap: 40px;
-  }
-  .chart-notes strong {
-    font-size: calc(30px * var(--type-scale));
-  }
-  .chart-notes p > span {
-    font-size: calc(7px * var(--type-scale));
   }
   .project-notes {
     grid-template-columns: 1fr;

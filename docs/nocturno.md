@@ -16,8 +16,8 @@ Layout común, navegación de las tres secciones y transiciones de Astro. El aud
 
 ## Proyectos
 
-Cada estudio incluye contexto, responsabilidad, arquitectura conceptual renderizada, detalles del sistema, decisiones y consecuencias, resultados documentados, retrospectiva y siguientes pasos. La retrospectiva no afirma incidentes que no estén documentados. AFDA muestra 95 % de exactitud de entrenamiento, 78 % de validación y AUC 0,89 como medidas diferentes, sin inferir una curva ROC inexistente. En los otros proyectos se representan estructura y flujos, sin inventar métricas.
+Cada estudio incluye contexto, responsabilidad, arquitectura conceptual renderizada, detalles del sistema, decisiones y consecuencias, resultados documentados, retrospectiva y siguientes pasos. La retrospectiva no afirma incidentes que no estén documentados. TINT cita solo cifras medidas en su repositorio, junto con sus condiciones y su costo. En los otros proyectos se representan estructura y flujos, sin inventar métricas.
 
 ## Comprobación
 
-Build y chequeo de Astro. Pruebas de navegación completa, enlaces internos, controles de audio con persistencia y pausa, diagramas y retrospectivas de los cuatro proyectos, interacción de pestañas con teclado, cursor y ondas, movimiento reducido, consola limpia y ausencia de desbordamientos en móvil.
+Build y chequeo de Astro. Pruebas de navegación completa, enlaces internos, controles de audio con persistencia y pausa, diagramas y retrospectivas de los tres proyectos, interacción de pestañas con teclado, cursor y ondas, movimiento reducido, consola limpia y ausencia de desbordamientos en móvil.

@@ -68,7 +68,6 @@ p {
 .lunar-mark > span,
 .footer,
 .sound-player,
-.project-number,
 .tags,
 .interlude-copy > span,
 .journal-entry > span {
@@ -319,8 +318,8 @@ p {
 }
 .works {
   display: grid;
-  grid-template-columns: 0.8fr 1.4fr;
-  gap: 95px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 70px 75px;
 }
 .section-heading > .eyebrow {
   margin-bottom: 25px;
@@ -333,7 +332,6 @@ p {
 }
 .project {
   display: grid;
-  grid-template-columns: 25px 1fr 20px;
   gap: 20px;
   padding: 30px 0;
   border-top: 1px solid var(--line);
@@ -341,10 +339,6 @@ p {
 }
 .project:last-child {
   border-bottom: 1px solid var(--line);
-}
-.project-number {
-  color: var(--muted);
-  padding-top: 4px;
 }
 .project .eyebrow {
   font-size: calc(7px * var(--type-scale));
@@ -824,7 +818,6 @@ main,
   }
   .project {
     gap: 12px;
-    grid-template-columns: 20px 1fr 17px;
   }
   .project h3 {
     font-size: calc(25px * var(--type-scale));

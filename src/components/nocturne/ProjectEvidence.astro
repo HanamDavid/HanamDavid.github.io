@@ -1,8 +1,5 @@
 ---
-import type { Lang } from '../../i18n/ui';
-interface Props { slug: string; lang: Lang; outcomes: string[]; }
-const {slug,lang,outcomes} = Astro.props;
-const es=lang==='es';
+interface Props { outcomes: string[]; }
+const {outcomes} = Astro.props;
 ---
-{slug==='afda' && <figure class="evidence-chart reveal" aria-labelledby="evidence-title"><figcaption id="evidence-title"><span class="eyebrow">{es?'LECTURA DE LA VALIDACIÓN':'READING THE VALIDATION'}</span><h3>{es?'La brecha también es un resultado.':'The gap is a result, too.'}</h3></figcaption><div class="accuracy-bars"><div><span>{es?'Entrenamiento':'Training'}</span><div class="bar-track"><span style="--bar:95%"></span></div><strong>95%</strong></div><div><span>{es?'Validación':'Validation'}</span><div class="bar-track"><span style="--bar:78%"></span></div><strong>78%</strong></div></div><div class="chart-notes"><p><strong>17 pp</strong><span>{es?'Brecha de exactitud':'Accuracy gap'}</span></p><p><strong>0.89</strong><span>AUC · {es?'validación':'validation'}</span></p></div><p class="evidence-note">{es?'Cifras reportadas por el repositorio. AUC y exactitud son medidas diferentes. No se dispone de puntos para reconstruir una curva ROC. Prototipo de investigación, sin validación clínica.':'Repository-reported figures. AUC and accuracy are different measures. ROC points are not available to reconstruct a curve. Research prototype without clinical validation.'}</p></figure>}
 <ul class="outcome-list">{outcomes.map((o,i)=><li class="reveal"><span>0{i+1}</span><p>{o}</p></li>)}</ul>
